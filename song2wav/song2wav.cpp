@@ -128,6 +128,7 @@ ubyt4 Song::Put (File *f)
   TStr   bar, end;
   TrkEv *e;
 DBG("Song::Put bgn");
+   _timer._outFrq = Sy._frq;           // syn's rate, not 44100
    TmStr (bar, _tEnd);   StrFmt (end, "`04d", Str2Int (bar));
    for (_now = 0;  _now < _tEnd;) {
       TmStr (bar, _now, & tL8r);   StrAp (bar, " / ");   StrAp (bar, end);
@@ -153,6 +154,10 @@ DBG(" b=`d s=`d", b, s);
          Sy.PutWav (SmpBuf, b);   f->Put (SmpBuf, b*4);
       }
    }
+   for (s = Sy._frq * 3;  s;) {       // 3 more secs so fx tails ring out
+      b = (s > 1024) ? 1024 : s;   s -= b;   totSmp += b;
+      Sy.PutWav (SmpBuf, b);   f->Put (SmpBuf, b*4);
+   }
 DBG("Song::Put end totSmp=`d", totSmp);
    return totSmp;
 }
@@ -165,7 +170,7 @@ void WavHdr (File *f, ubyt4 totLen = 0)
    wf.wFormatTag      = WAVE_FORMAT_PCM;
    wf.nChannels       = 2;
    wf.wBitsPerSample  = 16;
-   wf.nSamplesPerSec  = 44100;
+   wf.nSamplesPerSec  = Sy._frq;
    wf.nBlockAlign     = wf.nChannels   * wf.wBitsPerSample / 8;
    wf.nAvgBytesPerSec = wf.nBlockAlign * wf.nSamplesPerSec;
    ln3 = totLen*4;                     // stereo * sizeof (sbyt2)

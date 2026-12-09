@@ -1,0 +1,80 @@
+syn effects - all the settings  (written 2026-12-09)
+
+All values are 0-127.  Names match ccout.txt and fx.txt.
+
+HOW IT FITS TOGETHER
+The syn has two effect processors, fx1 and fx2, a bit like the Peavey DPM
+V3.  Each has two slots, A and B, and each slot holds one effect: delay,
+plate or chorus, or - for empty.  Channels send sound into them, and their
+output is added to the dry mix.  At startup fx1 is a plate and fx2 is a
+chorus.
+
+PER CHANNEL (each channel sets its own)
+fx1 (CC91)     how much of this channel goes to fx1.  0 is dry, 127 full.
+fx2 (CC93)     the same for fx2.
+Both start at 0, so nothing sounds wet until a song sends CC91/93.
+Imported .mid files that use GM reverb (91) and chorus (93) sends just
+work.
+
+GLOBAL (the channel doesn't matter)
+fx1Pre (CC102) / fx2Pre (CC103)
+   load a preset from fx.txt.  The number is the line number, not counting
+   comments, starting at 0:
+      0 Plate        5 Slow_Chorus  10 Cho>Plate
+      1 Chorus       6 Flanger      11 Cho+Plate
+      2 Dark_Plate   7 Echo         12 Cho|Plate
+      3 Room         8 Slap         13 Off
+      4 Long_Plate   9 Dly>Plate
+fx1Rte (CC104)
+   how fx1's two slots connect:
+      0-42    series - B gets the send plus A's output, so Dly>Plate
+              means echoes into the reverb
+      43-85   parallel - A and B both get the send, outputs added
+      86-127  dual - A's output goes to the left only, B's to the right
+   fx2 has no route CC; it uses whatever its preset says.
+fx1Lvl (CC105) / fx2Lvl (CC106)
+   each processor's overall output level.
+
+PLATE REVERB
+rvTime (CC107)  how long the tail lasts.  ~30 is a room, 64 medium, 110
+                long.  Near 127 it almost never dies away.
+rvDamp (CC108)  how fast the highs die off in the tail.  Higher is darker,
+                more DPM-like.
+rvLvl  (CC109)  the plate's wet level.
+rvPre  (CC110)  predelay before the reverb starts, 2 ms per step, so
+                0-254 ms.  5-20 sounds natural.
+
+CHORUS / FLANGER
+chRate (CC111)  LFO speed, 0.05 Hz up to 6.4 Hz.  3-9 is a typical chorus.
+chDep  (CC112)  how far the delay sweeps, 0 to 10 ms.  More means more
+                wobble or detune.
+chDly  (CC115)  centre delay, 0.5 ms + 0.2 ms per step, up to ~26 ms.
+                ~35 (7.5 ms) gives chorus; 0-5 gives flanger territory.
+chFb   (CC116)  feedback.  0 is a plain chorus; high values with a short
+                chDly make a flanger (the Flanger preset uses 100).
+chLvl  (CC119)  the chorus's wet level.
+The left and right sides sweep in opposite directions, which makes it
+stereo.
+
+DELAY
+dlTimL (CC113) / dlTimR (CC117)
+                left and right delay times in 15 ms steps, so 0-1905 ms.
+                20 is 300 ms, and 6-7 is a slapback.  Different L and R
+                values spread it wide.
+dlFb   (CC114)  feedback, meaning how many repeats.  0 gives a single
+                echo, and 127 tops out at 0.9, so it always dies away.
+                There's a 6 kHz low-pass in the feedback loop, so each
+                repeat gets a bit darker.
+dlLvl  (CC118)  the delay's wet level.
+
+THINGS TO KNOW
+- The settings in 107-119 go to both processors at once.  If fx1 and fx2
+  both hold a plate, rvTime changes both.
+- Loading a preset only changes the settings it lists; anything it doesn't
+  list stays as it was.
+- Switching presets during playback can click - no crossfade yet.
+- song2wav renders a 3 second tail, so reverb and echo don't get chopped.
+
+QUICK TEST
+Put a piano channel on CC91=60, then try CC102 with 0, 2, 3 and 9 to hear
+the different reverbs.

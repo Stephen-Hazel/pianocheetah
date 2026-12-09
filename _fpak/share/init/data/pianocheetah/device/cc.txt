@@ -51,8 +51,8 @@ expr     u 127 cc11  channel volume adjustment(syn nope)
 mBal     s 64  us1   master balance          (syn nope)
 pan      s 64  cc10  channel pan position
 bal      s 64  cc8   channel pan adjustment  (syn nope)
-rvrb     u 0   cc91  reverb fx amount        (syn nope)
-chor     u 0   cc93  chorus fx amount        (syn nope)
+fx1      u 0   cc91  usually reverb fx amount
+fx2      u 0   cc93  usually chorus fx amount
 #
 # for envelope level,dur modulation          (syn only)
 x1       u 0   cc28
@@ -67,3 +67,22 @@ x9       u 0   cc36
 x10      u 0   cc37
 x11      u 0   cc38
 x12      u 0   cc39
+# effects control
+fx1Pre   u 0   cc102
+fx2Pre   u 0   cc103
+fx1Rte   u 0   cc104
+fx1Lvl   u 0   cc105
+fx2Lvl   u 0   cc106
+rvTime   u 0   cc107
+rvDamp   u 0   cc108
+rvLvl    u 0   cc109
+rvPre    u 0   cc110
+chRate   u 0   cc111
+chDep    u 0   cc112
+dlTimL   u 0   cc113
+dlFb     u 0   cc114
+chDly    u 0   cc115
+chFb     u 0   cc116
+dlTimR   u 0   cc117
+dlLvl    u 0   cc118
+chLvl    u 0   cc119

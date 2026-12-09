@@ -29,7 +29,7 @@ public:
    { ubyt4 tOfs = stime - _time, s;
      real  samp;
       _time = stime;
-      samp = (real)(tOfs * _outFrq * 5) / (16. * _tempo) + _sampOfs;
+      samp = (real)tOfs * _outFrq * 5 / (16. * _tempo) + _sampOfs;
       s = (ubyt4)samp;
       samp -= (real)s;
       if (samp >= 0.5) {s++;   samp -= 1.;}
