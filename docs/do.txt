@@ -4,7 +4,7 @@ gather good songs - find BEST way to get sheet music in
 play em;  study em;  pick out riffs;  change em;  make one;
 
 especially magic singable dumb songs
-   yellowbrickroad, petshopboys, yazoo/erasure, owl city
+   kaja - shy2shy, yellowbrickroad, petshopboys, yazoo/erasure, owl city
    journey - don't stop believin, who's crying now, patiently,
       feeling that way, just the same way, lovin touchin squeezin
       lights, stay awhile, wheel in the sky,
@@ -14,70 +14,24 @@ dup the good rush sounds
 
 doc_____________________________________________________________________________
 
-cards of [topic thumbnail]
+redo doc,etc, re-screenshot, modernize
 
-song and finger videos
+that mastadon and show hn and press release biz
 
-install linux  YEP!!
-   get an old pc and usb stick - fb marketplace n ebay; show usb stick on ama
-   get any data onto an external usb drive
-   download iso - 3 mins
-   download,install,run balena etcher.balena.io - old version :(
-      remember usb stick name
+videos
+   fur elise !
 
-      how long?
-   look at the pc's barcode sticker and google it with "bios key"
-      bios menus work best with wired keyboards and mice
-      or a wireless usb to bluetooth stub keyboard or mouse works too.
-   reboot the pc holding the bios key
-      may want to turn off fast boot, secure boot
-      set boot order - with usb stick name
-      save and exit
-   now the .iso on the usb stick boots  (time it)
-      double click "install kubuntu"
-      now you answer the installer questions then (time it)
-      it'll say "time to reboot", hit ok
-      it'll remind you to take out the usb stick
-   now you configure kde
+   lyrics - gettin em in
 
-configuring kde
-   settings
-     disp mon - set size orien
-     scr edge - top left sq - NO AC
-   start - settings - discov - add to fav
-     settings - flpak backend
-   st menu - restart
-   start-discov-settings
-      make fpak default
-   install chrome
-   theme
-   desktop pic - elarun
-   text & fonts - make em bigger
-   screen locking - never
-   session - no confirmation, start empty
+   get more songs - midi, mod conversion
 
-get and try out pianocheetah
-   go over pc.app/doc and write somethin up
+   get more sounds - sfz, mod conversion;  syn controls like portamento(?)
 
-break out of flatpak and making the synthesizer sound better
+   play drums with pianocheetah - how is guitar better
 
-picking a song to practice
-   cleanin up a song and
-   name it a.mid in a dir
-   addin/removin lyrics, cues,
-   end of song controls makin it go long - can't auto kill em
-   editing raw .song with text editor
-
-why is piano playin hard
-   how many people should play a song
-   how is guitar better
-
-find cheapest - weighted keyboard to chop  (roland rd64 too spendy)
+keyboards - find cheapest weighted keyboard to chop  (roland rd64 too spendy)
+   show shorty - my van piano.
    smallest keyboard - prob my akai
-
-
-
-shorty is my van piano.
 
 music is a big thing and I'm not talking about all of it.
    I'm here to play the music.  Not compose or mixdown, etc
@@ -142,18 +96,26 @@ txt2song and step entry
 
 code____________________________________________________________________________
 
-ez notes are def broke - check claire
+syn - fx !!  esp reverb and peavey ones and per note filter
+
+MidiCfg should have button for
+   new devictype
+   browse devicetype's ccin.txt, ccout.txt, sound.txt
+
+try "move every key to the nearest chord note"
+   would need a song with chords written out
+   i guess in hear mode?
 
 pan draws weird lines off to the right on screen
 
 if tsig is n/d/*,   /4 shows _ e & a    /3 shows _ & a
 
-syn - env, chorus;  neatening up code changes in parallel
-
 
 spec____________________________________________________________________________
 
 pcheetah
+   get the lazer built back in
+
    controls in gui - pad of 3 control,values (3 x droplist,button)
       pick control.  down on button follows mouse x to set value
 
