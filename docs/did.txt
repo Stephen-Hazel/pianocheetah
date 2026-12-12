@@ -1,4 +1,12 @@
+2026Dec
+   mod2song wasn't passing dir right from pianocheetah file dialog
+   fixin docs
+
+
 2026Nov
+
+** release 2026-11-19
+   kind of a big eznotes fix
 
 ** release 2026-11-10
    Song list filter box to quickly find a song

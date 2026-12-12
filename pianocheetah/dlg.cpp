@@ -720,9 +720,9 @@ void DlgFL::Mod2Song ()
   BStr c;
    App.CfgGet    ("DlgFL_moddir", d);
    if (*d == '\0')  StrCp (d, getenv ("HOME"));
-   if (Gui.AskDir (d, "pick dir with .sfz files")) {
+   if (Gui.AskDir (d, "pick dir with .mod files")) {
       App.CfgPut ("DlgFL_moddir", d);   // remember it
-      App.Spinoff (StrFmt (c, "mod2song `p", d));
+      App.Spinoff (StrFmt (c, "midimp `p", d));   // it does mod2song
    }
 }
 
@@ -775,8 +775,8 @@ void DlgFL::Init ()
    _tb.Btn (5, "Sfz2Syn\n"
                  "Pick a dir with .sfz files to add to a Syn sound bank");
    _tb.Btn (6, "Mod2Song\n"
-                 "Pick a .mod file to convert to\n"
-                 "a .song and a Syn sound bank");
+                 "Pick a dir with .mod files to convert to\n"
+                 "songs and Syn sound banks");
    _tb.Btn (7, "Browse\n"
                  "Open file browser in PianoCheetah/device directory\n"
                  "   to delete/rename/etc");
