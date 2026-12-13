@@ -102,6 +102,31 @@ Edited:
 - Ui values read via std::atomic copies set from gui thread (no direct
   widget access from thread like the old _c->r.Get()).
 
+### lazr point generator (fixes seen in old video)
+Old test video https://youtu.be/84Pj2nqU6i8 ("laser testin'", Mirage +
+Ether Dream 2, old Windows Lazr) shows these - all software, not hw:
+- Gap / tail where a shape closes (circle notch bottom right, green
+  rect hook bottom left, inner rect drawn as an open "D") = color
+  switching before/after the galvos get there.
+  => add a color delay: shift r,g,b N points later than x,y (cfg value,
+     try 3-8 at 30k pps), and blanked lead-in / lead-out points at
+     each shape's start and end.
+- Rounded / kinked / bright corners (step at top-left of rects) =
+  galvos can't turn instantly.
+  => repeat the vertex point K times (corner dwell) only at sharp
+     corners (angle based), not at every point.
+- Bright line ends, weak middles (user's old complaint) = points bunch
+  where the mirror slows, too far apart along the line.
+  => resample every line to even spacing (max step per point, cfg),
+     then corner dwell above.  Replaces the old fixed seg/dwell.
+- Blanked moves between shapes: interpolate with blanked points too
+  (fast but not a jump) so galvos don't overshoot into the next shape.
+- Keep pps at or under the projector's rating (Mirage 30k).
+- Not software: lopsided circle / wobbly edges were the wrinkled sheet
+  and camera angle - test on a flat wall.
+- Hw signs to still watch for once repaired (none seen in the video):
+  ringing (wavy line after corners), r/g/b beams misaligned, flicker.
+
 ### lazr/ild
 - Scan clip/ilda RECURSIVELY, case-insensitive .ild.  Keep sorted list.
   Subdir = "bank" (hog, zBeam, ...) - pick bank by program change.
@@ -151,3 +176,7 @@ Edited:
 7. MIDI: aconnect a keyboard => Lazr; then PianoCheetah track => Lazr
    via midicfg; snare changes files, pbnd shrinks, mod moves.
 8. Kill -9 lazr mid-show: laser blanks within a frame or so.
+9. Point generator, on a flat wall: tune color delay until circle and
+   rect close with no gap or tail; tune corner dwell until rect corners
+   are sharp, not bright dots; lines even brightness end to end.
+   Compare against the old video frames.
