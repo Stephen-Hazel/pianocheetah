@@ -68,6 +68,9 @@ fx1Lvl (CC105) / fx2Lvl (CC106)
    each processor's overall output level.
 
 PLATE REVERB
+The plate's input is filtered to about 150 Hz - 7 kHz (fixed, no knob)
+so the tail stays clean - no bass mud, no fizz.  The dry sound keeps its
+full range.
 rvTime (CC107)  how long the tail lasts.  ~30 is a room, 64 medium, 110
                 long.  Near 127 it almost never dies away.
 rvDamp (CC108)  how fast the highs die off in the tail.  Higher is darker,
