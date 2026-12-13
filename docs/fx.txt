@@ -2,6 +2,38 @@ syn effects - all the settings  (written 2026-12-09)
 
 All values are 0-127.  Names match ccout.txt and fx.txt.
 
+WHAT THESE EFFECTS ARE
+All three are built from one thing - a delay line, the sound played back
+a few ms later.  What differs is how long the delay is and what's done to
+it:
+delay      long delays, ~50 ms to 2 s, so you hear separate echoes.
+           Feedback makes them repeat.
+chorus     a short delay, ~5-25 ms, that slowly wobbles.  The copy drifts
+           a bit out of tune vs the original - sounds like several
+           players at once.
+flanger    the chorus with a very short delay (under ~5 ms) plus
+           feedback - the "jet plane" whoosh.
+reverb     thousands of tiny echoes smeared together until you hear a
+           space instead.  Classic kinds are room, hall, chamber, plate,
+           spring - they differ in tail length, echo density, and how
+           fast the highs fade.
+A plate is a kind of reverb.  Studios hung a big steel sheet, shook it
+with a speaker driver and picked it up with contact mics (the EMT 140 was
+the famous one).  It's smooth, dense and bright - a classic on vocals and
+piano.  The syn's reverb is a digital plate (Dattorro's algorithm).
+
+The syn has just three engines: plate, chorus, delay.  Preset names say
+what a preset sounds like, not a separate engine:
+   plate engine   Plate Dark_Plate Room Long_Plate
+                  (Room is the plate with a short tail, not a true room)
+   chorus engine  Chorus Slow_Chorus Flanger
+   delay engine   Echo (long, repeats)  Slap (one quick echo)
+   two engines    Dly>Plate Cho>Plate Cho+Plate Cho|Plate
+                  > series (A feeds B)  + parallel  | dual (A left, B
+                  right)
+Setting names start with their engine:  rv* plate,  ch* chorus/flanger,
+dl* delay.
+
 HOW IT FITS TOGETHER
 The syn has two effect processors, fx1 and fx2, a bit like the Peavey DPM
 V3.  Each has two slots, A and B, and each slot holds one effect: delay,
@@ -45,7 +77,8 @@ rvPre  (CC110)  predelay before the reverb starts, 2 ms per step, so
                 0-254 ms.  5-20 sounds natural.
 
 CHORUS / FLANGER
-chRate (CC111)  LFO speed, 0.05 Hz up to 6.4 Hz.  3-9 is a typical chorus.
+chRate (CC111)  LFO speed, 0.05 Hz up to 6.4 Hz.  6-16 is a typical chorus
+                (the DPM's factory choruses are mostly 0.35-0.85 Hz).
 chDep  (CC112)  how far the delay sweeps, 0 to 10 ms.  More means more
                 wobble or detune.
 chDly  (CC115)  centre delay, 0.5 ms + 0.2 ms per step, up to ~26 ms.
