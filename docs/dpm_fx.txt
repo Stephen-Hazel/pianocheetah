@@ -1,0 +1,257 @@
+Peavey DPM V3 factory programs - fx setup  (written 2026-12-14)
+
+All 200 factory programs (banks Pgm0 and Pgm1) with fx1's route and the
+effect types in fx1 and fx2.  Decoded from the factory sysex dumps in
+~/^/srcEtc/_old/Amiga/OldPV/PvV3/_Fact/Pgm0.sx and Pgm1.sx.
+
+WHERE IN A PROGRAM
+Each program is 238 bytes (after unnibbling).  Name is bytes 0-11.  The
+fx block starts at byte 182:
+   182 fx1 type   183 fx2 type   184 fx1 route (config)
+
+ROUTE  (fx1 only - from Peavey's sysex supplement)
+   0 Series     fx1's first effect feeds the second
+   1 Dual       left channel into one effect, right into the other
+   2 Parallel   both effects get the full signal, outputs mixed
+The route only matters when fx1 holds a pair of effects; "-" below means
+fx1 holds a single effect (the stored value is ignored).  fx2 has no
+route - its pairs always run in series.  fx2 gets a send level instead.
+
+Factory use: Series in most programs, Parallel in 34, Dual NEVER.
+
+TYPE  (same list for fx1 and fx2)
+   0 (bypass)   1 Reverb     2 Delay      3 Chorus     4 EQ
+   5 Gate       6 Distortion 7 Exciter
+   8 Rvrb+EQ    9 Rvrb+Dist 10 Dist+Rvrb 11 Rvrb+Chor 12 Chor+Rvrb
+  13 Dlay+EQ   14 Dlay+Dist 15 Dist+Dlay 16 Dlay+Chor 17 Chor+Dlay
+  18 Chor+EQ   19 Chor+Gate 20 Gate+Chor 21 Chor+Dist 22 Dist+Chor
+  23 Chor+Exci 24 EQ+Gate   25 EQ+Dist   26 Dist+EQ   27 Rvrb+Dlay
+  28 Dlay+Rvrb 29 EQ+Rvrb   30 EQ+Chor   31 Exci+Chor 32 Rvrb+Exci
+  33 Exci+Rvrb 34 Dlay+Exci 35 Exci+Dlay 36 Dist+Exci 37 Exci+Dist
+  38 Gate+Exci 39 Exci+Gate
+A+B means A then B in series.  Gate is a gated reverb.
+Name table from the old Windows editor:
+~/^/srcEtc/_old/PCheaterRelease/DittyOld/_PvV3/PvV3.cpp  _cmboFxT[]
+
+CHECK
+The manual says the fx1 + fx2 types together must weigh <= 100
+(Bypass 0, Reverb 42, Delay 9, Chorus 19, EQ 13, Gate 16, Distortion 16,
+Exciter 25; a pair is the sum).  With the names above all 200 programs
+pass.  The manual's own printed list of pairs is NOT in value order.
+
+MOST USED
+fx1: Chor+Rvrb 72, Chor+Dlay 25, Rvrb+EQ 16, EQ 15, EQ+Rvrb 15,
+     EQ+Chor 14, Rvrb+Chor 13, Chor+EQ 13
+fx2: (bypass) 38, Chor+Dlay 38, Chor+Rvrb 28, Reverb 16, Rvrb+Chor 14,
+     EQ+Chor 14, Chor+EQ 10
+
+SOURCES
+DPM V3 owner's manual (scan, OCR'd)  - chapter 4, effects + routing
+   http://assets.peavey.com/literature/manuals/dpmv3om.pdf
+DPM V3 sysex supplement (scan, OCR'd) - param ranges, route values,
+   effect weights
+   https://assets.peavey.com/literature/manuals/80301432.pdf
+
+PROGRAMS
+Pgm0
+   0 Dance Kit    -         fx1 Exciter    fx2 Reverb
+   1 Techno Kit   Series    fx1 EQ+Chor    fx2 Reverb
+   2 Synth Kit    -         fx1 Exciter    fx2 Reverb
+   3 Rock Kit     -         fx1 Exciter    fx2 Reverb
+   4 Effects Kit  -         fx1 Reverb     fx2 Delay
+   5 Orchestra Hi Series    fx1 Rvrb+EQ    fx2 Delay
+   6 Alto Sax     Series    fx1 Rvrb+EQ    fx2 Reverb
+   7 Attack Piano -         fx1 EQ         fx2 Reverb
+   8 Brass Vibes  Series    fx1 Chor+Rvrb  fx2 Dlay+Chor
+   9 Piano Stack  Series    fx1 Chor+EQ    fx2 Chor+Rvrb
+  10 Ethereal Bas Series    fx1 EQ+Rvrb    fx2 (bypass)
+  11 Acoustic Bas -         fx1 Reverb     fx2 (bypass)
+  12 Wind         Series    fx1 Chor+EQ    fx2 Reverb
+  13 Kwenk        Series    fx1 Chor+Rvrb  fx2 Dlay+EQ
+  14 Mandolin     Series    fx1 EQ+Rvrb    fx2 EQ
+  15 Air Pluck    Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  16 Ked Bass     Series    fx1 EQ+Rvrb    fx2 Reverb
+  17 Synth Bass 8 -         fx1 Reverb     fx2 (bypass)
+  18 Nyne Bass    -         fx1 EQ         fx2 (bypass)
+  19 Oww Bass     Series    fx1 EQ+Rvrb    fx2 (bypass)
+  20 Rock Guitar  Series    fx1 Rvrb+Chor  fx2 Dlay+Chor
+  21 Plucked Pad  -         fx1 EQ         fx2 Chor+Rvrb
+  22 E.Piano/Bass Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  23 Dyno Rhodes  Series    fx1 Chor+Rvrb  fx2 (bypass)
+  24 Elec.Piano 1 Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  25 Piano Pad    -         fx1 Reverb     fx2 Chor+Dlay
+  26 Mallet Pad   Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  27 Prince       Series    fx1 Chor+Rvrb  fx2 Chor+EQ
+  28 Elec.Organ   Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  29 Plucked      Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  30 Rezpad       Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  31 Ice Pick     Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  32 Piano Synth  Series    fx1 Chor+Rvrb  fx2 Chor+EQ
+  33 Fuzy         Series    fx1 Chor+Rvrb  fx2 Chor+EQ
+  34 Analog Pad   Series    fx1 Chor+Rvrb  fx2 Chor+EQ
+  35 Elm Street   Series    fx1 Chor+Rvrb  fx2 Chor+EQ
+  36 Rezone       Series    fx1 Chor+Rvrb  fx2 Chor+EQ
+  37 Ethereal Pad Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  38 Matuka       Series    fx1 Chor+Dlay  fx2 EQ+Chor
+  39 Evolution Pa Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  40 Breath Pad   Series    fx1 EQ+Chor    fx2 Chor+Rvrb
+  41 Vapor Pluck  Series    fx1 EQ+Chor    fx2 Chor+Rvrb
+  42 Air Gutt     Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  43 Reaching     Series    fx1 EQ+Chor    fx2 Chor+Rvrb
+  44 Hydro        Series    fx1 EQ+Chor    fx2 Chor+Rvrb
+  45 Laisix       Series    fx1 EQ+Chor    fx2 Chor+Rvrb
+  46 Yucko        Parallel  fx1 Chor+Rvrb  fx2 Chorus
+  47 Trisky       -         fx1 Reverb     fx2 (bypass)
+  48 Xenon        Series    fx1 EQ+Chor    fx2 Chor+Rvrb
+  49 So Low       Series    fx1 Rvrb+Chor  fx2 Chor+Dlay
+  50 Horn Vox     Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  51 Flying       Series    fx1 Chor+Rvrb  fx2 Dlay+Chor
+  52 Caliope      Series    fx1 EQ+Rvrb    fx2 Chor+Dlay
+  53 Bell Strings Series    fx1 Chor+Rvrb  fx2 (bypass)
+  54 Horn Strings Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  55 Enorms       Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  56 PXfilm       Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  57 Xero         Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  58 Glassbow     Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  59 Clowns       Series    fx1 Chor+Rvrb  fx2 Dlay+Chor
+  60 Brass Swell  Series    fx1 Rvrb+Chor  fx2 Chor+EQ
+  61 Keystone     Parallel  fx1 Rvrb+Chor  fx2 Delay
+  62 Tic Brass    Series    fx1 Chor+Rvrb  fx2 (bypass)
+  63 Mallet Brass Series    fx1 Chor+Rvrb  fx2 (bypass)
+  64 Envelop Bras Series    fx1 Chor+Rvrb  fx2 (bypass)
+  65 Sax Jam      Parallel  fx1 Dlay+Rvrb  fx2 EQ
+  66 Horn 5       Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  67 Series       Series    fx1 Chor+Rvrb  fx2 Chorus
+  68 FreeCom Bass Series    fx1 Chor+Gate  fx2 Chor+EQ
+  69 Slapow Bass  Series    fx1 Rvrb+Chor  fx2 Chor+EQ
+  70 Jug          Parallel  fx1 Chor+Rvrb  fx2 Delay
+  71 Brite Reeds  Series    fx1 Rvrb+EQ    fx2 (bypass)
+  72 Synth Vox    Series    fx1 EQ+Chor    fx2 Chor+Rvrb
+  73 Coflutie     Series    fx1 EQ+Rvrb    fx2 Exciter
+  74 Wind Flute   Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  75 Voice Chimes Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  76 Space Vox    Series    fx1 Rvrb+EQ    fx2 Chorus
+  77 SqareFade    Series    fx1 Chor+Rvrb  fx2 (bypass)
+  78 Mallet Flute Series    fx1 EQ+Rvrb    fx2 EQ+Chor
+  79 Electric Vox Series    fx1 Rvrb+EQ    fx2 Chor+Dlay
+  80 PanFifths    Series    fx1 EQ+Chor    fx2 Chor+Rvrb
+  81 Crib         Series    fx1 EQ+Chor    fx2 Chor+Rvrb
+  82 Bottle Bell  Series    fx1 EQ+Chor    fx2 Chor+Rvrb
+  83 Bellz        Series    fx1 Rvrb+Chor  fx2 (bypass)
+  84 Fantasy      Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  85 Big Al       Series    fx1 Chor+Rvrb  fx2 (bypass)
+  86 Pedro        Series    fx1 Rvrb+Chor  fx2 (bypass)
+  87 Sacizz       Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  88 Digitz       Series    fx1 EQ+Rvrb    fx2 Exciter
+  89 Brass Bell   Series    fx1 Rvrb+EQ    fx2 Chor+Dlay
+  90 Delopad      Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  91 Sawzad       Parallel  fx1 Rvrb+Chor  fx2 Chor+Dlay
+  92 Sax Bell     Parallel  fx1 Rvrb+Chor  fx2 Chor+Dlay
+  93 Resort       Series    fx1 Chor+EQ    fx2 Chor+Rvrb
+  94 Kotobu       Series    fx1 Chor+Rvrb  fx2 Dlay+Chor
+  95 Humbell      Parallel  fx1 Rvrb+Chor  fx2 Delay
+  96 Boice        Parallel  fx1 Rvrb+Chor  fx2 Delay
+  97 Ky3P         Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  98 Tempest      Series    fx1 Chor+EQ    fx2 Chor+Rvrb
+  99 Fadein       Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+Pgm1
+   0 DX7 Rhodes   Parallel  fx1 Chor+EQ    fx2 Reverb
+   1 Suitcase     Parallel  fx1 Chor+Rvrb  fx2 Gate
+   2 Super EP     Parallel  fx1 Chor+EQ    fx2 Reverb
+   3 New E.Piano  Parallel  fx1 Chor+Rvrb  fx2 Exciter
+   4 Elec.Grand   Series    fx1 EQ+Rvrb    fx2 Chor+Gate
+   5 Piano 1      Series    fx1 EQ+Rvrb    fx2 Chor+Gate
+   6 Grand Piano  Series    fx1 EQ+Rvrb    fx2 Chor+Gate
+   7 ResVoice     Parallel  fx1 Chor+Dlay  fx2 Rvrb+Chor
+   8 Asylum       Parallel  fx1 Chor+EQ    fx2 Rvrb+Chor
+   9 Mariah       Parallel  fx1 Chor+EQ    fx2 Rvrb+Chor
+  10 Hi Chyme     Parallel  fx1 Chor+Dlay  fx2 Rvrb+Chor
+  11 Angels       Parallel  fx1 Chor+EQ    fx2 Rvrb+Chor
+  12 Kalare Synth Parallel  fx1 Chor+Dlay  fx2 Rvrb+Chor
+  13 Synth Hit    Parallel  fx1 Chor+EQ    fx2 Rvrb+Chor
+  14 Gitron       Parallel  fx1 Chor+EQ    fx2 Rvrb+Chor
+  15 Heaven       Parallel  fx1 Chor+EQ    fx2 Rvrb+Chor
+  16 Arianne      Parallel  fx1 Chor+EQ    fx2 Rvrb+Chor
+  17 Brash!       Parallel  fx1 Chor+Dlay  fx2 Rvrb+Chor
+  18 Reson8       Parallel  fx1 Chor+Dlay  fx2 Rvrb+Chor
+  19 Quasar       Parallel  fx1 Chor+Dlay  fx2 Rvrb+Chor
+  20 Finger Bass  -         fx1 EQ         fx2 (bypass)
+  21 Roundwound   -         fx1 EQ         fx2 (bypass)
+  22 Slapper      -         fx1 EQ         fx2 (bypass)
+  23 NoFret Bass  -         fx1 EQ         fx2 Chorus
+  24 Contra Bass  -         fx1 EQ         fx2 (bypass)
+  25 Chorus Bass  Series    fx1 EQ+Chor    fx2 (bypass)
+  26 Mo'Bass      -         fx1 EQ         fx2 (bypass)
+  27 Wood Bass    -         fx1 EQ         fx2 (bypass)
+  28 SynBass 32   -         fx1 EQ         fx2 Chorus
+  29 Fuzz Bass    Series    fx1 Dist+EQ    fx2 (bypass)
+  30 Brass 4      Series    fx1 EQ+Rvrb    fx2 Chorus
+  31 Brass 5      Series    fx1 EQ+Rvrb    fx2 Chorus
+  32 Big Brass    Parallel  fx1 Rvrb+EQ    fx2 EQ+Chor
+  33 Trumpet      Parallel  fx1 Rvrb+EQ    fx2 (bypass)
+  34 Tubone       Parallel  fx1 Rvrb+EQ    fx2 (bypass)
+  35 Saxophone    Parallel  fx1 Rvrb+EQ    fx2 (bypass)
+  36 Double Reed  Parallel  fx1 Rvrb+EQ    fx2 (bypass)
+  37 Clarinet     Parallel  fx1 Rvrb+EQ    fx2 (bypass)
+  38 Flute & Perc Parallel  fx1 Rvrb+EQ    fx2 (bypass)
+  39 French Horn  Parallel  fx1 Rvrb+EQ    fx2 (bypass)
+  40 Fuller       Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  41 DigiBell     Series    fx1 Rvrb+Chor  fx2 (bypass)
+  42 Rock & Roll  Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  43 Bottle Breat Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  44 Em Whan      Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  45 Em Too       Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  46 Big          Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  47 Radar        Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  48 Space        Series    fx1 Rvrb+Chor  fx2 Dlay+Chor
+  49 Hit!         Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  50 Xciter       Series    fx1 EQ+Chor    fx2 Chor+Dlay
+  51 Worlds       Series    fx1 Chor+Rvrb  fx2 Dlay+Chor
+  52 Fuzzed       Series    fx1 Dist+Chor  fx2 Chor+Dlay
+  53 Orchestra    Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  54 DeeXer       Series    fx1 Chor+Rvrb  fx2 EQ+Chor
+  55 Pulser       Series    fx1 Chor+Dlay  fx2 Chor+Dlay
+  56 Life         Series    fx1 Chor+Rvrb  fx2 Dlay+Chor
+  57 Pink Ed      Series    fx1 Chor+Rvrb  fx2 Gate+Chor
+  58 Wisper       Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  59 Glitz        Series    fx1 Chor+Gate  fx2 Rvrb+Chor
+  60 Changer      Series    fx1 Chor+Dlay  fx2 Exciter
+  61 Vapor        Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  62 Peeper       Series    fx1 Chor+Rvrb  fx2 Chor+EQ
+  63 Semi         Series    fx1 Chor+Rvrb  fx2 Chor+Gate
+  64 Perkoid      Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  65 Cella        Series    fx1 Rvrb+EQ    fx2 Reverb
+  66 Punch        Series    fx1 EQ+Chor    fx2 (bypass)
+  67 Ensemble     Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  68 Exor         Series    fx1 Chor+Rvrb  fx2 Chor+Gate
+  69 Organy       Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  70 Maast        Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  71 Slow 1       Series    fx1 Chor+Rvrb  fx2 (bypass)
+  72 Klunker      Series    fx1 Gate+Chor  fx2 Chor+Dlay
+  73 Revolution   Series    fx1 Chor+Dlay  fx2 Chor+Gate
+  74 Starrt       Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  75 Angelic      Series    fx1 Chor+Rvrb  fx2 (bypass)
+  76 Replay       Series    fx1 Chor+Dlay  fx2 Chor+Dlay
+  77 Hold Me      Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  78 Mellotron    Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  79 Mirage       Series    fx1 Chor+Dlay  fx2 Chor+Gate
+  80 Kirica       Series    fx1 Chor+Gate  fx2 Chor+Rvrb
+  81 Swept        Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  82 Machine      Series    fx1 Chor+Gate  fx2 (bypass)
+  83 Data         Series    fx1 Chor+Rvrb  fx2 Dlay+Chor
+  84 Old Age      Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  85 Spacer       Series    fx1 Chor+Rvrb  fx2 Chor+Gate
+  86 Rise         Series    fx1 Chor+Rvrb  fx2 (bypass)
+  87 Harpsa Chord Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  88 Wave 3       Series    fx1 Chor+Rvrb  fx2 Chor+Dlay
+  89 Razhan       Series    fx1 Chor+Dlay  fx2 Chor+Rvrb
+  90 Drums&Bass 1 -         fx1 EQ         fx2 Reverb
+  91 Bass/Perc 1  -         fx1 Reverb     fx2 (bypass)
+  92 Bass/Perc 2  Series    fx1 EQ+Rvrb    fx2 Reverb
+  93 Bass/Perc 3  -         fx1 EQ         fx2 Reverb
+  94 Bass/Perc 4  -         fx1 EQ         fx2 Reverb
+  95 Tom Town     -         fx1 EQ         fx2 Reverb
+  96 Disco        Parallel  fx1 Chor+Rvrb  fx2 Chor+Dlay
+  97 Zyloaf       Series    fx1 Rvrb+EQ    fx2 Delay
+  98 Afro Vibes   Series    fx1 Chor+Rvrb  fx2 Exciter
+  99 Flunger      Series    fx1 EQ+Rvrb    fx2 Chorus

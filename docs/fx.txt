@@ -111,6 +111,17 @@ THINGS TO KNOW
 - Switching presets during playback can click - no crossfade yet.
 - song2wav renders a 3 second tail, so reverb and echo don't get chopped.
 
+VS THE REAL DPM V3
+(details + all 200 factory programs in docs/dpm_fx.txt)
+The DPM's fx1 route value is 0 Series, 1 Dual, 2 Parallel.  Its dual is
+our dua (left into A, right into B), its parallel is our par.  Like ours,
+fx2 has no route - its pairs always run in series.
+In the 200 factory programs fx1 is Series in most, Parallel in 34 (EPs,
+pads, brass/winds), and Dual NEVER.  So Cho+Plate (par) is DPM-like;
+Cho|Plate (dua) has no factory DPM equivalent.
+Most used: fx1 Chor+Rvrb (chorus into reverb, our Cho>Plate) in 72
+programs.  fx2 is mostly Chor+Dlay or bypassed (38 each).
+
 QUICK TEST
 Put a piano channel on CC91=60, then try CC102 with 0, 2, 3 and 9 to hear
 the different reverbs.
