@@ -1,0 +1,1281 @@
+Peavey DPM V3 factory programs - every fx setting  (written 2026-12-15)
+
+Decoded from Pgm0.sx / Pgm1.sx (see docs/dpm_fx.txt for the byte map,
+signal flow and type list).  Units from the sysex supplement:
+   mix      0-100, 0 all dry .. 100 all wet (per module)
+   lvl      fx output level 0-99.  fx1 Series has one level; Dual and
+            Parallel have A and B
+   send     fx2 send 0-99, pre-pan program signal into fx2
+   Reverb   type, size, HF damping, time (0.1s steps to 7.9s, then 1s)
+   Delay    L / R time 2.5-250ms in 2.5ms steps, feedback 0-99
+   Chorus   delay 0.5-25ms, rate 0-9.9Hz, depth 0-99, feedback 0-99
+   EQ       2 shelves: lo freq + gain, hi freq + gain, +-12dB
+   Gate     gated reverb type 1-3, density 0-9
+   Dist     amount 1-8
+   Exciter  emphasis freq, contour +-100 (the manual says it also has
+            the 2 band EQ - not shown here)
+A pair "A then B" runs A into B unless the route says otherwise.
+"kit: per-drum FX sends" - drum kit programs have send 0, but each drum
+in Kits.lst has its own FX value, most likely its fx2 send (unconfirmed).
+
+Pgm0  0 Dance Kit
+   fx1  lvl 88
+      A Exciter mix 62  freq 3.2k contour +33
+   fx2 send 0  lvl 76  (kit: per-drum FX sends)
+      A Reverb  mix 50  Hall Smooth damp 8kHz time 3.4s
+Pgm0  1 Techno Kit
+   fx1 Series  lvl 80
+      A EQ      mix 66  lo 125Hz +0dB  hi 8kHz +10dB
+      B Chorus  mix 15  dly 2ms rate 2.6Hz depth 42 fb 0
+   fx2 send 59  lvl 80
+      A Reverb  mix 40  Hall Large damp off time 3.5s
+Pgm0  2 Synth Kit
+   fx1  lvl 89
+      A Exciter mix 66  freq 2.1k contour +14
+   fx2 send 0  lvl 81  (kit: per-drum FX sends)
+      A Reverb  mix 40  Hall Medium damp off time 3.5s
+Pgm0  3 Rock Kit
+   fx1  lvl 65
+      A Exciter mix 68  freq 3.2k contour +13
+   fx2 send 0  lvl 50  (kit: per-drum FX sends)
+      A Reverb  mix 40  Hall Large damp 8kHz time 3.2s
+Pgm0  4 Effects Kit
+   fx1  lvl 74
+      A Reverb  mix 18  Hall Smooth damp 8kHz time 3.4s
+   fx2 send 53  lvl 88
+      A Delay   mix 35  L 185ms R 82.5ms fb 5
+Pgm0  5 Orchestra Hi
+   fx1 Series  lvl 75
+      A Reverb  mix  6  Plate Large damp 4kHz time 3.2s
+      B EQ      mix 50  lo 125Hz -5dB  hi 4kHz -12dB
+   fx2 send 36  lvl 58
+      A Delay   mix 11  L 250ms R 125ms fb 4
+Pgm0  6 Alto Sax
+   fx1 Series  lvl 84
+      A Reverb  mix 60  Hall Large damp 8kHz time 3.2s
+      B EQ      mix 79  lo 125Hz +5dB  hi 2kHz +8dB
+   fx2 send 31  lvl 37
+      A Reverb  mix 100  Hall Large damp off time 3.6s
+Pgm0  7 Attack Piano
+   fx1  lvl 93
+      A EQ      mix 100  lo 500Hz +4dB  hi 8kHz +2dB
+   fx2 send 43  lvl 78
+      A Reverb  mix 100  Hall Large damp 8kHz time 3.5s
+Pgm0  8 Brass Vibes
+   fx1 Series  lvl 99
+      A Chorus  mix 56  dly 1.5ms rate 2.1Hz depth 50 fb 0
+      B Reverb  mix 31  Room Large damp off time 2.5s
+   fx2 send 4  lvl 50
+      A Delay   mix 58  L 2.5ms R 2.5ms fb 0
+      B Chorus  mix 50  dly 0.5ms rate 0.0Hz depth 0 fb 0
+Pgm0  9 Piano Stack
+   fx1 Series  lvl 99
+      A Chorus  mix 50  dly 3ms rate 3.5Hz depth 32 fb 0
+      B EQ      mix 51  lo 500Hz -1dB  hi 4kHz +12dB
+   fx2 send 29  lvl 89
+      A Chorus  mix 44  dly 0.5ms rate 1.9Hz depth 40 fb 0
+      B Reverb  mix 86  Room Large damp off time 3.7s
+Pgm0 10 Ethereal Bas
+   fx1 Series  lvl 99
+      A EQ      mix 26  lo 125Hz +0dB  hi 4kHz +3dB
+      B Reverb  mix  8  Room Large damp off time 1.9s
+   fx2 (bypass)
+Pgm0 11 Acoustic Bas
+   fx1  lvl 99
+      A Reverb  mix 21  Room Medium damp 4kHz time 2.3s
+   fx2 (bypass)
+Pgm0 12 Wind
+   fx1 Series  lvl 99
+      A Chorus  mix 42  dly 6ms rate 0.5Hz depth 14 fb 0
+      B EQ      mix 32  lo 125Hz -3dB  hi 4kHz +0dB
+   fx2 send 75  lvl 56
+      A Reverb  mix 100  Room Large damp 8kHz time 7.1s
+Pgm0 13 Kwenk
+   fx1 Series  lvl 75
+      A Chorus  mix 100  dly 11ms rate 1.1Hz depth 50 fb 80
+      B Reverb  mix 92  Room Large damp off time 3.3s
+   fx2 send 37  lvl 42
+      A Delay   mix 100  L 250ms R 237.5ms fb 46
+      B EQ      mix 48  lo 125Hz +4dB  hi 2kHz +3dB
+Pgm0 14 Mandolin
+   fx1 Series  lvl 99
+      A EQ      mix 76  lo 125Hz -2dB  hi 2kHz +3dB
+      B Reverb  mix 19  Hall Large damp off time 2.3s
+   fx2 send 0  lvl 99  (send 0: fx2 silent)
+      A EQ      mix 50  lo 125Hz -3dB  hi 4kHz +2dB
+Pgm0 15 Air Pluck
+   fx1 Series  lvl 99
+      A Chorus  mix 100  dly 1ms rate 2.8Hz depth 62 fb 0
+      B Reverb  mix 51  Room Large damp off time 5.4s
+   fx2 send 44  lvl 59
+      A Chorus  mix 59  dly 2ms rate 2.1Hz depth 41 fb 0
+      B Delay   mix 62  L 42.5ms R 27.5ms fb 3
+Pgm0 16 Ked Bass
+   fx1 Series  lvl 99
+      A EQ      mix 50  lo 125Hz +12dB  hi 4kHz -2dB
+      B Reverb  mix  8  Room Medium damp 4kHz time 2.2s
+   fx2 send 0  lvl 0  (lvl 0: fx2 silent)
+      A Reverb  mix 50  Plate Small damp off time 1.6s
+Pgm0 17 Synth Bass 8
+   fx1  lvl 99
+      A Reverb  mix  6  Room Medium damp 2kHz time 2.2s
+   fx2 (bypass)
+Pgm0 18 Nyne Bass
+   fx1  lvl 74
+      A EQ      mix 37  lo 125Hz +3dB  hi 4kHz +4dB
+   fx2 (bypass)
+Pgm0 19 Oww Bass
+   fx1 Series  lvl 98
+      A EQ      mix 50  lo 125Hz +9dB  hi 4kHz -2dB
+      B Reverb  mix  6  Room Medium damp 1kHz time 2.0s
+   fx2 (bypass)
+Pgm0 20 Rock Guitar
+   fx1 Series  lvl 99
+      A Reverb  mix 28  Room Large damp 4kHz time 2.6s
+      B Chorus  mix 50  dly 1.5ms rate 3.1Hz depth 14 fb 0
+   fx2 send 44  lvl 41
+      A Delay   mix 69  L 250ms R 240ms fb 30
+      B Chorus  mix 12  dly 0.5ms rate 0.0Hz depth 0 fb 0
+Pgm0 21 Plucked Pad
+   fx1  lvl 80
+      A EQ      mix  7  lo 125Hz +2dB  hi 4kHz +12dB
+   fx2 send 16  lvl 99
+      A Chorus  mix 100  dly 1ms rate 2.6Hz depth 87 fb 0
+      B Reverb  mix 75  Room Large damp 8kHz time 3.7s
+Pgm0 22 E.Piano/Bass
+   fx1 Series  lvl 69
+      A Chorus  mix 48  dly 1.5ms rate 3.3Hz depth 35 fb 0
+      B Reverb  mix 25  Room Large damp 8kHz time 2.8s
+   fx2 send 10  lvl 70
+      A EQ      mix 100  lo 500Hz +5dB  hi 2kHz +5dB
+      B Chorus  mix 35  dly 2.5ms rate 2.9Hz depth 57 fb 0
+Pgm0 23 Dyno Rhodes
+   fx1 Series  lvl 99
+      A Chorus  mix 50  dly 1.5ms rate 3.3Hz depth 30 fb 0
+      B Reverb  mix 24  Room Large damp off time 3.3s
+   fx2 (bypass)
+Pgm0 24 Elec.Piano 1
+   fx1 Series  lvl 69
+      A Chorus  mix 48  dly 1.5ms rate 3.3Hz depth 35 fb 0
+      B Reverb  mix 13  Room Large damp 8kHz time 2.8s
+   fx2 send 10  lvl 70
+      A EQ      mix 100  lo 500Hz +5dB  hi 2kHz +5dB
+      B Chorus  mix 29  dly 2.5ms rate 2.9Hz depth 57 fb 0
+Pgm0 25 Piano Pad
+   fx1  lvl 76
+      A Reverb  mix  5  Room Large damp 4kHz time 4.2s
+   fx2 send 54  lvl 99
+      A Chorus  mix 100  dly 4ms rate 2.7Hz depth 44 fb 0
+      B Delay   mix 21  L 142.5ms R 180ms fb 0
+Pgm0 26 Mallet Pad
+   fx1 Series  lvl 99
+      A Chorus  mix 48  dly 1.5ms rate 3.5Hz depth 46 fb 0
+      B Reverb  mix 35  Hall Large damp off time 4.9s
+   fx2 send 44  lvl 89
+      A Chorus  mix 51  dly 2ms rate 2.2Hz depth 44 fb 0
+      B Delay   mix 22  L 215ms R 177.5ms fb 0
+Pgm0 27 Prince
+   fx1 Series  lvl 99
+      A Chorus  mix 44  dly 4ms rate 3.3Hz depth 69 fb 0
+      B Reverb  mix 26  Room Large damp off time 2.6s
+   fx2 send 55  lvl 64
+      A Chorus  mix 85  dly 2ms rate 3.4Hz depth 99 fb 0
+      B EQ      mix 100  lo 500Hz +6dB  hi 8kHz +12dB
+Pgm0 28 Elec.Organ
+   fx1 Series  lvl 91
+      A Chorus  mix 48  dly 1.5ms rate 3.3Hz depth 35 fb 0
+      B Reverb  mix 13  Room Large damp 8kHz time 2.8s
+   fx2 send 10  lvl 99
+      A EQ      mix 100  lo 500Hz +5dB  hi 2kHz +5dB
+      B Chorus  mix 29  dly 2.5ms rate 2.9Hz depth 57 fb 0
+Pgm0 29 Plucked
+   fx1 Series  lvl 99
+      A Chorus  mix 100  dly 1ms rate 2.8Hz depth 62 fb 0
+      B Reverb  mix 51  Room Large damp off time 5.4s
+   fx2 send 44  lvl 59
+      A Chorus  mix 59  dly 2ms rate 2.1Hz depth 41 fb 0
+      B Delay   mix 62  L 42.5ms R 27.5ms fb 3
+Pgm0 30 Rezpad
+   fx1 Series  lvl 96
+      A Chorus  mix 44  dly 2.5ms rate 2.7Hz depth 41 fb 0
+      B Reverb  mix 16  Room Large damp off time 2.8s
+   fx2 send 14  lvl 54
+      A Chorus  mix 62  dly 0.5ms rate 1.5Hz depth 23 fb 0
+      B Delay   mix 24  L 250ms R 202.5ms fb 31
+Pgm0 31 Ice Pick
+   fx1 Series  lvl 96
+      A Chorus  mix 48  dly 2ms rate 3.0Hz depth 56 fb 0
+      B Reverb  mix 43  Hall Large damp off time 5.5s
+   fx2 send 61  lvl 78
+      A EQ      mix 100  lo 125Hz +12dB  hi 4kHz +0dB
+      B Chorus  mix 100  dly 7ms rate 2.4Hz depth 57 fb 0
+Pgm0 32 Piano Synth
+   fx1 Series  lvl 61
+      A Chorus  mix 57  dly 2ms rate 3.0Hz depth 62 fb 0
+      B Reverb  mix 32  Hall Large damp 4kHz time 3.5s
+   fx2 send 32  lvl 42
+      A Chorus  mix 63  dly 2ms rate 2.8Hz depth 94 fb 0
+      B EQ      mix 100  lo 500Hz +6dB  hi 8kHz +12dB
+Pgm0 33 Fuzy
+   fx1 Series  lvl 61
+      A Chorus  mix 57  dly 2ms rate 3.0Hz depth 62 fb 0
+      B Reverb  mix 32  Hall Large damp 4kHz time 3.5s
+   fx2 send 3  lvl 42
+      A Chorus  mix 63  dly 2ms rate 2.8Hz depth 94 fb 0
+      B EQ      mix 100  lo 500Hz +6dB  hi 8kHz +12dB
+Pgm0 34 Analog Pad
+   fx1 Series  lvl 87
+      A Chorus  mix 86  dly 3ms rate 3.0Hz depth 34 fb 0
+      B Reverb  mix 50  Room Large damp 8kHz time 5.7s
+   fx2 send 32  lvl 49
+      A Chorus  mix 43  dly 1ms rate 2.7Hz depth 47 fb 0
+      B EQ      mix 100  lo 125Hz +12dB  hi 8kHz +1dB
+Pgm0 35 Elm Street
+   fx1 Series  lvl 99
+      A Chorus  mix 76  dly 1ms rate 2.9Hz depth 39 fb 0
+      B Reverb  mix 26  Hall Large damp 8kHz time 3.7s
+   fx2 send 66  lvl 46
+      A Chorus  mix 100  dly 2.5ms rate 3.3Hz depth 30 fb 0
+      B EQ      mix 100  lo 125Hz +8dB  hi 4kHz +3dB
+Pgm0 36 Rezone
+   fx1 Series  lvl 99
+      A Chorus  mix 76  dly 1ms rate 2.9Hz depth 39 fb 0
+      B Reverb  mix 26  Hall Large damp 8kHz time 3.7s
+   fx2 send 10  lvl 46
+      A Chorus  mix 100  dly 2.5ms rate 3.3Hz depth 30 fb 0
+      B EQ      mix 100  lo 125Hz +8dB  hi 4kHz +3dB
+Pgm0 37 Ethereal Pad
+   fx1 Series  lvl 72
+      A Chorus  mix 48  dly 2ms rate 3.0Hz depth 56 fb 0
+      B Reverb  mix 43  Hall Large damp off time 5.5s
+   fx2 send 61  lvl 58
+      A EQ      mix 100  lo 125Hz +12dB  hi 4kHz +0dB
+      B Chorus  mix 100  dly 7ms rate 2.4Hz depth 57 fb 0
+Pgm0 38 Matuka
+   fx1 Series  lvl 72
+      A Chorus  mix 88  dly 2ms rate 2.1Hz depth 56 fb 0
+      B Delay   mix  7  L 207.5ms R 232.5ms fb 10
+   fx2 send 25  lvl 58
+      A EQ      mix 100  lo 125Hz +12dB  hi 4kHz +0dB
+      B Chorus  mix 100  dly 0.5ms rate 0.2Hz depth 0 fb 0
+Pgm0 39 Evolution Pa
+   fx1 Series  lvl 96
+      A Chorus  mix 48  dly 2ms rate 3.0Hz depth 56 fb 0
+      B Reverb  mix 43  Hall Large damp off time 5.5s
+   fx2 send 61  lvl 78
+      A EQ      mix 100  lo 125Hz +12dB  hi 4kHz +0dB
+      B Chorus  mix 100  dly 7ms rate 2.4Hz depth 57 fb 0
+Pgm0 40 Breath Pad
+   fx1 Series  lvl 99
+      A EQ      mix 48  lo 125Hz +0dB  hi 4kHz +3dB
+      B Chorus  mix 100  dly 2ms rate 5.3Hz depth 30 fb 0
+   fx2 send 85  lvl 99
+      A Chorus  mix 42  dly 1.5ms rate 2.9Hz depth 57 fb 0
+      B Reverb  mix 63  Hall Smooth damp off time 4.8s
+Pgm0 41 Vapor Pluck
+   fx1 Series  lvl 99
+      A EQ      mix  0  lo 125Hz +0dB  hi 4kHz +3dB
+      B Chorus  mix 44  dly 2ms rate 2.3Hz depth 77 fb 0
+   fx2 send 35  lvl 99
+      A Chorus  mix 44  dly 1.5ms rate 2.9Hz depth 57 fb 0
+      B Reverb  mix 63  Hall Smooth damp 8kHz time 4.3s
+Pgm0 42 Air Gutt
+   fx1 Series  lvl 99
+      A Chorus  mix 44  dly 1.5ms rate 2.1Hz depth 70 fb 0
+      B Reverb  mix 47  Room Large damp 8kHz time 4.0s
+   fx2 send 0  lvl 0  (lvl 0: fx2 silent)
+      A EQ      mix 53  lo 125Hz -5dB  hi 4kHz +12dB
+      B Chorus  mix 54  dly 0.5ms rate 2.6Hz depth 39 fb 0
+Pgm0 43 Reaching
+   fx1 Series  lvl 99
+      A EQ      mix  0  lo 125Hz +0dB  hi 4kHz +3dB
+      B Chorus  mix 88  dly 2ms rate 2.3Hz depth 77 fb 0
+   fx2 send 21  lvl 99
+      A Chorus  mix 43  dly 1.5ms rate 2.9Hz depth 57 fb 0
+      B Reverb  mix 52  Hall Smooth damp 8kHz time 4.3s
+Pgm0 44 Hydro
+   fx1 Series  lvl 99
+      A EQ      mix 48  lo 125Hz +0dB  hi 4kHz +3dB
+      B Chorus  mix 100  dly 2ms rate 5.3Hz depth 30 fb 0
+   fx2 send 85  lvl 99
+      A Chorus  mix 42  dly 1.5ms rate 2.9Hz depth 57 fb 0
+      B Reverb  mix 63  Hall Smooth damp off time 4.8s
+Pgm0 45 Laisix
+   fx1 Series  lvl 63
+      A EQ      mix 48  lo 125Hz +0dB  hi 4kHz +12dB
+      B Chorus  mix 100  dly 3.5ms rate 2.6Hz depth 70 fb 0
+   fx2 send 85  lvl 63
+      A Chorus  mix 44  dly 1.5ms rate 2.9Hz depth 57 fb 0
+      B Reverb  mix 54  Hall Smooth damp off time 5.4s
+Pgm0 46 Yucko
+   fx1 Parallel  lvl A 60 B 60
+      A Chorus  mix 33  dly 4ms rate 1.6Hz depth 46 fb 0
+      B Reverb  mix 32  Room Large damp 8kHz time 3.2s
+   fx2 send 0  lvl 0  (lvl 0: fx2 silent)
+      A Chorus  mix 100  dly 0.5ms rate 0.0Hz depth 0 fb 0
+Pgm0 47 Trisky
+   fx1  lvl 68
+      A Reverb  mix 40  Room Large damp 4kHz time 3.4s
+   fx2 (bypass)
+Pgm0 48 Xenon
+   fx1 Series  lvl 99
+      A EQ      mix 48  lo 125Hz +0dB  hi 4kHz +12dB
+      B Chorus  mix 100  dly 3.5ms rate 2.6Hz depth 70 fb 0
+   fx2 send 85  lvl 99
+      A Chorus  mix 44  dly 1.5ms rate 2.9Hz depth 57 fb 0
+      B Reverb  mix 54  Hall Smooth damp off time 5.4s
+Pgm0 49 So Low
+   fx1 Series  lvl 75
+      A Reverb  mix 19  Hall Smooth damp off time 4.8s
+      B Chorus  mix 50  dly 0.5ms rate 3.3Hz depth 42 fb 0
+   fx2 send 44  lvl 36
+      A Chorus  mix 39  dly 0.5ms rate 0.0Hz depth 0 fb 0
+      B Delay   mix 67  L 250ms R 240ms fb 34
+Pgm0 50 Horn Vox
+   fx1 Series  lvl 99
+      A Chorus  mix 40  dly 2ms rate 2.4Hz depth 47 fb 0
+      B Reverb  mix 84  Room Large damp off time 4.4s
+   fx2 send 28  lvl 62
+      A Chorus  mix 50  dly 2ms rate 2.6Hz depth 46 fb 0
+      B Delay   mix 30  L 242.5ms R 220ms fb 30
+Pgm0 51 Flying
+   fx1 Series  lvl 72
+      A Chorus  mix 48  dly 2ms rate 3.0Hz depth 56 fb 0
+      B Reverb  mix 43  Hall Large damp off time 5.5s
+   fx2 send 62  lvl 58
+      A Delay   mix 35  L 202.5ms R 227.5ms fb 43
+      B Chorus  mix 100  dly 7ms rate 2.4Hz depth 57 fb 0
+Pgm0 52 Caliope
+   fx1 Series  lvl 99
+      A EQ      mix 50  lo 500Hz -4dB  hi 4kHz +8dB
+      B Reverb  mix 25  Room Large damp 8kHz time 3.8s
+   fx2 send 42  lvl 82
+      A Chorus  mix 63  dly 8ms rate 5.3Hz depth 51 fb 0
+      B Delay   mix 36  L 157.5ms R 202.5ms fb 31
+Pgm0 53 Bell Strings
+   fx1 Series  lvl 80
+      A Chorus  mix 50  dly 1.5ms rate 3.2Hz depth 41 fb 0
+      B Reverb  mix 40  Hall Large damp 8kHz time 4.7s
+   fx2 (bypass)
+Pgm0 54 Horn Strings
+   fx1 Series  lvl 99
+      A Chorus  mix 40  dly 2ms rate 2.4Hz depth 47 fb 0
+      B Reverb  mix 84  Room Large damp off time 4.4s
+   fx2 send 28  lvl 62
+      A Chorus  mix 50  dly 2ms rate 2.6Hz depth 46 fb 0
+      B Delay   mix 30  L 242.5ms R 220ms fb 30
+Pgm0 55 Enorms
+   fx1 Series  lvl 99
+      A Chorus  mix 40  dly 2ms rate 2.4Hz depth 47 fb 0
+      B Reverb  mix 84  Room Large damp off time 4.4s
+   fx2 send 28  lvl 62
+      A Chorus  mix 50  dly 2ms rate 2.6Hz depth 46 fb 0
+      B Delay   mix 30  L 242.5ms R 220ms fb 30
+Pgm0 56 PXfilm
+   fx1 Series  lvl 72
+      A Chorus  mix 48  dly 2ms rate 3.0Hz depth 56 fb 0
+      B Reverb  mix 43  Hall Large damp off time 5.5s
+   fx2 send 61  lvl 58
+      A EQ      mix 100  lo 125Hz +12dB  hi 4kHz +0dB
+      B Chorus  mix 100  dly 7ms rate 2.4Hz depth 57 fb 0
+Pgm0 57 Xero
+   fx1 Series  lvl 72
+      A Chorus  mix 48  dly 2ms rate 3.0Hz depth 56 fb 0
+      B Reverb  mix 43  Hall Large damp off time 5.5s
+   fx2 send 61  lvl 58
+      A EQ      mix 100  lo 125Hz +12dB  hi 4kHz +0dB
+      B Chorus  mix 100  dly 7ms rate 2.4Hz depth 57 fb 0
+Pgm0 58 Glassbow
+   fx1 Series  lvl 75
+      A Chorus  mix 24  dly 2.5ms rate 3.0Hz depth 49 fb 0
+      B Reverb  mix 46  Hall Large damp 2kHz time 6.4s
+   fx2 send 46  lvl 55
+      A Chorus  mix 41  dly 24.5ms rate 0.6Hz depth 99 fb 90
+      B Delay   mix 50  L 237.5ms R 250ms fb 65
+Pgm0 59 Clowns
+   fx1 Series  lvl 81
+      A Chorus  mix 60  dly 0.5ms rate 9.3Hz depth 19 fb 0
+      B Reverb  mix 20  Hall Smooth damp off time 5.6s
+   fx2 send 58  lvl 57
+      A Delay   mix 100  L 117.5ms R 195ms fb 57
+      B Chorus  mix 85  dly 1.5ms rate 2.8Hz depth 52 fb 0
+Pgm0 60 Brass Swell
+   fx1 Series  lvl 91
+      A Reverb  mix 48  Hall Smooth damp off time 3.3s
+      B Chorus  mix 28  dly 2.5ms rate 3.2Hz depth 38 fb 0
+   fx2 send 16  lvl 34
+      A Chorus  mix 52  dly 0.5ms rate 3.3Hz depth 54 fb 0
+      B EQ      mix 100  lo 250Hz +0dB  hi 4kHz +12dB
+Pgm0 61 Keystone
+   fx1 Parallel  lvl A 0 B 82
+      A Reverb  mix 76  Room Large damp off time 4.1s
+      B Chorus  mix 34  dly 7.5ms rate 0.1Hz depth 23 fb 0
+   fx2 send 8  lvl 44
+      A Delay   mix 53  L 250ms R 250ms fb 17
+Pgm0 62 Tic Brass
+   fx1 Series  lvl 88
+      A Chorus  mix 50  dly 1.5ms rate 2.5Hz depth 50 fb 0
+      B Reverb  mix 27  Room Large damp 8kHz time 4.2s
+   fx2 (bypass)
+Pgm0 63 Mallet Brass
+   fx1 Series  lvl 78
+      A Chorus  mix 50  dly 1.5ms rate 2.5Hz depth 50 fb 0
+      B Reverb  mix 27  Room Large damp 8kHz time 4.2s
+   fx2 (bypass)
+Pgm0 64 Envelop Bras
+   fx1 Series  lvl 78
+      A Chorus  mix 50  dly 1.5ms rate 2.5Hz depth 50 fb 0
+      B Reverb  mix 27  Room Large damp 8kHz time 4.2s
+   fx2 (bypass)
+Pgm0 65 Sax Jam
+   fx1 Parallel  lvl A 66 B 66
+      A Delay   mix  5  L 250ms R 250ms fb 34
+      B Reverb  mix 48  Room Large damp 4kHz time 3.0s
+   fx2 send 31  lvl 21
+      A EQ      mix 100  lo 125Hz -2dB  hi 4kHz +12dB
+Pgm0 66 Horn 5
+   fx1 Series  lvl 76
+      A Chorus  mix 25  dly 2ms rate 2.0Hz depth 32 fb 0
+      B Reverb  mix 40  Hall Smooth damp off time 3.6s
+   fx2 send 22  lvl 57
+      A Chorus  mix 89  dly 2ms rate 2.9Hz depth 39 fb 0
+      B Delay   mix 10  L 220ms R 250ms fb 0
+Pgm0 67 Series
+   fx1 Series  lvl 50
+      A Chorus  mix 52  dly 1ms rate 2.8Hz depth 64 fb 0
+      B Reverb  mix 51  Hall Smooth damp off time 5.3s
+   fx2 send 0  lvl 57  (send 0: fx2 silent)
+      A Chorus  mix 100  dly 2.5ms rate 2.8Hz depth 55 fb 0
+Pgm0 68 FreeCom Bass
+   fx1 Series  lvl 99
+      A Chorus  mix 33  dly 1ms rate 1.9Hz depth 40 fb 0
+      B Gate    mix 20  Gate1 density 0
+   fx2 send 42  lvl 56
+      A Chorus  mix 100  dly 2.5ms rate 2.6Hz depth 49 fb 0
+      B EQ      mix 100  lo 125Hz +12dB  hi 2kHz +12dB
+Pgm0 69 Slapow Bass
+   fx1 Series  lvl 99
+      A Reverb  mix 14  Room Small damp 8kHz time 3.0s
+      B Chorus  mix 50  dly 0.5ms rate 3.3Hz depth 42 fb 0
+   fx2 send 44  lvl 80
+      A Chorus  mix 25  dly 1.5ms rate 3.1Hz depth 34 fb 0
+      B EQ      mix 100  lo 125Hz +12dB  hi 2kHz +4dB
+Pgm0 70 Jug
+   fx1 Parallel  lvl A 65 B 65
+      A Chorus  mix 28  dly 2.5ms rate 2.4Hz depth 25 fb 0
+      B Reverb  mix 84  Room Large damp 8kHz time 3.7s
+   fx2 send 36  lvl 65
+      A Delay   mix  0  L 87.5ms R 40ms fb 41
+Pgm0 71 Brite Reeds
+   fx1 Series  lvl 99
+      A Reverb  mix 26  Hall Large damp 8kHz time 4.7s
+      B EQ      mix 100  lo 500Hz +2dB  hi 1kHz -1dB
+   fx2 (bypass)
+Pgm0 72 Synth Vox
+   fx1 Series  lvl 99
+      A EQ      mix  0  lo 125Hz +0dB  hi 4kHz +3dB
+      B Chorus  mix 88  dly 2ms rate 2.3Hz depth 77 fb 0
+   fx2 send 62  lvl 99
+      A Chorus  mix 43  dly 1.5ms rate 2.9Hz depth 57 fb 0
+      B Reverb  mix 52  Hall Smooth damp 8kHz time 4.3s
+Pgm0 73 Coflutie
+   fx1 Series  lvl 99
+      A EQ      mix 100  lo 500Hz -12dB  hi 4kHz +12dB
+      B Reverb  mix 75  Hall Large damp off time 4.9s
+   fx2 send 14  lvl 99
+      A Exciter mix 12  freq 3.2k contour +0
+Pgm0 74 Wind Flute
+   fx1 Series  lvl 75
+      A Chorus  mix 24  dly 2.5ms rate 3.0Hz depth 49 fb 0
+      B Reverb  mix 46  Hall Large damp 2kHz time 6.4s
+   fx2 send 46  lvl 55
+      A Chorus  mix 41  dly 24.5ms rate 0.6Hz depth 99 fb 90
+      B Delay   mix 50  L 237.5ms R 250ms fb 65
+Pgm0 75 Voice Chimes
+   fx1 Series  lvl 89
+      A Chorus  mix 50  dly 3.5ms rate 3.5Hz depth 23 fb 0
+      B Delay   mix 28  L 250ms R 222.5ms fb 39
+   fx2 send 45  lvl 99
+      A Chorus  mix 54  dly 2ms rate 2.7Hz depth 5 fb 0
+      B Reverb  mix 100  Hall Smooth damp off time 5.9s
+Pgm0 76 Space Vox
+   fx1 Series  lvl 80
+      A Reverb  mix 60  Hall Large damp 8kHz time 3.6s
+      B EQ      mix 100  lo 250Hz +3dB  hi 4kHz +12dB
+   fx2 send 29  lvl 45
+      A Chorus  mix 50  dly 7ms rate 3.1Hz depth 30 fb 0
+Pgm0 77 SqareFade
+   fx1 Series  lvl 93
+      A Chorus  mix 63  dly 7ms rate 3.1Hz depth 47 fb 0
+      B Reverb  mix 50  Room Large damp off time 5.4s
+   fx2 (bypass)
+Pgm0 78 Mallet Flute
+   fx1 Series  lvl 99
+      A EQ      mix 100  lo 500Hz +0dB  hi 4kHz +12dB
+      B Reverb  mix 27  Hall Smooth damp off time 4.9s
+   fx2 send 48  lvl 76
+      A EQ      mix 100  lo 250Hz +0dB  hi 4kHz +12dB
+      B Chorus  mix 69  dly 1.5ms rate 2.7Hz depth 47 fb 0
+Pgm0 79 Electric Vox
+   fx1 Series  lvl 80
+      A Reverb  mix 56  Hall Smooth damp off time 6.1s
+      B EQ      mix 100  lo 250Hz +2dB  hi 2kHz +12dB
+   fx2 send 0  lvl 48  (send 0: fx2 silent)
+      A Chorus  mix 29  dly 1.5ms rate 2.9Hz depth 62 fb 0
+      B Delay   mix 24  L 182.5ms R 212.5ms fb 51
+Pgm0 80 PanFifths
+   fx1 Series  lvl 99
+      A EQ      mix  0  lo 125Hz +0dB  hi 4kHz +3dB
+      B Chorus  mix 88  dly 2ms rate 2.3Hz depth 77 fb 0
+   fx2 send 29  lvl 99
+      A Chorus  mix 43  dly 1.5ms rate 2.9Hz depth 57 fb 0
+      B Reverb  mix 52  Hall Smooth damp 8kHz time 4.3s
+Pgm0 81 Crib
+   fx1 Series  lvl 99
+      A EQ      mix  0  lo 125Hz +0dB  hi 4kHz +3dB
+      B Chorus  mix 88  dly 2ms rate 2.3Hz depth 77 fb 0
+   fx2 send 21  lvl 99
+      A Chorus  mix 43  dly 1.5ms rate 2.9Hz depth 57 fb 0
+      B Reverb  mix 52  Hall Smooth damp 8kHz time 4.3s
+Pgm0 82 Bottle Bell
+   fx1 Series  lvl 99
+      A EQ      mix  0  lo 125Hz +0dB  hi 4kHz +3dB
+      B Chorus  mix 88  dly 2ms rate 2.3Hz depth 77 fb 0
+   fx2 send 29  lvl 99
+      A Chorus  mix 43  dly 1.5ms rate 2.9Hz depth 57 fb 0
+      B Reverb  mix 52  Hall Smooth damp 8kHz time 4.3s
+Pgm0 83 Bellz
+   fx1 Series  lvl 99
+      A Reverb  mix 27  Room Large damp off time 3.8s
+      B Chorus  mix 18  dly 2.5ms rate 1.8Hz depth 58 fb 0
+   fx2 (bypass)
+Pgm0 84 Fantasy
+   fx1 Series  lvl 93
+      A Chorus  mix 29  dly 2.5ms rate 3.2Hz depth 46 fb 0
+      B Reverb  mix 43  Room Large damp off time 4.2s
+   fx2 send 0  lvl 72  (send 0: fx2 silent)
+      A Chorus  mix 100  dly 1.5ms rate 3.1Hz depth 61 fb 0
+      B Delay   mix 100  L 47.5ms R 75ms fb 0
+Pgm0 85 Big Al
+   fx1 Series  lvl 71
+      A Chorus  mix 49  dly 2ms rate 0.5Hz depth 45 fb 0
+      B Reverb  mix 41  Hall Large damp off time 4.5s
+   fx2 (bypass)
+Pgm0 86 Pedro
+   fx1 Series  lvl 99
+      A Reverb  mix 64  Plate Large damp off time 5.7s
+      B Chorus  mix 55  dly 2.5ms rate 3.7Hz depth 58 fb 0
+   fx2 (bypass)
+Pgm0 87 Sacizz
+   fx1 Series  lvl 96
+      A Chorus  mix 65  dly 2.5ms rate 2.7Hz depth 53 fb 0
+      B Reverb  mix 29  Hall Smooth damp off time 5.9s
+   fx2 send 73  lvl 58
+      A Chorus  mix 68  dly 1ms rate 2.4Hz depth 63 fb 10
+      B Delay   mix 28  L 250ms R 242.5ms fb 21
+Pgm0 88 Digitz
+   fx1 Series  lvl 99
+      A EQ      mix 100  lo 500Hz -12dB  hi 4kHz +12dB
+      B Reverb  mix 27  Hall Smooth damp off time 4.9s
+   fx2 send 0  lvl 0  (lvl 0: fx2 silent)
+      A Exciter mix 31  freq 3.2k contour +0
+Pgm0 89 Brass Bell
+   fx1 Series  lvl 70
+      A Reverb  mix 31  Room Large damp off time 3.8s
+      B EQ      mix 64  lo 125Hz +3dB  hi 4kHz +3dB
+   fx2 send 51  lvl 62
+      A Chorus  mix 64  dly 9.5ms rate 3.7Hz depth 45 fb 0
+      B Delay   mix 67  L 172.5ms R 250ms fb 22
+Pgm0 90 Delopad
+   fx1 Series  lvl 80
+      A Chorus  mix 76  dly 2.5ms rate 3.2Hz depth 46 fb 0
+      B Reverb  mix 43  Room Large damp off time 4.2s
+   fx2 send 37  lvl 61
+      A Chorus  mix 100  dly 1.5ms rate 3.1Hz depth 61 fb 0
+      B Delay   mix 100  L 237.5ms R 157.5ms fb 71
+Pgm0 91 Sawzad
+   fx1 Parallel  lvl A 56 B 56
+      A Reverb  mix 33  Hall Large damp off time 6.5s
+      B Chorus  mix 60  dly 25ms rate 4.1Hz depth 42 fb 19
+   fx2 send 46  lvl 35
+      A Chorus  mix 78  dly 2ms rate 3.2Hz depth 58 fb 0
+      B Delay   mix 98  L 250ms R 232.5ms fb 70
+Pgm0 92 Sax Bell
+   fx1 Parallel  lvl A 56 B 56
+      A Reverb  mix 33  Hall Large damp off time 6.5s
+      B Chorus  mix 60  dly 25ms rate 4.1Hz depth 42 fb 19
+   fx2 send 36  lvl 35
+      A Chorus  mix 78  dly 2ms rate 3.2Hz depth 58 fb 0
+      B Delay   mix 98  L 250ms R 232.5ms fb 70
+Pgm0 93 Resort
+   fx1 Series  lvl 68
+      A Chorus  mix 39  dly 2ms rate 3.5Hz depth 37 fb 0
+      B EQ      mix 70  lo 125Hz +2dB  hi 2kHz +3dB
+   fx2 send 68  lvl 60
+      A Chorus  mix 69  dly 2.5ms rate 3.2Hz depth 61 fb 0
+      B Reverb  mix 100  Room Large damp 8kHz time 2.7s
+Pgm0 94 Kotobu
+   fx1 Series  lvl 76
+      A Chorus  mix 56  dly 0.5ms rate 2.5Hz depth 71 fb 0
+      B Reverb  mix 48  Hall Smooth damp off time 3.6s
+   fx2 send 46  lvl 43
+      A Delay   mix 100  L 197.5ms R 200ms fb 44
+      B Chorus  mix 60  dly 3.5ms rate 0.0Hz depth 0 fb 0
+Pgm0 95 Humbell
+   fx1 Parallel  lvl A 70 B 70
+      A Reverb  mix 33  Hall Large damp off time 6.5s
+      B Chorus  mix 60  dly 25ms rate 4.1Hz depth 42 fb 19
+   fx2 send 36  lvl 70
+      A Delay   mix 48  L 87.5ms R 40ms fb 41
+Pgm0 96 Boice
+   fx1 Parallel  lvl A 80 B 80
+      A Reverb  mix 33  Hall Large damp off time 6.5s
+      B Chorus  mix 60  dly 25ms rate 4.1Hz depth 42 fb 19
+   fx2 send 36  lvl 80
+      A Delay   mix 48  L 87.5ms R 40ms fb 41
+Pgm0 97 Ky3P
+   fx1 Series  lvl 88
+      A Chorus  mix 48  dly 2ms rate 3.0Hz depth 56 fb 0
+      B Reverb  mix 43  Hall Large damp off time 5.5s
+   fx2 send 61  lvl 64
+      A EQ      mix 100  lo 125Hz +12dB  hi 4kHz +6dB
+      B Chorus  mix 100  dly 7ms rate 2.4Hz depth 57 fb 0
+Pgm0 98 Tempest
+   fx1 Series  lvl 66
+      A Chorus  mix 39  dly 2ms rate 3.5Hz depth 37 fb 0
+      B EQ      mix 70  lo 125Hz +5dB  hi 2kHz +9dB
+   fx2 send 68  lvl 56
+      A Chorus  mix 69  dly 2.5ms rate 3.2Hz depth 61 fb 0
+      B Reverb  mix 100  Room Large damp 8kHz time 2.7s
+Pgm0 99 Fadein
+   fx1 Series  lvl 93
+      A Chorus  mix 29  dly 2.5ms rate 3.2Hz depth 46 fb 0
+      B Reverb  mix 43  Room Large damp off time 4.2s
+   fx2 send 0  lvl 72  (send 0: fx2 silent)
+      A Chorus  mix 100  dly 1.5ms rate 3.1Hz depth 61 fb 0
+      B Delay   mix 100  L 47.5ms R 75ms fb 0
+Pgm1  0 DX7 Rhodes
+   fx1 Parallel  lvl A 78 B 78
+      A Chorus  mix 27  dly 21.5ms rate 2.1Hz depth 53 fb 0
+      B EQ      mix 100  lo 125Hz -3dB  hi 8kHz +8dB
+   fx2 send 99  lvl 35
+      A Reverb  mix 100  Hall Large damp 8kHz time 2.9s
+Pgm1  1 Suitcase
+   fx1 Parallel  lvl A 80 B 80
+      A Chorus  mix 28  dly 21.5ms rate 1.7Hz depth 17 fb 8
+      B Reverb  mix 20  Room Smooth damp 8kHz time 3.2s
+   fx2 send 99  lvl 34
+      A Gate    mix 81  Gate2 density 1
+Pgm1  2 Super EP
+   fx1 Parallel  lvl A 77 B 75
+      A Chorus  mix 27  dly 21.5ms rate 2.1Hz depth 53 fb 0
+      B EQ      mix 100  lo 125Hz -3dB  hi 8kHz +8dB
+   fx2 send 99  lvl 20
+      A Reverb  mix 100  Hall Large damp 8kHz time 2.9s
+Pgm1  3 New E.Piano
+   fx1 Parallel  lvl A 82 B 82
+      A Chorus  mix 30  dly 20.5ms rate 2.1Hz depth 39 fb 0
+      B Reverb  mix 25  Room Smooth damp 8kHz time 3.2s
+   fx2 send 90  lvl 17
+      A Exciter mix  7  freq 3.2k contour +0
+Pgm1  4 Elec.Grand
+   fx1 Series  lvl 73
+      A EQ      mix 100  lo 500Hz +7dB  hi 4kHz +4dB
+      B Reverb  mix 23  Plate Smooth damp off time 3.1s
+   fx2 send 34  lvl 53
+      A Chorus  mix 26  dly 0.5ms rate 0.3Hz depth 48 fb 48
+      B Gate    mix  8  Gate2 density 0
+Pgm1  5 Piano 1
+   fx1 Series  lvl 78
+      A EQ      mix 100  lo 250Hz +9dB  hi 2kHz -4dB
+      B Reverb  mix 23  Hall Medium damp 4kHz time 3.6s
+   fx2 send 36  lvl 55
+      A Chorus  mix 24  dly 10ms rate 0.9Hz depth 56 fb 0
+      B Gate    mix  7  Gate1 density 0
+Pgm1  6 Grand Piano
+   fx1 Series  lvl 80
+      A EQ      mix 100  lo 250Hz +9dB  hi 2kHz -4dB
+      B Reverb  mix  9  Hall Large damp 8kHz time 4.4s
+   fx2 send 36  lvl 65
+      A Chorus  mix 43  dly 21ms rate 0.2Hz depth 38 fb 0
+      B Gate    mix  7  Gate2 density 0
+Pgm1  7 ResVoice
+   fx1 Parallel  lvl A 76 B 76
+      A Chorus  mix 68  dly 24.5ms rate 1.4Hz depth 50 fb 5
+      B Delay   mix 25  L 250ms R 250ms fb 48
+   fx2 send 50  lvl 60
+      A Reverb  mix 69  Hall Large damp off time 3.6s
+      B Chorus  mix 78  dly 20ms rate 2.2Hz depth 50 fb 0
+Pgm1  8 Asylum
+   fx1 Parallel  lvl A 77 B 77
+      A Chorus  mix 71  dly 18ms rate 2.2Hz depth 61 fb 4
+      B EQ      mix 100  lo 125Hz -6dB  hi 8kHz +12dB
+   fx2 send 56  lvl 62
+      A Reverb  mix 65  Hall Smooth damp off time 4.0s
+      B Chorus  mix 80  dly 20ms rate 1.0Hz depth 39 fb 0
+Pgm1  9 Mariah
+   fx1 Parallel  lvl A 73 B 73
+      A Chorus  mix 57  dly 18ms rate 1.7Hz depth 61 fb 10
+      B EQ      mix 100  lo 500Hz +5dB  hi 8kHz +12dB
+   fx2 send 50  lvl 67
+      A Reverb  mix 47  Hall Large damp off time 4.0s
+      B Chorus  mix 80  dly 20ms rate 1.0Hz depth 39 fb 0
+Pgm1 10 Hi Chyme
+   fx1 Parallel  lvl A 76 B 76
+      A Chorus  mix 68  dly 24.5ms rate 1.4Hz depth 50 fb 5
+      B Delay   mix 25  L 250ms R 250ms fb 48
+   fx2 send 81  lvl 60
+      A Reverb  mix 69  Hall Large damp off time 3.6s
+      B Chorus  mix 78  dly 20ms rate 2.2Hz depth 50 fb 0
+Pgm1 11 Angels
+   fx1 Parallel  lvl A 77 B 77
+      A Chorus  mix 71  dly 18ms rate 2.2Hz depth 61 fb 4
+      B EQ      mix 100  lo 125Hz -6dB  hi 8kHz +12dB
+   fx2 send 80  lvl 62
+      A Reverb  mix 65  Hall Smooth damp off time 4.0s
+      B Chorus  mix 80  dly 20ms rate 1.0Hz depth 39 fb 0
+Pgm1 12 Kalare Synth
+   fx1 Parallel  lvl A 72 B 72
+      A Chorus  mix 68  dly 24.5ms rate 1.4Hz depth 50 fb 5
+      B Delay   mix 20  L 92.5ms R 125ms fb 21
+   fx2 send 40  lvl 61
+      A Reverb  mix 69  Hall Large damp off time 3.6s
+      B Chorus  mix 78  dly 20ms rate 2.2Hz depth 50 fb 0
+Pgm1 13 Synth Hit
+   fx1 Parallel  lvl A 69 B 69
+      A Chorus  mix 57  dly 2.5ms rate 1.4Hz depth 73 fb 27
+      B EQ      mix 100  lo 500Hz +5dB  hi 8kHz +12dB
+   fx2 send 73  lvl 55
+      A Reverb  mix 42  Hall Large damp off time 3.4s
+      B Chorus  mix 80  dly 20ms rate 1.3Hz depth 39 fb 0
+Pgm1 14 Gitron
+   fx1 Parallel  lvl A 79 B 79
+      A Chorus  mix 56  dly 3.5ms rate 0.7Hz depth 57 fb 58
+      B EQ      mix 100  lo 500Hz +5dB  hi 8kHz +12dB
+   fx2 send 70  lvl 61
+      A Reverb  mix 38  Hall Large damp 4kHz time 3.8s
+      B Chorus  mix 77  dly 20ms rate 2.0Hz depth 76 fb 0
+Pgm1 15 Heaven
+   fx1 Parallel  lvl A 70 B 70
+      A Chorus  mix 57  dly 18ms rate 1.7Hz depth 61 fb 10
+      B EQ      mix 100  lo 500Hz +5dB  hi 8kHz +12dB
+   fx2 send 50  lvl 67
+      A Reverb  mix 47  Hall Large damp off time 4.0s
+      B Chorus  mix 80  dly 20ms rate 1.0Hz depth 39 fb 0
+Pgm1 16 Arianne
+   fx1 Parallel  lvl A 63 B 63
+      A Chorus  mix 57  dly 2ms rate 0.8Hz depth 77 fb 47
+      B EQ      mix 100  lo 500Hz +5dB  hi 8kHz +12dB
+   fx2 send 46  lvl 57
+      A Reverb  mix 45  Hall Large damp 8kHz time 2.5s
+      B Chorus  mix 80  dly 20ms rate 1.3Hz depth 39 fb 0
+Pgm1 17 Brash!
+   fx1 Parallel  lvl A 77 B 77
+      A Chorus  mix 19  dly 3ms rate 2.6Hz depth 66 fb 17
+      B Delay   mix 16  L 200ms R 200ms fb 53
+   fx2 send 80  lvl 72
+      A Reverb  mix 38  Hall Large damp off time 3.6s
+      B Chorus  mix 66  dly 20ms rate 2.2Hz depth 50 fb 0
+Pgm1 18 Reson8
+   fx1 Parallel  lvl A 70 B 70
+      A Chorus  mix 57  dly 18ms rate 1.7Hz depth 61 fb 10
+      B Delay   mix 48  L 250ms R 250ms fb 54
+   fx2 send 50  lvl 61
+      A Reverb  mix 47  Hall Large damp off time 4.0s
+      B Chorus  mix 80  dly 20ms rate 1.0Hz depth 39 fb 0
+Pgm1 19 Quasar
+   fx1 Parallel  lvl A 82 B 82
+      A Chorus  mix 57  dly 18ms rate 1.7Hz depth 61 fb 10
+      B Delay   mix 65  L 250ms R 250ms fb 71
+   fx2 send 94  lvl 80
+      A Reverb  mix 61  Hall Smooth damp off time 5.1s
+      B Chorus  mix 52  dly 20ms rate 1.9Hz depth 50 fb 0
+Pgm1 20 Finger Bass
+   fx1  lvl 99
+      A EQ      mix 50  lo 250Hz +1dB  hi 2kHz +5dB
+   fx2 (bypass)
+Pgm1 21 Roundwound
+   fx1  lvl 87
+      A EQ      mix 50  lo 125Hz +2dB  hi 1kHz +3dB
+   fx2 (bypass)
+Pgm1 22 Slapper
+   fx1  lvl 99
+      A EQ      mix 50  lo 250Hz +2dB  hi 2kHz +5dB
+   fx2 (bypass)
+Pgm1 23 NoFret Bass
+   fx1  lvl 99
+      A EQ      mix 50  lo 125Hz +0dB  hi 500Hz +6dB
+   fx2 send 26  lvl 99
+      A Chorus  mix 50  dly 4ms rate 2.2Hz depth 48 fb 48
+Pgm1 24 Contra Bass
+   fx1  lvl 99
+      A EQ      mix 50  lo 250Hz -3dB  hi 1kHz +3dB
+   fx2 (bypass)
+Pgm1 25 Chorus Bass
+   fx1 Series  lvl 89
+      A EQ      mix 50  lo 125Hz +6dB  hi 1kHz +6dB
+      B Chorus  mix 50  dly 13ms rate 2.4Hz depth 40 fb 22
+   fx2 (bypass)
+Pgm1 26 Mo'Bass
+   fx1  lvl 89
+      A EQ      mix 50  lo 250Hz +2dB  hi 2kHz +2dB
+   fx2 (bypass)
+Pgm1 27 Wood Bass
+   fx1  lvl 99
+      A EQ      mix 50  lo 500Hz +1dB  hi 1kHz +6dB
+   fx2 (bypass)
+Pgm1 28 SynBass 32
+   fx1  lvl 81
+      A EQ      mix 80  lo 250Hz +1dB  hi 2kHz +5dB
+   fx2 send 20  lvl 78
+      A Chorus  mix 50  dly 13ms rate 2.5Hz depth 34 fb 10
+Pgm1 29 Fuzz Bass
+   fx1 Series  lvl 46
+      A Dist    mix 12  amount 7
+      B EQ      mix 50  lo 125Hz +0dB  hi 2kHz -12dB
+   fx2 (bypass)
+Pgm1 30 Brass 4
+   fx1 Series  lvl 81
+      A EQ      mix 50  lo 250Hz +9dB  hi 2kHz +8dB
+      B Reverb  mix 35  Room Large damp 8kHz time 3.2s
+   fx2 send 28  lvl 79
+      A Chorus  mix 50  dly 25ms rate 2.5Hz depth 48 fb 13
+Pgm1 31 Brass 5
+   fx1 Series  lvl 84
+      A EQ      mix 50  lo 250Hz +9dB  hi 2kHz +8dB
+      B Reverb  mix 35  Room Large damp 8kHz time 2.8s
+   fx2 send 23  lvl 83
+      A Chorus  mix 50  dly 25ms rate 2.5Hz depth 48 fb 13
+Pgm1 32 Big Brass
+   fx1 Parallel  lvl A 87 B 87
+      A Reverb  mix 39  Room Large damp 8kHz time 3.6s
+      B EQ      mix 50  lo 125Hz +4dB  hi 1kHz +7dB
+   fx2 send 13  lvl 82
+      A EQ      mix 50  lo 125Hz +6dB  hi 2kHz +7dB
+      B Chorus  mix 50  dly 25ms rate 2.4Hz depth 40 fb 26
+Pgm1 33 Trumpet
+   fx1 Parallel  lvl A 85 B 85
+      A Reverb  mix 37  Hall Large damp 2kHz time 3.1s
+      B EQ      mix 50  lo 1kHz +8dB  hi 8kHz -12dB
+   fx2 (bypass)
+Pgm1 34 Tubone
+   fx1 Parallel  lvl A 99 B 99
+      A Reverb  mix 31  Room Large damp 2kHz time 3.1s
+      B EQ      mix 50  lo 500Hz +6dB  hi 8kHz +0dB
+   fx2 (bypass)
+Pgm1 35 Saxophone
+   fx1 Parallel  lvl A 81 B 81
+      A Reverb  mix 24  Room Large damp 2kHz time 3.7s
+      B EQ      mix 50  lo 1kHz +3dB  hi 1kHz +6dB
+   fx2 (bypass)
+Pgm1 36 Double Reed
+   fx1 Parallel  lvl A 99 B 99
+      A Reverb  mix 20  Hall Large damp 4kHz time 4.0s
+      B EQ      mix 50  lo 500Hz -12dB  hi 1kHz +9dB
+   fx2 (bypass)
+Pgm1 37 Clarinet
+   fx1 Parallel  lvl A 99 B 99
+      A Reverb  mix 40  Room Smooth damp 1kHz time 3.8s
+      B EQ      mix 50  lo 125Hz +0dB  hi 4kHz +0dB
+   fx2 (bypass)
+Pgm1 38 Flute & Perc
+   fx1 Parallel  lvl A 99 B 99
+      A Reverb  mix 41  Hall Large damp 4kHz time 3.2s
+      B EQ      mix 50  lo 125Hz +0dB  hi 4kHz +0dB
+   fx2 (bypass)
+Pgm1 39 French Horn
+   fx1 Parallel  lvl A 99 B 99
+      A Reverb  mix 43  Hall Large damp 2kHz time 3.3s
+      B EQ      mix 50  lo 500Hz -12dB  hi 8kHz +0dB
+   fx2 (bypass)
+Pgm1 40 Fuller
+   fx1 Series  lvl 99
+      A Chorus  mix 43  dly 10.5ms rate 1.8Hz depth 74 fb 0
+      B Delay   mix 35  L 62.5ms R 42.5ms fb 0
+   fx2 send 21  lvl 85
+      A Chorus  mix 49  dly 13.5ms rate 1.6Hz depth 94 fb 0
+      B Reverb  mix 56  Hall Large damp off time 3.7s
+Pgm1 41 DigiBell
+   fx1 Series  lvl 99
+      A Reverb  mix 35  Hall Large damp 8kHz time 5.7s
+      B Chorus  mix 40  dly 12ms rate 1.8Hz depth 99 fb 0
+   fx2 (bypass)
+Pgm1 42 Rock & Roll
+   fx1 Series  lvl 86
+      A Chorus  mix 49  dly 10.5ms rate 1.6Hz depth 94 fb 0
+      B Delay   mix 45  L 50ms R 70ms fb 0
+   fx2 send 25  lvl 64
+      A Chorus  mix 50  dly 15ms rate 1.6Hz depth 99 fb 0
+      B Reverb  mix 43  Hall Large damp 8kHz time 3.1s
+Pgm1 43 Bottle Breat
+   fx1 Series  lvl 74
+      A Chorus  mix 50  dly 16ms rate 1.9Hz depth 99 fb 0
+      B Reverb  mix 45  Hall Large damp 8kHz time 3.8s
+   fx2 send 0  lvl 50  (send 0: fx2 silent)
+      A Chorus  mix 50  dly 16.5ms rate 1.8Hz depth 99 fb 0
+      B Delay   mix 40  L 250ms R 240ms fb 32
+Pgm1 44 Em Whan
+   fx1 Series  lvl 99
+      A Chorus  mix 43  dly 10.5ms rate 1.8Hz depth 74 fb 0
+      B Delay   mix 51  L 60ms R 80ms fb 0
+   fx2 send 30  lvl 71
+      A Chorus  mix 49  dly 13.5ms rate 1.6Hz depth 94 fb 0
+      B Reverb  mix 46  Hall Large damp off time 4.4s
+Pgm1 45 Em Too
+   fx1 Series  lvl 99
+      A Chorus  mix 50  dly 18ms rate 1.8Hz depth 88 fb 0
+      B Delay   mix 24  L 250ms R 187.5ms fb 48
+   fx2 send 32  lvl 71
+      A Chorus  mix 49  dly 13.5ms rate 1.6Hz depth 94 fb 0
+      B Reverb  mix 32  Hall Large damp 4kHz time 5.3s
+Pgm1 46 Big
+   fx1 Series  lvl 99
+      A Chorus  mix 42  dly 12.5ms rate 1.8Hz depth 99 fb 0
+      B Reverb  mix 14  Hall Large damp 4kHz time 2.6s
+   fx2 send 21  lvl 78
+      A Chorus  mix 50  dly 21.5ms rate 1.6Hz depth 55 fb 0
+      B Delay   mix 38  L 55ms R 67.5ms fb 0
+Pgm1 47 Radar
+   fx1 Series  lvl 88
+      A Chorus  mix 49  dly 25ms rate 1.8Hz depth 74 fb 0
+      B Delay   mix 28  L 250ms R 150ms fb 39
+   fx2 send 12  lvl 86
+      A Chorus  mix 50  dly 25ms rate 1.6Hz depth 55 fb 0
+      B Reverb  mix 35  Room Large damp off time 6.8s
+Pgm1 48 Space
+   fx1 Series  lvl 97
+      A Reverb  mix 35  Hall Large damp 8kHz time 6.8s
+      B Chorus  mix 54  dly 23ms rate 1.9Hz depth 83 fb 0
+   fx2 send 27  lvl 50
+      A Delay   mix 100  L 250ms R 240ms fb 66
+      B Chorus  mix 96  dly 18.5ms rate 1.6Hz depth 99 fb 0
+Pgm1 49 Hit!
+   fx1 Series  lvl 99
+      A Chorus  mix 50  dly 12.5ms rate 1.7Hz depth 80 fb 0
+      B Delay   mix 47  L 75ms R 50ms fb 0
+   fx2 send 22  lvl 81
+      A Chorus  mix 47  dly 25ms rate 1.5Hz depth 71 fb 0
+      B Reverb  mix 50  Hall Large damp 8kHz time 3.5s
+Pgm1 50 Xciter
+   fx1 Series  lvl 78
+      A EQ      mix 50  lo 125Hz +12dB  hi 8kHz -12dB
+      B Chorus  mix 50  dly 25ms rate 1.6Hz depth 99 fb 0
+   fx2 send 30  lvl 29
+      A Chorus  mix 50  dly 25ms rate 2.5Hz depth 67 fb 0
+      B Delay   mix 40  L 200ms R 220ms fb 57
+Pgm1 51 Worlds
+   fx1 Series  lvl 73
+      A Chorus  mix 50  dly 13ms rate 1.8Hz depth 65 fb 0
+      B Reverb  mix 48  Room Medium damp 4kHz time 1.9s
+   fx2 send 19  lvl 68
+      A Delay   mix 42  L 77.5ms R 152.5ms fb 0
+      B Chorus  mix 44  dly 2ms rate 1.8Hz depth 99 fb 0
+Pgm1 52 Fuzzed
+   fx1 Series  lvl 21
+      A Dist    mix 50  amount 7
+      B Chorus  mix 49  dly 16.5ms rate 1.9Hz depth 99 fb 0
+   fx2 send 20  lvl 16
+      A Chorus  mix 100  dly 0.5ms rate 1.4Hz depth 99 fb 89
+      B Delay   mix 100  L 250ms R 175ms fb 21
+Pgm1 53 Orchestra
+   fx1 Series  lvl 57
+      A Chorus  mix 42  dly 1ms rate 0.2Hz depth 99 fb 0
+      B Delay   mix 20  L 250ms R 230ms fb 59
+   fx2 send 40  lvl 99
+      A Chorus  mix 41  dly 13.5ms rate 1.7Hz depth 59 fb 0
+      B Reverb  mix 48  Hall Large damp 8kHz time 4.5s
+Pgm1 54 DeeXer
+   fx1 Series  lvl 77
+      A Chorus  mix 50  dly 11.5ms rate 1.7Hz depth 93 fb 0
+      B Reverb  mix 50  Plate Large damp off time 3.0s
+   fx2 send 25  lvl 82
+      A EQ      mix 100  lo 250Hz +12dB  hi 4kHz -1dB
+      B Chorus  mix 42  dly 14.5ms rate 1.5Hz depth 96 fb 0
+Pgm1 55 Pulser
+   fx1 Series  lvl 96
+      A Chorus  mix 35  dly 15ms rate 2.2Hz depth 77 fb 0
+      B Delay   mix 20  L 40ms R 32.5ms fb 0
+   fx2 send 10  lvl 30
+      A Chorus  mix 50  dly 25ms rate 2.5Hz depth 99 fb 0
+      B Delay   mix 36  L 250ms R 200ms fb 53
+Pgm1 56 Life
+   fx1 Series  lvl 95
+      A Chorus  mix 43  dly 10.5ms rate 1.9Hz depth 84 fb 0
+      B Reverb  mix 43  Hall Large damp 8kHz time 3.0s
+   fx2 send 21  lvl 65
+      A Delay   mix 50  L 250ms R 245ms fb 48
+      B Chorus  mix 50  dly 1.5ms rate 1.0Hz depth 94 fb 20
+Pgm1 57 Pink Ed
+   fx1 Series  lvl 79
+      A Chorus  mix 50  dly 25ms rate 2.0Hz depth 84 fb 0
+      B Reverb  mix 47  Room Large damp off time 2.4s
+   fx2 send 49  lvl 76
+      A Gate    mix 43  Gate1 density 2
+      B Chorus  mix 50  dly 18.5ms rate 1.5Hz depth 35 fb 0
+Pgm1 58 Wisper
+   fx1 Series  lvl 94
+      A Chorus  mix 49  dly 14ms rate 1.4Hz depth 82 fb 0
+      B Reverb  mix 43  Hall Large damp 8kHz time 4.9s
+   fx2 send 45  lvl 60
+      A Chorus  mix 100  dly 25ms rate 1.7Hz depth 74 fb 0
+      B Delay   mix 100  L 250ms R 240ms fb 54
+Pgm1 59 Glitz
+   fx1 Series  lvl 85
+      A Chorus  mix 47  dly 15ms rate 2.0Hz depth 99 fb 0
+      B Gate    mix 46  Gate1 density 0
+   fx2 send 5  lvl 67
+      A Reverb  mix 50  Plate Smooth damp off time 4.5s
+      B Chorus  mix 50  dly 2ms rate 0.4Hz depth 66 fb 47
+Pgm1 60 Changer
+   fx1 Series  lvl 99
+      A Chorus  mix 49  dly 13.5ms rate 1.6Hz depth 95 fb 0
+      B Delay   mix 50  L 250ms R 125ms fb 0
+   fx2 send 11  lvl 0  (lvl 0: fx2 silent)
+      A Exciter mix 100  freq 3.2k contour +0
+Pgm1 61 Vapor
+   fx1 Series  lvl 95
+      A Chorus  mix 50  dly 16ms rate 1.9Hz depth 99 fb 0
+      B Reverb  mix 45  Hall Large damp 8kHz time 5.9s
+   fx2 send 25  lvl 56
+      A Chorus  mix 50  dly 16.5ms rate 1.8Hz depth 99 fb 0
+      B Delay   mix 40  L 250ms R 240ms fb 47
+Pgm1 62 Peeper
+   fx1 Series  lvl 98
+      A Chorus  mix 50  dly 13ms rate 2.0Hz depth 93 fb 0
+      B Reverb  mix 34  Hall Large damp 8kHz time 4.0s
+   fx2 send 24  lvl 45
+      A Chorus  mix 100  dly 13ms rate 1.4Hz depth 84 fb 0
+      B EQ      mix  0  lo 125Hz +4dB  hi 4kHz +8dB
+Pgm1 63 Semi
+   fx1 Series  lvl 75
+      A Chorus  mix 48  dly 18ms rate 1.3Hz depth 99 fb 0
+      B Reverb  mix 41  Hall Large damp 8kHz time 3.6s
+   fx2 send 50  lvl 80
+      A Chorus  mix 45  dly 13.5ms rate 1.0Hz depth 99 fb 0
+      B Gate    mix 41  Gate1 density 0
+Pgm1 64 Perkoid
+   fx1 Series  lvl 78
+      A Chorus  mix 50  dly 12.5ms rate 1.7Hz depth 80 fb 0
+      B Delay   mix 50  L 75ms R 50ms fb 0
+   fx2 send 17  lvl 69
+      A Chorus  mix 47  dly 25ms rate 1.5Hz depth 71 fb 0
+      B Reverb  mix 50  Hall Large damp 8kHz time 3.5s
+Pgm1 65 Cella
+   fx1 Series  lvl 99
+      A Reverb  mix 60  Hall Large damp 8kHz time 4.7s
+      B EQ      mix 79  lo 125Hz +5dB  hi 2kHz +8dB
+   fx2 send 40  lvl 37
+      A Reverb  mix 100  Hall Large damp off time 7.3s
+Pgm1 66 Punch
+   fx1 Series  lvl 85
+      A EQ      mix 50  lo 125Hz +6dB  hi 1kHz +6dB
+      B Chorus  mix 20  dly 21ms rate 1.5Hz depth 85 fb 0
+   fx2 (bypass)
+Pgm1 67 Ensemble
+   fx1 Series  lvl 88
+      A Chorus  mix 38  dly 21.5ms rate 1.8Hz depth 99 fb 0
+      B Reverb  mix 43  Hall Large damp 8kHz time 6.8s
+   fx2 send 20  lvl 52
+      A Chorus  mix 50  dly 21.5ms rate 1.6Hz depth 55 fb 0
+      B Delay   mix 23  L 225ms R 250ms fb 57
+Pgm1 68 Exor
+   fx1 Series  lvl 82
+      A Chorus  mix 48  dly 3.5ms rate 1.5Hz depth 81 fb 0
+      B Reverb  mix 20  Hall Large damp 8kHz time 3.8s
+   fx2 send 50  lvl 57
+      A Chorus  mix 49  dly 10ms rate 1.6Hz depth 91 fb 0
+      B Gate    mix 50  Gate1 density 1
+Pgm1 69 Organy
+   fx1 Series  lvl 99
+      A Chorus  mix 50  dly 20.5ms rate 1.9Hz depth 69 fb 0
+      B Reverb  mix 35  Hall Large damp 4kHz time 3.3s
+   fx2 send 50  lvl 57
+      A Chorus  mix 50  dly 17.5ms rate 2.1Hz depth 90 fb 0
+      B Delay   mix 15  L 200ms R 210ms fb 27
+Pgm1 70 Maast
+   fx1 Series  lvl 99
+      A Chorus  mix 50  dly 25ms rate 1.5Hz depth 99 fb 0
+      B Reverb  mix 35  Room Large damp 8kHz time 3.3s
+   fx2 send 32  lvl 76
+      A Chorus  mix 50  dly 25ms rate 0.4Hz depth 78 fb 0
+      B Delay   mix 50  L 100ms R 125ms fb 29
+Pgm1 71 Slow 1
+   fx1 Series  lvl 95
+      A Chorus  mix 47  dly 15ms rate 2.0Hz depth 99 fb 0
+      B Reverb  mix 52  Hall Large damp 8kHz time 10s
+   fx2 (bypass)
+Pgm1 72 Klunker
+   fx1 Series  lvl 99
+      A Gate    mix 50  Gate1 density 2
+      B Chorus  mix 42  dly 1.5ms rate 1.5Hz depth 99 fb 0
+   fx2 send 25  lvl 82
+      A Chorus  mix 50  dly 19.5ms rate 1.6Hz depth 99 fb 0
+      B Delay   mix 53  L 105ms R 95ms fb 0
+Pgm1 73 Revolution
+   fx1 Series  lvl 99
+      A Chorus  mix 45  dly 25ms rate 1.7Hz depth 99 fb 0
+      B Delay   mix 40  L 25ms R 52.5ms fb 0
+   fx2 send 0  lvl 73  (send 0: fx2 silent)
+      A Chorus  mix 50  dly 3.5ms rate 0.8Hz depth 73 fb 85
+      B Gate    mix 51  Gate2 density 0
+Pgm1 74 Starrt
+   fx1 Series  lvl 99
+      A Chorus  mix 50  dly 10ms rate 2.0Hz depth 95 fb 0
+      B Delay   mix 33  L 65ms R 35ms fb 0
+   fx2 send 36  lvl 47
+      A Chorus  mix 42  dly 11.5ms rate 1.5Hz depth 89 fb 0
+      B Reverb  mix 50  Plate Small damp 8kHz time 3.7s
+Pgm1 75 Angelic
+   fx1 Series  lvl 95
+      A Chorus  mix 46  dly 15ms rate 1.6Hz depth 66 fb 0
+      B Reverb  mix 37  Hall Large damp 8kHz time 5.9s
+   fx2 (bypass)
+Pgm1 76 Replay
+   fx1 Series  lvl 89
+      A Chorus  mix 24  dly 25ms rate 1.8Hz depth 52 fb 0
+      B Delay   mix 17  L 250ms R 240ms fb 50
+   fx2 send 32  lvl 67
+      A Chorus  mix 50  dly 25ms rate 1.6Hz depth 55 fb 0
+      B Delay   mix 41  L 200ms R 190ms fb 57
+Pgm1 77 Hold Me
+   fx1 Series  lvl 99
+      A Chorus  mix 50  dly 21ms rate 1.5Hz depth 99 fb 0
+      B Reverb  mix 40  Hall Large damp 8kHz time 6.1s
+   fx2 send 33  lvl 75
+      A Chorus  mix 54  dly 1.5ms rate 0.3Hz depth 99 fb 89
+      B Delay   mix 63  L 250ms R 240ms fb 46
+Pgm1 78 Mellotron
+   fx1 Series  lvl 66
+      A Chorus  mix 42  dly 1ms rate 0.2Hz depth 99 fb 0
+      B Delay   mix 22  L 250ms R 125ms fb 69
+   fx2 send 29  lvl 99
+      A Chorus  mix 41  dly 9ms rate 1.7Hz depth 59 fb 0
+      B Reverb  mix 44  Hall Large damp 4kHz time 4.5s
+Pgm1 79 Mirage
+   fx1 Series  lvl 95
+      A Chorus  mix 50  dly 20ms rate 2.0Hz depth 82 fb 0
+      B Delay   mix 40  L 75ms R 150ms fb 0
+   fx2 send 45  lvl 93
+      A Chorus  mix 44  dly 14.5ms rate 1.0Hz depth 99 fb 0
+      B Gate    mix 53  Gate1 density 1
+Pgm1 80 Kirica
+   fx1 Series  lvl 95
+      A Chorus  mix 50  dly 24.5ms rate 1.7Hz depth 93 fb 0
+      B Gate    mix 50  Gate1 density 1
+   fx2 send 20  lvl 64
+      A Chorus  mix 48  dly 25ms rate 1.8Hz depth 99 fb 0
+      B Reverb  mix 38  Plate Large damp 8kHz time 4.7s
+Pgm1 81 Swept
+   fx1 Series  lvl 99
+      A Chorus  mix 50  dly 16.5ms rate 1.7Hz depth 99 fb 0
+      B Reverb  mix 32  Plate Large damp 4kHz time 4.5s
+   fx2 send 20  lvl 39
+      A Chorus  mix 50  dly 0.5ms rate 0.3Hz depth 99 fb 45
+      B Delay   mix 50  L 250ms R 242.5ms fb 50
+Pgm1 82 Machine
+   fx1 Series  lvl 95
+      A Chorus  mix 42  dly 25ms rate 2.0Hz depth 46 fb 0
+      B Gate    mix 45  Gate1 density 0
+   fx2 (bypass)
+Pgm1 83 Data
+   fx1 Series  lvl 85
+      A Chorus  mix 41  dly 2.5ms rate 1.7Hz depth 71 fb 26
+      B Reverb  mix 35  Hall Large damp off time 7.4s
+   fx2 send 30  lvl 73
+      A Delay   mix 50  L 250ms R 245ms fb 58
+      B Chorus  mix 50  dly 1ms rate 0.3Hz depth 99 fb 34
+Pgm1 84 Old Age
+   fx1 Series  lvl 99
+      A Chorus  mix 45  dly 17.5ms rate 1.5Hz depth 99 fb 0
+      B Delay   mix 50  L 250ms R 125ms fb 61
+   fx2 send 20  lvl 40
+      A Chorus  mix 45  dly 25ms rate 1.6Hz depth 99 fb 0
+      B Reverb  mix 40  Hall Large damp 8kHz time 11s
+Pgm1 85 Spacer
+   fx1 Series  lvl 90
+      A Chorus  mix 41  dly 2.5ms rate 1.7Hz depth 71 fb 26
+      B Reverb  mix 50  Room Small damp 8kHz time 3.2s
+   fx2 send 0  lvl 94  (send 0: fx2 silent)
+      A Chorus  mix 50  dly 25ms rate 1.7Hz depth 99 fb 0
+      B Gate    mix 50  Gate1 density 0
+Pgm1 86 Rise
+   fx1 Series  lvl 92
+      A Chorus  mix 50  dly 16ms rate 1.5Hz depth 99 fb 0
+      B Reverb  mix 40  Hall Large damp 8kHz time 7.0s
+   fx2 (bypass)
+Pgm1 87 Harpsa Chord
+   fx1 Series  lvl 93
+      A Chorus  mix 42  dly 12.5ms rate 1.8Hz depth 99 fb 0
+      B Reverb  mix 33  Hall Large damp 4kHz time 3.8s
+   fx2 send 5  lvl 72
+      A Chorus  mix 50  dly 21.5ms rate 1.6Hz depth 55 fb 0
+      B Delay   mix 30  L 60ms R 70ms fb 0
+Pgm1 88 Wave 3
+   fx1 Series  lvl 99
+      A Chorus  mix 40  dly 11.5ms rate 1.4Hz depth 99 fb 0
+      B Reverb  mix 40  Hall Large damp 8kHz time 3.7s
+   fx2 send 21  lvl 75
+      A Chorus  mix 50  dly 1ms rate 0.2Hz depth 38 fb 87
+      B Delay   mix 28  L 250ms R 235ms fb 52
+Pgm1 89 Razhan
+   fx1 Series  lvl 58
+      A Chorus  mix 50  dly 23ms rate 1.8Hz depth 74 fb 0
+      B Delay   mix 51  L 110ms R 220ms fb 0
+   fx2 send 30  lvl 85
+      A Chorus  mix 49  dly 0.5ms rate 1.6Hz depth 94 fb 0
+      B Reverb  mix 46  Room Small damp off time 3.6s
+Pgm1 90 Drums&Bass 1
+   fx1  lvl 99
+      A EQ      mix 100  lo 125Hz +0dB  hi 8kHz +6dB
+   fx2 send 0  lvl 74  (kit: per-drum FX sends)
+      A Reverb  mix 50  Hall Smooth damp 8kHz time 3.2s
+Pgm1 91 Bass/Perc 1
+   fx1  lvl 99
+      A Reverb  mix 21  Room Medium damp 4kHz time 2.3s
+   fx2 (bypass)
+Pgm1 92 Bass/Perc 2
+   fx1 Series  lvl 99
+      A EQ      mix 50  lo 125Hz +12dB  hi 4kHz -2dB
+      B Reverb  mix 18  Room Medium damp 4kHz time 2.2s
+   fx2 send 0  lvl 77  (kit: per-drum FX sends)
+      A Reverb  mix 40  Hall Smooth damp 8kHz time 3.2s
+Pgm1 93 Bass/Perc 3
+   fx1  lvl 99
+      A EQ      mix 100  lo 125Hz +2dB  hi 8kHz +4dB
+   fx2 send 0  lvl 76  (kit: per-drum FX sends)
+      A Reverb  mix 40  Hall Smooth damp 8kHz time 3.3s
+Pgm1 94 Bass/Perc 4
+   fx1  lvl 99
+      A EQ      mix 37  lo 125Hz +3dB  hi 4kHz +4dB
+   fx2 send 0  lvl 74  (kit: per-drum FX sends)
+      A Reverb  mix 40  Hall Smooth damp 8kHz time 3.4s
+Pgm1 95 Tom Town
+   fx1  lvl 99
+      A EQ      mix 100  lo 125Hz +3dB  hi 2kHz +1dB
+   fx2 send 53  lvl 99
+      A Reverb  mix 100  Room Large damp 2kHz time 3.0s
+Pgm1 96 Disco
+   fx1 Parallel  lvl A 0 B 99
+      A Chorus  mix 14  dly 2ms rate 3.0Hz depth 48 fb 0
+      B Reverb  mix 38  Hall Large damp 8kHz time 3.2s
+   fx2 send 58  lvl 99
+      A Chorus  mix 40  dly 2ms rate 5.3Hz depth 33 fb 0
+      B Delay   mix 49  L 120ms R 120ms fb 0
+Pgm1 97 Zyloaf
+   fx1 Series  lvl 80
+      A Reverb  mix  6  Plate Large damp 4kHz time 3.2s
+      B EQ      mix 50  lo 125Hz -5dB  hi 4kHz -12dB
+   fx2 send 24  lvl 80
+      A Delay   mix 11  L 250ms R 125ms fb 4
+Pgm1 98 Afro Vibes
+   fx1 Series  lvl 99
+      A Chorus  mix 23  dly 1.5ms rate 2.1Hz depth 34 fb 0
+      B Reverb  mix 25  Plate Large damp off time 3.1s
+   fx2 send 5  lvl 78
+      A Exciter mix  5  freq 3.2k contour +0
+Pgm1 99 Flunger
+   fx1 Series  lvl 99
+      A EQ      mix 100  lo 250Hz -3dB  hi 4kHz +10dB
+      B Reverb  mix 15  Plate Large damp off time 3.2s
+   fx2 send 0  lvl 99  (send 0: fx2 silent)
+      A Chorus  mix 41  dly 0.5ms rate 3.8Hz depth 41 fb 0

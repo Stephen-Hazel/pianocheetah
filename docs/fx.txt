@@ -80,8 +80,10 @@ rvPre  (CC110)  predelay before the reverb starts, 2 ms per step, so
                 0-254 ms.  5-20 sounds natural.
 
 CHORUS / FLANGER
-chRate (CC111)  LFO speed, 0.05 Hz up to 6.4 Hz.  6-16 is a typical chorus
-                (the DPM's factory choruses are mostly 0.35-0.85 Hz).
+chRate (CC111)  LFO speed, (chRate+1) x 0.05 Hz, so 0.05 Hz up to 6.4 Hz.
+                The DPM's factory choruses are mostly 1.6-2.9 Hz (median
+                2.1 Hz = chRate 41, the presets' rate).  6-16 (0.35-0.85
+                Hz) is a slow, gentle chorus.
 chDep  (CC112)  how far the delay sweeps, 0 to 10 ms.  More means more
                 wobble or detune.
 chDly  (CC115)  centre delay, 0.5 ms + 0.2 ms per step, up to ~26 ms.
