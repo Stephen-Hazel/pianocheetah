@@ -19,6 +19,95 @@ route - its pairs always run in series.  fx2 gets a send level instead.
 
 Factory use: Series in most programs, Parallel in 34, Dual NEVER.
 
+FX BYTES  (from the old editor PvV3.cpp; pgm byte offsets)
+   174 output mode   0 2out: fx1+fx2 on main   1 6out: fx1 on main,
+                     subs dry, fx2 off
+   175 output pair   0 1+2:fx1   1 3+4:dry   2 5+6:dry
+   176 fx2 send      how much pre-pan program signal goes to fx2
+   185 1A mix   186 1B mix   187 2A mix   188 2B mix   (dry/wet each)
+   189 1A level  190 1B level  191 fx2 level
+   192.. module params: reverb 192, delay 200, chorus 206, eq 214,
+         gate 222, dist 226, exciter 228 (each A,B interleaved)
+All 200 factory programs have 174 = 0 and 175 = 0.  There is NO fx1
+send - fx1 is an insert.  Series has one fx1 level (190; 189 is 0);
+dual/parallel have two (189 = 190 in all but Pgm1 2 Super EP).
+
+SIGNAL FLOW  (owner's manual ch.3 + ch.4)
+
+ONE VOICE  (a Combi plays up to 4 programs at once: key/vel range,
+            vol, transpose, detune and delay per link)
+
+ OSC1 wave coarse fine --> DCA1 level --+
+      pmod1 pmod2           lmod1 lmod2 |
+                                        +--> FILTER ---> AMP ---> OUTPUT
+ OSC2 wave coarse fine --> DCA2 level --+    lowpass     ENV4     volume
+      pmod1 pmod2           lmod1 lmod2      cutoff res  (fixed)  pan
+                                             fmod1 fmod2          panmod1,2
+                                                                  bend range
+ ENV1-4  5 levels, 4 times, vel + kbd sens   (ENV4 always drives AMP)
+ LFO1-2  rate + rate mod, amount + 2 mods, delay, fade, shape
+ mod sources (any "mod" slot above):
+   velo kybd prss env1-4 lfo1-2 wheel(cc1) pedal(cc4) xctl(one cc)
+
+EFFECTS  (one set per program)
+
+ OUTPUT --+--> pan --> FX1 (insert) -------------------- L1 --+
+          |            Series:   1A --> 1B                    |
+          |            Parallel: 1A + 1B, mixed               +--> main
+          |            Dual:     left->1A, right->1B          |    L/R
+          |                                                   |
+          +-- send --> FX2  2A --> 2B (always series) -- L2 --+
+              (pre-pan)
+
+ each module (1A 1B 2A 2B) has its own Mix (dry/wet) + params:
+   Reverb  type(plate/room/hall) size damp time
+   Delay   L time, R time, feedback
+   Chorus  delay rate depth feedback
+   EQ      lo freq/gain, hi freq/gain
+   Gate    type density           Dist    amount
+   Exciter freq amount
+
+fx2 runs beside fx1, not after it.  A program with send 0 gets no fx2
+whatever its fx2 level says (Dance Kit, Mandolin, Bass/Perc kits...).
+In a Multi, the program on the MIDI base channel sets the fx for all
+parts (or the last selected program if none is on the base channel).
+
+MIDI CONTROL
+Voice: only through the mod matrix.  Mod slots exist for osc pitch, DCA
+level, filter cutoff, pan, LFO rate and amount.  MIDI sources are
+velocity, key, aftertouch, mod wheel (CC1), foot pedal (CC4) and one
+global "Xctrl" CC (number set on the MIDI page, same for all programs).
+Volume (CC7), sustain (CC64, 69) and pitch bend work too.  Everything
+else (wave, env times, resonance...) is static per program.
+Effects: NOT mod destinations - type, route, mix, levels, send and all
+module params are static per program.
+No single-parameter sysex: the supplement lists only commands 00-09
+(receive/dump program, globals, kits, sample index, bank; write edit
+buffer).  So the only ways to change fx over MIDI are:
+   - program change on the base channel (loads that program's fx)
+   - sysex 00 nn: a whole 238 byte program into the edit buffer
+A program change POPS - remembered from using the real V3.  Likely the
+fx reload clears the delay/reverb buffers and cuts any ringing tail.
+A sysex program swap most likely pops the same way.
+
+STEREO / MONO
+All four modules are stereo - the manual calls fx1 and fx2 "the two
+stereo effects processors", and says each stage "synthesizes a stereo
+output".  Inputs differ:
+   fx1 Series/Parallel  stereo in (the panned program)
+   fx1 Dual             1A gets only left, 1B only right - each makes
+                        a stereo output from that one side
+   fx2                  fed by the send, taken pre-pan, so most likely
+                        a mono feed - its output is still stereo
+
+VS OUR SYN  (see docs/fx.txt)
+   DPM fx2 send (per program) ~ syn fx2 CC93 (per channel)
+   DPM fx1 is an insert, no send ~ syn fx1 CC91 is a send
+   DPM L1 / L2                ~ syn fx1Lvl CC105 / fx2Lvl CC106
+   DPM module Mix (per slot)  ~ syn rvLvl chLvl dlLvl (per engine,
+                                shared by fx1 and fx2; wet only, the
+                                dry signal is not reduced)
+
 TYPE  (same list for fx1 and fx2)
    0 (bypass)   1 Reverb     2 Delay      3 Chorus     4 EQ
    5 Gate       6 Distortion 7 Exciter
