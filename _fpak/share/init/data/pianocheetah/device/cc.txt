@@ -52,6 +52,7 @@ mBal     s 64  us1   master balance          (syn nope)
 pan      s 64  cc10  channel pan position
 bal      s 64  cc8   channel pan adjustment  (syn nope)
 fx1      u 0   cc91  usually reverb fx amount
+dry      u 127 cc92  channel dry level (fx sends stay)
 fx2      u 0   cc93  usually chorus fx amount
 #
 # for envelope level,dur modulation          (syn only)
@@ -73,6 +74,8 @@ fx2Pre   u 0   cc95
 fx1Rte   u 0   cc96
 fx1Lvl   u 0   cc97
 fx2Lvl   u 0   cc98
+rvType   u 0   cc99
+rvSize   u 0   cc100
 rvTime   u 0   cc101
 rvDamp   u 0   cc102
 rvPre    u 0   cc103
@@ -86,3 +89,14 @@ dlTimL   u 0   cc110
 dlTimR   u 0   cc111
 dlFb     u 0   cc112
 dlLvl    u 0   cc113
+eqLoF    u 0   cc114
+eqLoG    s 64  cc115
+eqHiF    u 0   cc116
+eqHiG    s 64  cc117
+eqLvl    u 0   cc118
+xcFrq    u 0   cc119
+xcAmt    u 0   cc122
+xcLvl    u 0   cc124
+dsAmt    u 0   cc125
+dsTone   u 0   cc126
+dsLvl    u 0   cc127

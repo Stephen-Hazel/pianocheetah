@@ -7,20 +7,30 @@
 # name  slotA  slotB  route  setting=valu ...
 #
 # name   no spaces
-# slot   - delay plate chorus
+# slot   - delay chorus eq exciter dist
+#        plate room hall gate1 gate2 gate3  (reverbs - sets rvType too)
 # route  ser - B gets the send + A's output.  out = A + B
 #        par - A n B both get the send.       out = A + B
+#        eq, exciter, dist are "inserts" - they change the sound instead
+#        of addin to it.  ser with an insert is a chain:  B gets just A's
+#        output.  out = B if B's an insert, else A + B
 # settings are 0-127 using the names in ccout.txt:
 #    fx1Lvl fx2Lvl                       (either sets this preset's fx level)
-#    rvTime rvDamp rvPre rvLvl           (plate)
+#    rvType rvSize rvTime rvDamp rvPre rvLvl  (reverbs)
 #    chRate chDep  chDly chFb  chLvl     (chorus)
 #    dlTimL dlTimR dlFb  dlLvl           (delay - times in 15 ms steps)
+#    eqLoF  eqLoG  eqHiF eqHiG eqLvl     (eq - gains 64 = 0 dB)
+#    xcFrq  xcAmt  xcLvl                 (exciter)
+#    dsAmt  dsTone dsLvl                 (dist - guitar amp)
 # settings not listed stay as they were
+#
+# for distortion etc, send a channel all the way (CC91 or 93 = 127) and
+# turn its dry level (CC92) down to 0 so you only hear the fx
 #
 Plate       plate  -      ser  rvTime=45  rvDamp=65 rvPre=10 rvLvl=100
 Chorus      chorus -      ser  chRate=41  chDep=17  chDly=35 chFb=0 chLvl=100
 Dark_Plate  plate  -      ser  rvTime=72  rvDamp=80 rvPre=8  rvLvl=100
-Room        plate  -      ser  rvTime=30  rvDamp=50 rvPre=2  rvLvl=90
+Room        room   -      ser  rvSize=40  rvTime=30 rvDamp=50 rvPre=2  rvLvl=90
 Long_Plate  plate  -      ser  rvTime=110 rvDamp=45 rvPre=20 rvLvl=90
 Slow_Chorus chorus -      ser  chRate=3   chDep=40  chDly=45 chFb=0 chLvl=100
 Flanger     chorus -      ser  chRate=4   chDep=20  chDly=2 chFb=100 chLvl=100
@@ -30,3 +40,18 @@ Dly>Plate   delay  plate  ser  dlTimL=20  dlTimR=30 dlFb=40  dlLvl=60 rvTime=64 
 Cho>Plate   chorus plate  ser  chRate=41  chDep=17  chDly=35 chFb=0 chLvl=80 rvTime=64 rvDamp=40 rvPre=5 rvLvl=90
 Cho+Plate   chorus plate  par  chRate=41  chDep=17  chDly=35 chFb=0 chLvl=80 rvTime=64 rvDamp=40 rvPre=5 rvLvl=90
 Off         -      -      ser
+Hall        hall   -      ser  rvSize=90  rvTime=58 rvDamp=55 rvPre=15 rvLvl=90
+Big_Room    room   -      ser  rvSize=110 rvTime=42 rvDamp=40 rvPre=6  rvLvl=90
+Gate        gate1  -      ser  rvSize=100 rvTime=40 rvDamp=40 rvLvl=100
+Gate_Decay  gate2  -      ser  rvSize=100 rvTime=55 rvDamp=50 rvLvl=100
+Reverse     gate3  -      ser  rvSize=110 rvTime=60 rvDamp=45 rvLvl=100
+EQ          eq     -      ser  eqLoF=64  eqLoG=64  eqHiF=64 eqHiG=64 eqLvl=127
+Plate>EQ    plate  eq     ser  rvTime=45  rvDamp=40 rvPre=10 rvLvl=100 eqLoF=70 eqLoG=40 eqHiF=40 eqHiG=80 eqLvl=127
+Cho>EQ      chorus eq     ser  chRate=41 chDep=17  chDly=35 chFb=0 chLvl=100 eqLoF=70 eqLoG=40 eqHiF=40 eqHiG=80 eqLvl=127
+Exciter     exciter -     ser  xcFrq=40  xcAmt=60  xcLvl=127
+Exc>Plate   exciter plate ser  xcFrq=40  xcAmt=60  xcLvl=127 rvTime=45 rvDamp=65 rvPre=10 rvLvl=60
+Crunch      dist   -      ser  dsAmt=35  dsTone=70 dsLvl=110
+Dist        dist   -      ser  dsAmt=80  dsTone=64 dsLvl=100
+Lead        dist   delay  ser  dsAmt=110 dsTone=80 dsLvl=100 dlTimL=24 dlTimR=25 dlFb=35 dlLvl=45
+Dist>Cho    dist   chorus ser  dsAmt=70  dsTone=64 dsLvl=100 chRate=20 chDep=25 chDly=35 chFb=0 chLvl=100
+Dist>Hall   dist   hall   ser  dsAmt=90  dsTone=70 dsLvl=100 rvSize=90 rvTime=50 rvDamp=60 rvPre=10 rvLvl=50

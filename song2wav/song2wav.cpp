@@ -98,10 +98,16 @@ DBG("   prog ch=`d prog=`d", c+1, p);
 }
 
 
+void Song::Tell ()                     // let syn know time n tempo
+{ SInfo i;
+   i.time = _now;   i.tmpo = (ubyt2)_timer._tempo;   i.bt = i.sb = 0;
+   Sy.Tell (& i);
+}
+
 void Song::PutCC (ubyte t, TrkEv *e)
 { ubyte c = e->ctrl & 0x7F;
    if      (! StrCm (_ctl [c], "Tmpo"))
-   { ubyt4 tp = e->valu + (e->val2 << 8);   _timer.SetTempo (tp);}
+   { ubyt4 tp = e->valu + (e->val2 << 8);   _timer.SetTempo (tp);   Tell ();}
    else if (! StrCm (_ctl [c], "TSig"))  ;
    else if (! StrCm (_ctl [c], "Prog"))  SetChn (t);
    else {
@@ -133,6 +139,7 @@ DBG("Song::Put bgn");
    for (_now = 0;  _now < _tEnd;) {
       TmStr (bar, _now, & tL8r);   StrAp (bar, " / ");   StrAp (bar, end);
 DBG(" bar=`s _now=`d tl8r=`d tEnd=`d", bar, _now, tL8r, _tEnd);
+      Tell ();                         // syn needs tempo fer env times
    // plow thru tracks from .p to tNow and write events
       for (t = 0;  t < _trk.Ln;  t++) {
          for (e = _trk [t].e,  ne = _trk [t].ne,  p = _trk [t].p;

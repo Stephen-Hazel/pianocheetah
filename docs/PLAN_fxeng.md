@@ -224,3 +224,33 @@ good amp sim.  Chain, all inside the engine:
   later ones unused yet), FxSet () replaces the range test, dual
   dropped (Off preset 13 -> 12, no songs used fx presets), fxtest xt
   updated - tests 1,3,4,6 identical to before
+- 2026-12-15 phases 2-6 + dry, all at once:
+  - EQ:  BiQ (RBJ biquads) low n high shelf.  test: flat = 0.0000 dB,
+    +12/-12 dB exactly, lvl 64 = -6 dB
+  - Room/Hall:  FDN, 8 lines, householder, damping lpf per line, 4
+    lines wobble +-0.3 ms.  Reverb class holds plate+FDN+gate, rvType
+    picks.  rt60s track rvTime (0.9 s / 3 s / 6 s set -> .85 / 2.6 /
+    5.4 measured by -60 dB point).  finite at max decay, no damping
+  - Gate:  taps off 1 line, 3 shapes.  dead (~-45 dB) after the gate
+  - Exciter:  hpf x2 > tanh > hpf, added to the input
+  - Dist:  went 8x oversampled (4x left aliasing ~40 dB down, 8x gets
+    ~55 dB).  Yeh tone stack checked numerically first:  never boosts,
+    mid scoop as expected.  ~34x realtime per instance
+  - inserts after a stereo fx (Plate>EQ) run L n R apart (2 of each
+    insert engine) so the stereo survives.  insert first:  out = A + B
+    (so Lead = amp + its echoes), insert second:  out = B
+  - fx.txt presets 13-27 added, Room (3) is now the real room
+  - fxtest et.cpp:  all the above, plus speed per engine
+- bug sweep fixes the same day (stv syn.cpp, song2wav):
+  - song2wav never told the syn the tempo:  envelopes (release too)
+    froze in renders.  now Tell () each step + on tempo change, and
+    ReDur falls back to 120 if tempo is 0
+  - Env sin curve used labs () (int) on a real:  now fabs ()
+  - a silent .wav made 1/0 samples (NaN would poison fx feedback)
+  - PutWav's first 64 frames were uninitialized memory; bufs zeroed
+  - samples under 2 frames skipped (Osc would read past the end)
+  - voice steal prio was ubyt2 and could wrap with old voices
+  - CC121 (reset controls) also wiped the channel's sound (program);
+    midi says it shouldn't
+  - LoadEnv left the dest uninitialized on a bad dest name
+- still to do:  ./b.sh + listen to every new preset in the app

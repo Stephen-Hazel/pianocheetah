@@ -1,4 +1,4 @@
-syn effects - all the settings  (written 2026-12-09)
+syn effects - all the settings  (written 2026-12-09, engines 2026-12-15)
 
 All values are 0-127.  Names match ccout.txt and fx.txt.
 
@@ -20,29 +20,47 @@ reverb     thousands of tiny echoes smeared together until you hear a
 A plate is a kind of reverb.  Studios hung a big steel sheet, shook it
 with a speaker driver and picked it up with contact mics (the EMT 140 was
 the famous one).  It's smooth, dense and bright - a classic on vocals and
-piano.  The syn's reverb is a digital plate (Dattorro's algorithm).
+piano.  The syn's plate is Dattorro's algorithm.
+eq         bass and treble tone controls (shelves).  Changes the sound
+           instead of adding to it.
+exciter    adds new high harmonics so things sound brighter and closer.
+dist       a guitar amp:  overdrive, crunch, lead.
 
-The syn has just three engines: plate, chorus, delay.  Preset names say
-what a preset sounds like, not a separate engine:
-   plate engine   Plate Dark_Plate Room Long_Plate
-                  (Room is the plate with a short tail, not a true room)
-   chorus engine  Chorus Slow_Chorus Flanger
-   delay engine   Echo (long, repeats)  Slap (one quick echo)
-   two engines    Dly>Plate Cho>Plate Cho+Plate
-                  > series (A feeds B)  + parallel
-Setting names start with their engine:  rv* plate,  ch* chorus/flanger,
-dl* delay.
+ENGINES
+   reverb   plate, room, hall, gate1, gate2, gate3  (rvType picks)
+   chorus   chorus, flanger
+   delay
+   eq, exciter, dist  -  "inserts":  they change the sound passing thru
+                         instead of adding an effect on top
+Presets (fx.txt, CC94/95 number):
+     0 Plate        10 Cho>Plate    20 Cho>EQ
+     1 Chorus       11 Cho+Plate    21 Exciter
+     2 Dark_Plate   12 Off          22 Exc>Plate
+     3 Room         13 Hall         23 Crunch
+     4 Long_Plate   14 Big_Room     24 Dist
+     5 Slow_Chorus  15 Gate         25 Lead
+     6 Flanger      16 Gate_Decay   26 Dist>Cho
+     7 Echo         17 Reverse      27 Dist>Hall
+     8 Slap         18 EQ
+     9 Dly>Plate    19 Plate>EQ
+   > series (A feeds B)  + parallel
+Setting names start with their engine:  rv* reverbs,  ch* chorus/flanger,
+dl* delay,  eq* eq,  xc* exciter,  ds* dist.
 
 HOW IT FITS TOGETHER
 The syn has two effect processors, fx1 and fx2, a bit like the Peavey DPM
-V3.  Each has two slots, A and B, and each slot holds one effect: delay,
-plate or chorus, or - for empty.  Channels send sound into them, and their
+V3.  Each has two slots, A and B, and each slot holds one effect (one of
+the engines above), or - for empty.  Channels send sound into them, and their
 output is added to the dry mix.  At startup fx1 is a plate and fx2 is a
 chorus.
 
 PER CHANNEL (each channel sets its own)
 fx1 (CC91)     how much of this channel goes to fx1.  0 is dry, 127 full.
 fx2 (CC93)     the same for fx2.
+dry (CC92)     this channel's dry level, 127 (full) at start.  The fx
+               sends don't change.  For a distorted guitar send it all
+               the way (CC91=127) and set dry to 0, so you only hear the
+               amp.
 Both start at 0, so nothing sounds wet until a song sends CC91/93.
 Imported .mid files that use GM reverb (91) and chorus (93) sends just
 work.
@@ -50,33 +68,45 @@ work.
 GLOBAL (the channel doesn't matter)
 fx1Pre (CC94) / fx2Pre (CC95)
    load a preset from fx.txt.  The number is the line number, not counting
-   comments, starting at 0:
-      0 Plate        5 Slow_Chorus  10 Cho>Plate
-      1 Chorus       6 Flanger      11 Cho+Plate
-      2 Dark_Plate   7 Echo         12 Off
-      3 Room         8 Slap
-      4 Long_Plate   9 Dly>Plate
+   comments, starting at 0 (list above).
 fx1Rte (CC96)
    how fx1's two slots connect:
       0-63    series - B gets the send plus A's output, so Dly>Plate
-              means echoes into the reverb
+              means echoes into the reverb.  With an insert (eq,
+              exciter, dist) it's a chain:  B gets only A's output.
+              Output is B alone if B is the insert (Plate>EQ = the
+              plate's tail eq'd), else A + B (Lead = the amp plus its
+              echoes)
       64-127  parallel - A and B both get the send, outputs added
    (the DPM's dual route - left into A, right into B - was dropped)
    fx2 has no route CC; it uses whatever its preset says.
 fx1Lvl (CC97) / fx2Lvl (CC98)
    each processor's overall output level.
 
-PLATE REVERB
-The plate's input is filtered to about 150 Hz - 7 kHz (fixed, no knob)
-so the tail stays clean - no bass mud, no fizz.  The dry sound keeps its
-full range.
-rvTime (CC101)  how long the tail lasts.  ~30 is a room, 64 medium, 110
-                long.  Near 127 it almost never dies away.
-rvDamp (CC102)  how fast the highs die off in the tail.  Higher is darker,
-                more DPM-like.
-rvLvl  (CC104)  the plate's wet level.
+REVERBS
+rvType (CC99)   0 plate  1 room  2 hall  3 gate1  4 gate2  5 gate3.
+                Presets naming room, hall, gate1.. set this for you.
+rvSize (CC100)  room/hall:  how big, 0.5x - 2x.  gates:  how dense, 8 -
+                48 echoes.  The plate ignores it.
+rvTime (CC101)  how long the tail lasts.
+                plate:  ~30 is short, 64 medium, 110 long.  Near 127 it
+                almost never dies away.
+                room/hall:  0.15 s at 0 up to 12 s at 127 (it curves:
+                32 = 0.9 s, 64 = 3 s).
+                gates:  the gate length, 30 ms + 4 ms per step (40 =
+                190 ms, 127 = 538 ms).  Then it stops dead.
+rvDamp (CC102)  how fast the highs die off.  Higher is darker.
 rvPre  (CC103)  predelay before the reverb starts, 2 ms per step, so
-                0-254 ms.  5-20 sounds natural.
+                0-254 ms.  5-20 sounds natural.  (not on gates)
+rvLvl  (CC104)  the reverb's wet level.
+plate  The input is filtered to about 150 Hz - 7 kHz (fixed) so the tail
+       stays clean.  The dry sound keeps its full range.
+room, hall  8 delay lines feeding each other (a feedback delay network)
+       with a little wobble so it doesn't ring metallic.  Hall has
+       longer lines - a bigger space with sparser early echoes.
+gate1  the 80s drum sound:  a dense burst that stays flat, then cuts off.
+gate2  the burst dies away before the cut.
+gate3  reverse:  the burst swells up, then cuts.
 
 CHORUS / FLANGER
 chRate (CC105)  LFO speed, (chRate+1) x 0.05 Hz, so 0.05 Hz up to 6.4 Hz.
@@ -104,9 +134,36 @@ dlFb   (CC112)  feedback, meaning how many repeats.  0 gives a single
                 repeat gets a bit darker.
 dlLvl  (CC113)  the delay's wet level.
 
+EQ  (an insert)
+eqLoF  (CC114)  bass shelf frequency, 30 Hz at 0 to 1 kHz at 127.
+eqLoG  (CC115)  bass gain:  64 is flat, 0 is -12 dB, 127 is +12 dB.
+eqHiF  (CC116)  treble shelf frequency, 1 kHz at 0 to 16 kHz at 127.
+eqHiG  (CC117)  treble gain, same as eqLoG.
+eqLvl  (CC118)  output level.  127 is unity.
+
+EXCITER  (an insert)
+xcFrq  (CC119)  where the sparkle starts, 1.5 kHz at 0 to 15 kHz at 127.
+xcAmt  (CC122)  how much.  (120, 121, 123 are midi's all sound off, reset
+                and all notes off, so the exciter skips them.)
+xcLvl  (CC124)  output level.  127 is unity.
+
+DIST  (an insert - a guitar amp)
+Signal:  low cut (100 Hz, keeps it tight) > a mid hump at 720 Hz (like an
+overdrive pedal in front of an amp) > gain > two tube-style clipping
+stages with filters between them, run 8x oversampled so it doesn't fizz
+or alias > a Fender style tone stack ('59 Bassman model) > a speaker
+cabinet (low cut, 110 Hz thump, 2.4 kHz presence, steep roll off above
+5 kHz like a 4x12).
+dsAmt  (CC125)  gain, 6 dB to 60 dB.  ~30 crunch, ~80 distortion, 110+
+                lead.
+dsTone (CC126)  dark to bright (treble up, bass down a bit).
+dsLvl  (CC127)  output level.  127 is about unity at full drive.
+It's the most CPU hungry engine - about 30x realtime per instance vs 300x
+for a reverb.
+
 THINGS TO KNOW
 - The settings in 99-127 go to both processors at once.  If fx1 and fx2
-  both hold a plate, rvTime changes both.
+  both hold a reverb, rvTime changes both.
 - Loading a preset only changes the settings it lists; anything it doesn't
   list stays as it was.
 - Switching presets during playback can click - no crossfade yet.
@@ -123,5 +180,6 @@ Most used: fx1 Chor+Rvrb (chorus into reverb, our Cho>Plate) in 72
 programs.  fx2 is mostly Chor+Dlay or bypassed (38 each).
 
 QUICK TEST
-Put a piano channel on CC91=60, then try CC94 with 0, 2, 3 and 9 to hear
-the different reverbs.
+Put a piano channel on CC91=60, then try CC94 with 0, 3, 13, 15 and 9 to
+hear the different reverbs.  For dist:  a guitar (or organ) channel with
+CC91=127, CC92=0, then CC94 = 23, 24, 25.

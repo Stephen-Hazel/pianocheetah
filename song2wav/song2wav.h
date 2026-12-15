@@ -65,6 +65,7 @@ public:
    void  Dump   ();
    void  Wipe   ();
    void  SetChn (ubyte trk);
+   void  Tell   ();
    void  PutCC  (ubyte t, TrkEv *e);
    void  PutNt  (ubyte t, TrkEv *e);
    ubyt4 Put    (File *f);
