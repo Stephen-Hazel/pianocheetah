@@ -28,9 +28,8 @@ what a preset sounds like, not a separate engine:
                   (Room is the plate with a short tail, not a true room)
    chorus engine  Chorus Slow_Chorus Flanger
    delay engine   Echo (long, repeats)  Slap (one quick echo)
-   two engines    Dly>Plate Cho>Plate Cho+Plate Cho|Plate
-                  > series (A feeds B)  + parallel  | dual (A left, B
-                  right)
+   two engines    Dly>Plate Cho>Plate Cho+Plate
+                  > series (A feeds B)  + parallel
 Setting names start with their engine:  rv* plate,  ch* chorus/flanger,
 dl* delay.
 
@@ -49,64 +48,64 @@ Imported .mid files that use GM reverb (91) and chorus (93) sends just
 work.
 
 GLOBAL (the channel doesn't matter)
-fx1Pre (CC102) / fx2Pre (CC103)
+fx1Pre (CC94) / fx2Pre (CC95)
    load a preset from fx.txt.  The number is the line number, not counting
    comments, starting at 0:
       0 Plate        5 Slow_Chorus  10 Cho>Plate
       1 Chorus       6 Flanger      11 Cho+Plate
-      2 Dark_Plate   7 Echo         12 Cho|Plate
-      3 Room         8 Slap         13 Off
+      2 Dark_Plate   7 Echo         12 Off
+      3 Room         8 Slap
       4 Long_Plate   9 Dly>Plate
-fx1Rte (CC104)
+fx1Rte (CC96)
    how fx1's two slots connect:
-      0-42    series - B gets the send plus A's output, so Dly>Plate
+      0-63    series - B gets the send plus A's output, so Dly>Plate
               means echoes into the reverb
-      43-85   parallel - A and B both get the send, outputs added
-      86-127  dual - A's output goes to the left only, B's to the right
+      64-127  parallel - A and B both get the send, outputs added
+   (the DPM's dual route - left into A, right into B - was dropped)
    fx2 has no route CC; it uses whatever its preset says.
-fx1Lvl (CC105) / fx2Lvl (CC106)
+fx1Lvl (CC97) / fx2Lvl (CC98)
    each processor's overall output level.
 
 PLATE REVERB
 The plate's input is filtered to about 150 Hz - 7 kHz (fixed, no knob)
 so the tail stays clean - no bass mud, no fizz.  The dry sound keeps its
 full range.
-rvTime (CC107)  how long the tail lasts.  ~30 is a room, 64 medium, 110
+rvTime (CC101)  how long the tail lasts.  ~30 is a room, 64 medium, 110
                 long.  Near 127 it almost never dies away.
-rvDamp (CC108)  how fast the highs die off in the tail.  Higher is darker,
+rvDamp (CC102)  how fast the highs die off in the tail.  Higher is darker,
                 more DPM-like.
-rvLvl  (CC109)  the plate's wet level.
-rvPre  (CC110)  predelay before the reverb starts, 2 ms per step, so
+rvLvl  (CC104)  the plate's wet level.
+rvPre  (CC103)  predelay before the reverb starts, 2 ms per step, so
                 0-254 ms.  5-20 sounds natural.
 
 CHORUS / FLANGER
-chRate (CC111)  LFO speed, (chRate+1) x 0.05 Hz, so 0.05 Hz up to 6.4 Hz.
+chRate (CC105)  LFO speed, (chRate+1) x 0.05 Hz, so 0.05 Hz up to 6.4 Hz.
                 The DPM's factory choruses are mostly 1.6-2.9 Hz (median
                 2.1 Hz = chRate 41, the presets' rate).  6-16 (0.35-0.85
                 Hz) is a slow, gentle chorus.
-chDep  (CC112)  how far the delay sweeps, 0 to 10 ms.  More means more
+chDep  (CC106)  how far the delay sweeps, 0 to 10 ms.  More means more
                 wobble or detune.
-chDly  (CC115)  centre delay, 0.5 ms + 0.2 ms per step, up to ~26 ms.
+chDly  (CC107)  centre delay, 0.5 ms + 0.2 ms per step, up to ~26 ms.
                 ~35 (7.5 ms) gives chorus; 0-5 gives flanger territory.
-chFb   (CC116)  feedback.  0 is a plain chorus; high values with a short
+chFb   (CC108)  feedback.  0 is a plain chorus; high values with a short
                 chDly make a flanger (the Flanger preset uses 100).
-chLvl  (CC119)  the chorus's wet level.
+chLvl  (CC109)  the chorus's wet level.
 The left and right sides sweep in opposite directions, which makes it
 stereo.
 
 DELAY
-dlTimL (CC113) / dlTimR (CC117)
+dlTimL (CC110) / dlTimR (CC111)
                 left and right delay times in 15 ms steps, so 0-1905 ms.
                 20 is 300 ms, and 6-7 is a slapback.  Different L and R
                 values spread it wide.
-dlFb   (CC114)  feedback, meaning how many repeats.  0 gives a single
+dlFb   (CC112)  feedback, meaning how many repeats.  0 gives a single
                 echo, and 127 tops out at 0.9, so it always dies away.
                 There's a 6 kHz low-pass in the feedback loop, so each
                 repeat gets a bit darker.
-dlLvl  (CC118)  the delay's wet level.
+dlLvl  (CC113)  the delay's wet level.
 
 THINGS TO KNOW
-- The settings in 107-119 go to both processors at once.  If fx1 and fx2
+- The settings in 99-127 go to both processors at once.  If fx1 and fx2
   both hold a plate, rvTime changes both.
 - Loading a preset only changes the settings it lists; anything it doesn't
   list stays as it was.
@@ -115,15 +114,14 @@ THINGS TO KNOW
 
 VS THE REAL DPM V3
 (details + all 200 factory programs in docs/dpm_fx.txt)
-The DPM's fx1 route value is 0 Series, 1 Dual, 2 Parallel.  Its dual is
-our dua (left into A, right into B), its parallel is our par.  Like ours,
-fx2 has no route - its pairs always run in series.
+The DPM's fx1 route value is 0 Series, 1 Dual, 2 Parallel.  Its
+parallel is our par; we dropped dual.  Like ours, fx2 has no route - its
+pairs always run in series.
 In the 200 factory programs fx1 is Series in most, Parallel in 34 (EPs,
-pads, brass/winds), and Dual NEVER.  So Cho+Plate (par) is DPM-like;
-Cho|Plate (dua) has no factory DPM equivalent.
+pads, brass/winds), and Dual NEVER.  So Cho+Plate (par) is DPM-like.
 Most used: fx1 Chor+Rvrb (chorus into reverb, our Cho>Plate) in 72
 programs.  fx2 is mostly Chor+Dlay or bypassed (38 each).
 
 QUICK TEST
-Put a piano channel on CC91=60, then try CC102 with 0, 2, 3 and 9 to hear
+Put a piano channel on CC91=60, then try CC94 with 0, 2, 3 and 9 to hear
 the different reverbs.

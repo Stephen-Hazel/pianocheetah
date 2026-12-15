@@ -1,6 +1,6 @@
 # fx.txt - syn's fx presets (kinda like a Peavey DPM V3's fx processors)
 #
-# CC102 picks fx1's preset, CC103 picks fx2's.  preset # is the line #
+# CC94 picks fx1's preset, CC95 picks fx2's.  preset # is the line #
 # not countin comment lines - so first preset is 0.  syn starts with
 # fx1 = plate, fx2 = chorus.  CC91 sends a channel to fx1, CC93 to fx2.
 #
@@ -10,10 +10,9 @@
 # slot   - delay plate chorus
 # route  ser - B gets the send + A's output.  out = A + B
 #        par - A n B both get the send.       out = A + B
-#        dua - A's output to L only, B's to R only
 # settings are 0-127 using the names in ccout.txt:
 #    fx1Lvl fx2Lvl                       (either sets this preset's fx level)
-#    rvTime rvDamp rvLvl rvPre           (plate)
+#    rvTime rvDamp rvPre rvLvl           (plate)
 #    chRate chDep  chDly chFb  chLvl     (chorus)
 #    dlTimL dlTimR dlFb  dlLvl           (delay - times in 15 ms steps)
 # settings not listed stay as they were
@@ -30,5 +29,4 @@ Slap        delay  -      ser  dlTimL=6   dlTimR=7  dlFb=0   dlLvl=80
 Dly>Plate   delay  plate  ser  dlTimL=20  dlTimR=30 dlFb=40  dlLvl=60 rvTime=64 rvDamp=40 rvPre=5 rvLvl=90
 Cho>Plate   chorus plate  ser  chRate=41  chDep=17  chDly=35 chFb=0 chLvl=80 rvTime=64 rvDamp=40 rvPre=5 rvLvl=90
 Cho+Plate   chorus plate  par  chRate=41  chDep=17  chDly=35 chFb=0 chLvl=80 rvTime=64 rvDamp=40 rvPre=5 rvLvl=90
-Cho|Plate   chorus plate  dua  chRate=41  chDep=17  chDly=35 chFb=0 chLvl=100 rvTime=64 rvDamp=40 rvPre=5 rvLvl=100
 Off         -      -      ser
