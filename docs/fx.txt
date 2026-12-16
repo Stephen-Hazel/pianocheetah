@@ -53,6 +53,9 @@ V3.  Each has two slots, A and B, and each slot holds one effect (one of
 the engines above), or - for empty.  Channels send sound into them, and their
 output is added to the dry mix.  At startup fx1 is a plate and fx2 is a
 chorus.
+Both are stereo all the way:  the sends are taken after pan (CC10), so a
+sound panned left gets its reverb, echoes and chorus on the left too, and
+a stereo sample keeps its width in the fx.  (The DPM's fx2 was mono in.)
 
 PER CHANNEL (each channel sets its own)
 fx1 (CC91)     how much of this channel goes to fx1.  0 is dry, 127 full.

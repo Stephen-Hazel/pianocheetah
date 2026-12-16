@@ -102,8 +102,10 @@ output".  Inputs differ:
 
 VS OUR SYN  (see docs/fx.txt)
    DPM fx2 send (per program) ~ syn fx2 CC93 (per channel)
-   DPM fx1 is an insert, no send ~ syn fx1 CC91 is a send
-   DPM L1 / L2                ~ syn fx1Lvl CC105 / fx2Lvl CC106
+   DPM fx1 is an insert, no send ~ syn fx1 CC91 is a send  (CC92 dry=0
+                                   + CC91=127 makes it an insert)
+   DPM fx2 mono in (pre-pan)  ~ syn fx1 n fx2 both stereo in (post-pan)
+   DPM L1 / L2                ~ syn fx1Lvl CC97 / fx2Lvl CC98
    DPM module Mix (per slot)  ~ syn rvLvl chLvl dlLvl (per engine,
                                 shared by fx1 and fx2; wet only, the
                                 dry signal is not reduced)
