@@ -1,31 +1,38 @@
 # fx.txt - syn's fx presets (kinda like a Peavey DPM V3's fx processors)
 #
-# CC94 picks fx1's preset, CC95 picks fx2's.  preset # is the line #
-# not countin comment lines - so first preset is 0.  syn starts with
-# fx1 = plate, fx2 = chorus.  CC91 sends a channel to fx1, CC93 to fx2.
+# the fx1 control picks fx1's preset, fx2 picks fx2's.  0 = none (off),
+# 1 = the first line here (not countin comment lines), 2 the next...
+# syn starts with fx1 = plate, fx2 = chorus.  a channel's fx1Send n
+# fx2Send controls send it to fx1 n fx2.
 #
 # name  slotA  slotB  route  setting=valu ...
 #
 # name   no spaces
 # slot   - delay chorus eq exciter dist
 #        plate room hall gate1 gate2 gate3  (reverbs - sets rvType too)
+#        only 1 of each engine per line
 # route  ser - B gets the send + A's output.  out = A + B
 #        par - A n B both get the send.       out = A + B
 #        eq, exciter, dist are "inserts" - they change the sound instead
 #        of addin to it.  ser with an insert is a chain:  B gets just A's
 #        output.  out = B if B's an insert, else A + B
-# settings are 0-127 using the names in ccout.txt:
-#    fx1Lvl fx2Lvl                       (either sets this preset's fx level)
+#        route only comes from here - no control changes it
+# settings are 0-127:
+#    fxLvl                               (the processor's level - 127 if
+#                                         not listed.  fx1Lvl / fx2Lvl
+#                                         controls change it after)
 #    rvType rvSize rvTime rvDamp rvPre rvLvl  (reverbs)
 #    chRate chDep  chDly chFb  chLvl     (chorus)
 #    dlTimL dlTimR dlFb  dlLvl           (delay - times in 15 ms steps)
 #    eqLoF  eqLoG  eqHiF eqHiG eqLvl     (eq - gains 64 = 0 dB)
 #    xcFrq  xcAmt  xcLvl                 (exciter)
 #    dsAmt  dsTone dsLvl                 (dist - guitar amp)
-# settings not listed stay as they were
+# engine settings not listed stay as they were.  during a song, the
+# fxDest, fxParm, fxData controls change them (see docs/fx.txt)
 #
-# for distortion etc, send a channel all the way (CC91 or 93 = 127) and
-# turn its dry level (CC92) down to 0 so you only hear the fx
+# for distortion etc on 1 channel, use an insert chain (fx_ch.txt) -
+# or send a channel all the way (fx1Send = 127) and turn its dry down
+# to 0 so you only hear the fx
 #
 Plate       plate  -      ser  rvTime=45  rvDamp=65 rvPre=10 rvLvl=100
 Chorus      chorus -      ser  chRate=41  chDep=17  chDly=35 chFb=0 chLvl=100
@@ -39,7 +46,6 @@ Slap        delay  -      ser  dlTimL=6   dlTimR=7  dlFb=0   dlLvl=80
 Dly>Plate   delay  plate  ser  dlTimL=20  dlTimR=30 dlFb=40  dlLvl=60 rvTime=64 rvDamp=40 rvPre=5 rvLvl=90
 Cho>Plate   chorus plate  ser  chRate=41  chDep=17  chDly=35 chFb=0 chLvl=80 rvTime=64 rvDamp=40 rvPre=5 rvLvl=90
 Cho+Plate   chorus plate  par  chRate=41  chDep=17  chDly=35 chFb=0 chLvl=80 rvTime=64 rvDamp=40 rvPre=5 rvLvl=90
-Off         -      -      ser
 Hall        hall   -      ser  rvSize=90  rvTime=58 rvDamp=55 rvPre=15 rvLvl=90
 Big_Room    room   -      ser  rvSize=110 rvTime=42 rvDamp=40 rvPre=6  rvLvl=90
 Gate        gate1  -      ser  rvSize=100 rvTime=40 rvDamp=40 rvLvl=100

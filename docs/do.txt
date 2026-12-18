@@ -96,6 +96,8 @@ txt2song and step entry
 
 code____________________________________________________________________________
 
+remember fx hide/show per song
+
 syn - fx !!  esp reverb and peavey ones and per note filter
 
 MidiCfg should have button for

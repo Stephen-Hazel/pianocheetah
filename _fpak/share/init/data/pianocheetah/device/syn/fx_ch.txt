@@ -1,0 +1,42 @@
+# fx_ch.txt - syn's insert chain presets - 1 per channel
+#
+# a channel's fxCh control picks its chain.  0 = none, 1 = the first
+# line here (not countin comment lines), 2 the next...
+# the channel's sound goes thru its chain, then on to its dry, fx1Send
+# n fx2Send - so a guitar amp here can still get fx1's reverb.
+#
+# name  slot1  slot2  slot3  setting=valu ...
+#
+# name   no spaces
+# slot   - delay chorus eq exciter dist
+#        plate room hall gate1 gate2 gate3  (reverbs - sets rvType too)
+#        only 1 of each engine per line.  use - fer empty slots
+# slots are always in series - each gets the one before's output:
+#    eq, exciter, dist ("inserts") change the sound:  out = their out
+#    delay, chorus, reverbs add to it:  out = their in + their out
+#    (so dist then delay is the amp plus its echoes)
+# settings are 0-127:
+#    fxChMix                             (chain vs clean - 127 = all
+#                                         chain, 64 = half, 0 = clean.
+#                                         127 if not listed.  the fxChMix
+#                                         control changes it after)
+#    rvType rvSize rvTime rvDamp rvPre rvLvl  (reverbs)
+#    chRate chDep  chDly chFb  chLvl     (chorus)
+#    dlTimL dlTimR dlFb  dlLvl           (delay - times in 15 ms steps)
+#    eqLoF  eqLoG  eqHiF eqHiG eqLvl     (eq - gains 64 = 0 dB)
+#    xcFrq  xcAmt  xcLvl                 (exciter)
+#    dsAmt  dsTone dsLvl                 (dist - guitar amp)
+# engine settings not listed stay as they were.  during a song, the
+# fxDest (0), fxParm, fxData controls change them (see docs/fx.txt)
+#
+Crunch      dist    -      -    dsAmt=35  dsTone=70 dsLvl=110
+Dist        dist    -      -    dsAmt=80  dsTone=64 dsLvl=100
+Lead        dist    delay  -    dsAmt=110 dsTone=80 dsLvl=100 dlTimL=24 dlTimR=25 dlFb=35 dlLvl=45
+Dist>Cho>EQ dist    chorus eq   dsAmt=70  dsTone=64 dsLvl=100 chRate=20 chDep=25 chDly=35 chFb=0 chLvl=60 eqLoF=70 eqLoG=56 eqHiF=40 eqHiG=60 eqLvl=127
+Bass_Grit   dist    -      -    dsAmt=60  dsTone=50 dsLvl=100 fxChMix=64
+EQ_Bright   eq      -      -    eqLoF=64  eqLoG=64  eqHiF=64 eqHiG=80 eqLvl=127
+EQ_Warm     eq      -      -    eqLoF=64  eqLoG=72  eqHiF=40 eqHiG=52 eqLvl=127
+Exciter     exciter -      -    xcFrq=40  xcAmt=60  xcLvl=127
+Chorus      chorus  -      -    chRate=41 chDep=17  chDly=35 chFb=0   chLvl=80
+Flanger     chorus  -      -    chRate=4  chDep=20  chDly=2  chFb=100 chLvl=80
+Slap        delay   -      -    dlTimL=6  dlTimR=7  dlFb=0   dlLvl=50

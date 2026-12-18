@@ -51,9 +51,9 @@ expr     u 127 cc11  channel volume adjustment(syn nope)
 mBal     s 64  us1   master balance          (syn nope)
 pan      s 64  cc10  channel pan position
 bal      s 64  cc8   channel pan adjustment  (syn nope)
-fx1      u 0   cc91  usually reverb fx amount
+fx1Send  u 0   cc91  send to fx1 (usually reverb)
 dry      u 127 cc92  channel dry level (fx sends stay)
-fx2      u 0   cc93  usually chorus fx amount
+fx2Send  u 0   cc93  send to fx2 (usually chorus)
 #
 # for envelope level,dur modulation          (syn only)
 x1       u 0   cc28
@@ -68,35 +68,13 @@ x9       u 0   cc36
 x10      u 0   cc37
 x11      u 0   cc38
 x12      u 0   cc39
-# effects control
-fx1Pre   u 0   cc94
-fx2Pre   u 0   cc95
-fx1Rte   u 0   cc96
-fx1Lvl   u 0   cc97
-fx2Lvl   u 0   cc98
-rvType   u 0   cc99
-rvSize   u 0   cc100
-rvTime   u 0   cc101
-rvDamp   u 0   cc102
-rvPre    u 0   cc103
-rvLvl    u 0   cc104
-chRate   u 0   cc105
-chDep    u 0   cc106
-chDly    u 0   cc107
-chFb     u 0   cc108
-chLvl    u 0   cc109
-dlTimL   u 0   cc110
-dlTimR   u 0   cc111
-dlFb     u 0   cc112
-dlLvl    u 0   cc113
-eqLoF    u 0   cc114
-eqLoG    s 64  cc115
-eqHiF    u 0   cc116
-eqHiG    s 64  cc117
-eqLvl    u 0   cc118
-xcFrq    u 0   cc119
-xcAmt    u 0   cc122
-xcLvl    u 0   cc124
-dsAmt    u 0   cc125
-dsTone   u 0   cc126
-dsLvl    u 0   cc127
+# effects control                          (syn only)
+fx1      u 1   cc94  fx1 preset (fx.txt line, 0=off)
+fx2      u 2   cc95  fx2 preset (fx.txt line, 0=off)
+fx1Lvl   u 127 cc97  fx1 level
+fx2Lvl   u 127 cc98  fx2 level
+fxCh     u 0   cc96  channel insert chain (fx_ch.txt line, 0=none)
+fxChMix  u 127 cc102 insert chain vs clean (127=all chain)
+fxDest   u 0   cc99  fxData goes to 0=chain 1=fx1 2=fx2
+fxParm   u 0   cc100 fx param fxData sets (docs/fx.txt)
+fxData   u 0   cc101 set fxParm on fxDest
