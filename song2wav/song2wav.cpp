@@ -183,7 +183,7 @@ void WavHdr (File *f, ubyt4 totLen = 0)
    ln3 = totLen*4;                     // stereo * sizeof (sbyt2)
    ln2 = 16;
    ln1 = 12 + ln2 + 8 + ln3;
-   f->Seek (0, '<');
+   f->Seek (0, '>');
    f->Put ("RIFF"    );  f->Put (& ln1, 4);
    f->Put ("WAVEfmt ");  f->Put (& ln2, 4);  f->Put (& wf, ln2);
    f->Put ("data"    );  f->Put (& ln3, 4);

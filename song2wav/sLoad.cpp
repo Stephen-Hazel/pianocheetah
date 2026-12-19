@@ -108,6 +108,8 @@ DBG(" init tsg, ctl, trk, ev");
    }
 
 // NOW we can convert TmSt n ctrls (n everything) into _trk[].e[]
+   _dvt.SetCCMap ((TStr *)_ctl.Ptr (), (ubyte)_ctl.Ln);
+
 DBG(" set events");
    _tEnd = 0;
    for (e2 = _trk [t = 0].e, e = 0;  e < ne;  e++) {
