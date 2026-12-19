@@ -989,10 +989,7 @@ TRC("SB=`s", SB);
          Fs.Put (StrFmt (SB, "`s ", TmSt (TMS, Ev [e].time)));
          c = Ev [e].ctrl;
          if (c & 0xFF80) {             // ctrl
-           ubyt4 i;
-            for (i = 0;  i < NMCC;  i++)  if (MCC [i].raw == c)
-                              {StrCp (ts, MCC [i].s);   break;}
-            if (i >= NMCC)  MCtl2Str (ts, (ubyt2)c);
+            MCtlNm (MCtl2Str (ts, (ubyt2)c));
          // tmpo,tsig,ksig,prog get str values
             if      (! StrCm (ts, "prog"))
                Fs.Put ("!Prog=*");
@@ -1070,7 +1067,7 @@ int main (int argc, char *argv [])
 { TStr fn, to;
   File f;
 DBGTH("Mid2Song");
-   App.Init ();
+   App.Init ();   MCCInit ();
    StrCp (FN, argv [1]);
    if (argc < 2)  {DBG ("usage is Mid2Song fn.mid");   return 99;}
 TRC("FN=`s", FN);
