@@ -75,7 +75,7 @@ void FnFixSl (char *s)  {  while (*s)  {if (*s == '\\') *s = '/';
 void DoWav (char *dp, char *sm, char got [3][NSFZP],
                                sbyt4 sfz [3][NSFZP])
 { sbyt4 i, sp, ia [15];
-  ubyte j, k;
+  ubyte j;
   TStr  fn, ts, s [15], wfn, xfn, fnx, sfn, pre, suf; // sfn is new syn fn
   BStr  cmd;
   bool  ok;
@@ -212,12 +212,11 @@ MKey2Str (s[0], (ubyte)sfz [0][KL]), MDrm2Str (s[1], (ubyte)sfz [0][KL]) ));
 
 // adjust wv key,cnt based off KY,TR,CT params
    if (got [0][KY] != 'n')  wv._key  = (ubyte)sfz [0][KY];
-   if (got [0][TR] != 'n')  wv._key += (sbyte)sfz [0][TR];
-   if (got [0][CT] != 'n') {
+   if (got [0][TR] != 'n')  wv._key -= (sbyte)sfz [0][TR];
+   if (got [0][CT] != 'n') {           // syn's root is key*100 - cnt
       i = sfz [0][CT];
-      if (i < -99)  {k = (ubyte)(-i / 100);   wv._key -= k;   i += (k*100);}
-      if (i >  99)  {k = (ubyte)( i / 100);   wv._key += k;   i -= (k*100);}
-      if (i < 0)    {wv._key--;   i += 100;}
+      while (i <  0)  {wv._key++;   i += 100;}
+      while (i > 99)  {wv._key--;   i -= 100;}
       wv._cnt = (ubyte)i;
    }
 
