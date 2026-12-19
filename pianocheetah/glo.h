@@ -167,7 +167,8 @@ struct UpdLst {                        // dlg val passin, etc, etc
 // stuff Song sets for gui
    bool  uPoz;                         // user said poz, not just learn mode
    char  lrn;
-   TStr  hey, ttl, song, time, bars, tmpo, tsig, lyr;
+   TStr  hey, ttl, song, time, bars, tmpo, tsig;
+   BStr  lyr;                          // 2 lines + html outgrows a TStr
    Arr<DevTyp,MAX_DEV>  dvt;           // for showin gui
    Arr<DevRow,MAX_DEV>  dev;
    Arr<UTrkRow,MAX_TRK> trk;
