@@ -207,6 +207,101 @@ DBG (           "CtlEv  out of room for `s :(", cSt);
 char *Song::CtlSt (ubyte ctrl)  {return _f.ctl [ctrl & 0x7F].s;}
 
 
+//______________________________________________________________________________
+// value names fer list ctls (ccout.txt col 3) n fxData (fxparm.txt)
+
+DevTyp *Song::TDvt (ubyte t)
+{ ubyte d;
+   if ((t >= _f.trk.Ln) || (! Up.dev [_f.trk [t].dev].mo))  return nullptr;
+   d = Up.dev [_f.trk [t].dev].dvt;
+   return (d < Up.dvt.Ln) ? & Up.dvt [d] : nullptr;
+}
+
+
+sbyt2 Song::FxPrm (ubyte t, ubyt4 tm, ubyt4 pe)
+// chase track t's fxParm value at time tm, before ev pos pe;  -1 if none
+{ ubyte  cp = CtlEv ("fxParm", 'r');
+  sbyt2  v  = -1;
+  TrkEv *e;
+  ubyt4  p, ne;
+   if ((! cp) || (t >= _f.trk.Ln))  return -1;
+   e = _f.trk [t].e;   ne = _f.trk [t].ne;   if (pe < ne)  ne = pe;
+   for (p = 0;  (p < ne) && (e [p].time <= tm);  p++)
+      if (e [p].ctrl == cp)  v = e [p].valu;
+   return v;
+}
+
+
+bool Song::CtlLst (ubyte t, char *cs)
+{ DevTyp *dt = TDvt (t);
+   if (! dt)  return false;
+   if (! StrCm (cs, CC("fxData")))  return dt->_fp.Ln ? true : false;
+   return dt->CcN (cs) ? true : false;
+}
+
+
+ubyte Song::CtlMx (ubyte t, char *cs, ubyt4 tm, ubyt4 pe)
+// highest value fer ctl cs on track t:  its list's last else 127
+{ DevTyp *dt = TDvt (t);
+  ubyt2   n  = 0;
+  sbyt2   pr;
+   if (! dt)  return 127;
+   if (! StrCm (cs, CC("fxData")))
+        {if ((pr = FxPrm (t, tm, pe)) >= 0)  n = dt->FpN ((ubyte)pr);}
+   else  n = dt->CcN (cs);
+   return (n && (n <= 128)) ? (ubyte)(n-1) : 127;
+}
+
+
+char *Song::CtlVStr (char *s, ubyte t, char *cs, ubyte v, ubyt4 tm, ubyt4 pe,
+                     bool sh)
+// value v of ctl cs on track t as a str (fxData chases fxParm fer its name)
+// sh (fer the ctl column):  Hall  hall  rvPre 40  40
+// else (fer hover info):    13 Hall  2 hall (rvType)  40 (rvPre)  40
+{ DevTyp *dt = TDvt (t);
+  char   *nm = nullptr, *pn = nullptr;
+  sbyt2   pr;
+  TStr    ts;
+   StrFmt (s, "`d", v);
+   if (! dt)  return s;
+   if (! StrCm (cs, CC("fxData"))) {
+      if ((pr = FxPrm (t, tm, pe)) >= 0)
+         {nm = dt->FpVal ((ubyte)pr, v);   pn = dt->FpNm ((ubyte)pr);}
+   }
+   else  nm = dt->CcVal (cs, v);
+   if (sh) {
+      if      (nm)  StrCp (s, nm);
+      else if (pn)  StrFmt (s, "`s `d", pn, v);
+      return s;
+   }
+   if (nm)  StrAp (s, StrFmt (ts, " `s", nm));
+   if (pn)  StrAp (s, StrFmt (ts, " (`s)", pn));
+   return s;
+}
+
+
+ubyte Song::CtlTrk ()
+// track of Up.pos's ctl ev - or if new, where SetCtl will put it
+{  if (Up.pos.got)  return Up.pos.tr;
+   for (ubyte t = 0;  t < _f.trk.Ln;  t++)  if (TLrn (t))  return t;
+   return 255;
+}
+
+
+ubyte Song::DrgV (sbyt2 x, ColDef *co, TrkEv *e, ubyte mx)
+// ctl value from drag x:  1 per pixel, or 1 per 8 if a short list
+{ sbyt4 v, px = (mx < 127) ? 8 : 1;
+  ubyt2 cx, th = Up.txH;
+   if (e)  v = e->valu;                // init v
+   else   {cx = co->cx + th * Up.pos.cp;
+           v  = mx * (Up.pos.xp - cx) / (th-1);}
+   v += (x - Up.pos.xp) / px;          // offset by xpos
+   if (v < 0)  v = 0;
+   if (v > mx) v = mx;
+   return (ubyte)v;
+}
+
+
 static int CtlCmp (void *p1, void *p2)  // ..._f.ctl str sortin (by MCC[] pos)
 { char *s1 = (char *)p1, *s2 = (char *)p2;
   ubyte i1, i2;

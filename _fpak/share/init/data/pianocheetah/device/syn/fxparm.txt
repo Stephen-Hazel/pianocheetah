@@ -1,0 +1,34 @@
+# fxparm.txt - syn's engine settings in fxParm order (0 = rvType ...)
+#
+# pianocheetah shows these names fer fxParm, and fer an fxData it shows
+# the value's name if the fxParm before it has a list (rvType 2 = hall).
+# syn doesn't read this - keep it in step with stv/syn.cpp LoadFxF's
+# st[] table and docs/fx.txt
+#
+# name    [value names, 0 first, comma separated]
+rvType    plate,room,hall,gate1,gate2,gate3
+rvSize
+rvTime
+rvDamp
+rvPre
+rvLvl
+chRate
+chDep
+chDly
+chFb
+chLvl
+dlTimL
+dlTimR
+dlFb
+dlLvl
+eqLoF
+eqLoG
+eqHiF
+eqHiG
+eqLvl
+xcFrq
+xcAmt
+xcLvl
+dsAmt
+dsTone
+dsLvl

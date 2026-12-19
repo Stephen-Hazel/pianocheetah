@@ -61,7 +61,117 @@ char *DevTyp::CcRec (char *buf, ubyt2 /*len*/, ubyt4 pos, void *ptr)
   ubyte n = (ubyte) d->_cc.Ins ();
    StrCp (d->_cc [n].map, ss.Col [0]);
    d->_cc [n].raw = MCtl (ss.Col [1]);
+  ColSep s3 (ss.Col [2], 1);           // optional value name list
+   d->LstLd (s3.Col [0], & d->_cc [n].lst, & d->_cc [n].nLst);
    return NULL;
+}
+
+
+static void NmCp (char *d, char *s)    // StrCp chopped to a WStr
+{ ubyt4 i;
+   for (i = 0;  (i < MAXWSTR) && s [i];  i++)  d [i] = s [i];
+   d [i] = '\0';
+}
+
+
+char *DevTyp::NmRec (char *buf, ubyt2 /*len*/, ubyt4 /*pos*/, void *ptr)
+// 1st col of a @file's lines => _nm
+{ DevTyp *d = (DevTyp *)ptr;
+   if ((*buf == '#') || (*buf <= ' '))  return NULL;
+  ColSep ss (buf, 1);
+   if (d->_nm.Full ())
+      {DBG("DevTyp::NmRec `s name pool full", d->_name);   return NULL;}
+  ubyt4 n = d->_nm.Ins ();
+   NmCp (d->_nm [n], ss.Col [0]);
+   return NULL;
+}
+
+
+void DevTyp::LstLd (char *s, ubyt2 *lst, ubyt2 *nLst)
+// parse a value name list into _nm:  a,b,c  or  @file  or  a,b@file
+// (file's in our device dir - its lines' 1st cols go after a,b)
+{ TStr  ls, fn;
+  char *p, *at;
+  ubyt4 n;
+  File  f;
+   *lst = (ubyt2)_nm.Ln;   *nLst = 0;
+   if (! *s)  return;
+   StrCp (ls, s);
+   if ((at = StrCh (ls, '@')))  *at++ = '\0';
+   for (p = ls;  *p;) {
+     char *c = StrCh (p, ',');
+      if (c)  *c = '\0';
+      if (*p) {
+         if (_nm.Full ())
+            {DBG("DevTyp::LstLd `s name pool full", _name);   break;}
+         n = _nm.Ins ();   NmCp (_nm [n], p);
+      }
+      if (! c)  break;
+      p = c + 1;
+   }
+   if (at && *at) {
+      App.Path (fn, 'd');   StrAp (fn, CC("/device/"));   StrAp (fn, _name);
+      StrAp (fn, CC("/"));   StrAp (fn, at);
+      f.DoText (fn, this, NmRec);
+   }
+   *nLst = (ubyt2)(_nm.Ln - *lst);
+}
+
+
+char *DevTyp::FpRec (char *buf, ubyt2 /*len*/, ubyt4 /*pos*/, void *ptr)
+// parse a record of fxparm.txt:  name [value,name,list]
+{ DevTyp *d = (DevTyp *)ptr;
+   if ((*buf == '#') || (*buf <= ' '))  return NULL;
+   if (d->_fp.Full ())
+      {DBG("DevTyp::FpRec `s fxparm.txt full", d->_name);   return NULL;}
+  ColSep ss (buf, 2);
+  ubyt4 n = d->_fp.Ins ();
+   NmCp (d->_fp [n].nm, ss.Col [0]);
+   d->LstLd (ss.Col [1], & d->_fp [n].lst, & d->_fp [n].nLst);
+   return NULL;
+}
+
+
+CcRow *DevTyp::CcRw (char *map)
+{  for (ubyt4 c = 0;  c < _cc.Ln;  c++)
+      if (! StrCm (map, _cc [c].map))  return & _cc [c];
+   return nullptr;
+}
+
+ubyt2 DevTyp::CcN (char *map)
+{ CcRow *r = CcRw (map);
+   return r ? r->nLst : 0;
+}
+
+char *DevTyp::CcVal (char *map, ubyte v)
+{ CcRow *r = CcRw (map);
+   if ((! r) || (v >= r->nLst))  return nullptr;
+   return _nm [r->lst + v];
+}
+
+sbyt2 DevTyp::CcFind (char *map, char *s)
+{ CcRow *r = CcRw (map);
+   if (r)  for (ubyt2 i = 0;  i < r->nLst;  i++)
+              if (! StrCm (s, _nm [r->lst + i]))  return (sbyt2)i;
+   return -1;
+}
+
+ubyt2 DevTyp::FpN (ubyte prm)
+{  return (prm < _fp.Ln) ? _fp [prm].nLst : 0;  }
+
+char *DevTyp::FpNm (ubyte prm)
+{  return (prm < _fp.Ln) ? _fp [prm].nm : nullptr;  }
+
+char *DevTyp::FpVal (ubyte prm, ubyte v)
+{  if ((prm >= _fp.Ln) || (v >= _fp [prm].nLst))  return nullptr;
+   return _nm [_fp [prm].lst + v];
+}
+
+sbyt2 DevTyp::FpFind (ubyte prm, char *s)
+{  if (prm < _fp.Ln)  for (ubyt2 i = 0;  i < _fp [prm].nLst;  i++)
+                         if (! StrCm (s, _nm [_fp [prm].lst + i]))
+                            return (sbyt2)i;
+   return -1;
 }
 
 
@@ -73,7 +183,7 @@ void DevTyp::Open (char *devTyp)
 { TStr fn;
   File f;
 //DBG("DevTyp::Open `s", devTyp);
-   StrCp (_name, devTyp);   _nDr = _sn.Ln = _cc.Ln = 0;
+   StrCp (_name, devTyp);   _nDr = _sn.Ln = _cc.Ln = _fp.Ln = _nm.Ln = 0;
 
    App.Path (fn, 'd');   StrAp (fn, CC("/device/"));   StrAp (fn, devTyp);
    StrAp (fn, CC("/sound.txt"));
@@ -85,6 +195,10 @@ void DevTyp::Open (char *devTyp)
    App.Path (fn, 'd');   StrAp (fn, CC("/device/"));   StrAp (fn, devTyp);
    StrAp (fn, CC("/ccout.txt"));
    f.DoText (fn, this, CcRec);
+
+   App.Path (fn, 'd');   StrAp (fn, CC("/device/"));   StrAp (fn, devTyp);
+   StrAp (fn, CC("/fxparm.txt"));      // fxParm names n fxData values
+   if (f.Size (fn))  f.DoText (fn, this, FpRec);
 //Dump ();
 }
 
@@ -92,7 +206,7 @@ void DevTyp::Open (char *devTyp)
 void DevTyp::Shut ()
 {
 //DBG("DevTyp::Shut `s", _name);
-   _name [0] = '\0';   _nDr = _sn.Ln = _cc.Ln = 0;
+   _name [0] = '\0';   _nDr = _sn.Ln = _cc.Ln = _fp.Ln = _nm.Ln = 0;
 }
 
 

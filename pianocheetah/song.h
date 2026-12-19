@@ -189,6 +189,14 @@ private:
    ubyte CtlEv   (      char *cSt, char ro = '\0');
                                        // get _ctl pos; upd _cch,_ctl,dvt.CCMap
    char *CtlSt   (ubyte ctrl);
+   DevTyp *TDvt  (ubyte t);            // track's DevTyp or nullptr
+   sbyt2 FxPrm   (ubyte t, ubyt4 tm, ubyt4 pe);  // fxParm val at tm or -1
+   bool  CtlLst  (ubyte t, char *cs);  // ctl has value names on t's dev?
+   ubyte CtlMx   (ubyte t, char *cs, ubyt4 tm, ubyt4 pe);
+   char *CtlVStr (char *s, ubyte t, char *cs, ubyte v, ubyt4 tm, ubyt4 pe,
+                  bool sh = false);    // value str w name
+   ubyte CtlTrk  ();                   // Up.pos ctl's track (new ctl too)
+   ubyte DrgV    (sbyt2 x, ColDef *co, TrkEv *e, ubyte mx);
    void  CtlClean();                   // redo _ctl[] to just used ones sorted
    void  EvDel   (ubyte t, ubyt4 p, ubyt4 ne = 1);
    bool  EvIns   (ubyte t, ubyt4 p, ubyt4 ne = 1);

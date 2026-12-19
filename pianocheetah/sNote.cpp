@@ -430,7 +430,7 @@ void Song::DrawPg (ubyt4 pp)
 // draw pg's cols' bg n lrn chd,cue,etc
 { ubyte nd, nm, nt, n2, oc, t, td, c, cc, ct, sb, key, ksig [12], cno, tn, bt;
   sbyte hit;
-  char  vt;
+  char  vt, tv;
   ubyt2 vl, df, tw, th, qx, qw, nx, wb, nw, cx,
         x, w, y, x1, x2, y2, w2, tpMn, tpMx;
   TStr  cs, str, snm, snt;
@@ -826,15 +826,21 @@ TRC("DrawPg `d", pp);
                                              vl = e [p].valu | (e [p].val2<<7);}
 //TStr z1;
 //DBG("cc=`s  init t1=`s vl=`d p=`d/`d", cs, TmSt(z1, t1), vl, p, ne);
+            tv = vt;                   // value names?  draw em as text
+            if ((vt != 'x') && CtlLst (t, cs))  tv = 'l';
          // ok, draw ctrl evs in our col
             for (;       (p < ne) && (e [p].time < tMx);  p++)
                                                   if (e [p].ctrl == (0x80|cc)) {
 //DBG("cc  p=`d/`d pTm=`s pVl=`d", p, ne, TmSt(z1,e [p].time), e [p].valu);
-               if      (vt == 'x') {
+               if      (tv == 'x') {
                   CtlX2Str (str, cs, & e [p]);
                   Up.cnv.TextVC (x, Tm2Y (e [p].time, & co), str, Color ("fg"));
                }
-               else if (vt == 'o') {
+               else if (tv == 'l') {
+                  CtlVStr (str, t, cs, e [p].valu, e [p].time, p, true);
+                  Up.cnv.TextVC (x, Tm2Y (e [p].time, & co), str, Color ("fg"));
+               }
+               else if (tv == 'o') {
                   y2 = Tm2Y (e [p].time, & co);
 //TStr z1;
 //DBG("cc  t1=`s vl=`d x2=`d y2=`d", TmSt(z1, t1), vl, x2, y2);
@@ -867,11 +873,11 @@ TRC("DrawPg `d", pp);
                   t1 = e [p].time;   vl = e [p].valu;
                }
             }
-            if ((vt != 'x') && (vl != df)) {     // continue ctl val to bot col
+            if ((tv != 'x') && (tv != 'l') && (vl != df)) {  // val to bot col
 //DBG("cc  done t1=`s vl=`d", TmSt(z1, t1), vl);
                if ((t1 == NONE) || (t1 < tMn))  t1 = tMn;
                y = Tm2Y (t1, & co);   y2 = Tm2Y (tMx, & co);
-               if (vt == 'o')
+               if (tv == 'o')
                   {if (vl >= 64)
                      Up.cnv.RectF (x,          y, 2, y2-y+1, CScl [dk][cno]);}
                else  Up.cnv.RectF (x+w*vl/127, y, 2, y2-y+1, CScl [dk][cno]);

@@ -73,8 +73,9 @@ struct KSgRow  {ubyt4 time;  ubyte key, min, flt;};             // keysig
 
 //______________________________________________________________________________
 // midi devtype base stuph
-struct CcRow  {ubyt2 raw;   WStr map;};
+struct CcRow  {ubyt2 raw;   WStr map;   ubyt2 lst, nLst;};  // lst _nm pos
 struct SnRow  {TStr name;   ubyte prog, bank, bnkL;};
+struct FpRow  {WStr nm;   ubyt2 lst, nLst;};     // fxparm.txt row
 
 
 // midi IN stuph
@@ -104,6 +105,15 @@ public:
       return 0;
    }
 
+// value names fer list ctls (ccout.txt col 3) n fxData (fxparm.txt)
+   ubyt2 CcN    (char *map);           // # names in map's list, 0=none
+   char *CcVal  (char *map, ubyte v);  // name of map's value v or NULL
+   sbyt2 CcFind (char *map, char *s);  // value of name s or -1
+   ubyt2 FpN    (ubyte prm);           // # names fer fxData of prm
+   char *FpNm   (ubyte prm);           // prm's name (rvType..) or NULL
+   char *FpVal  (ubyte prm, ubyte v);  // name of prm's value v or NULL
+   sbyt2 FpFind (ubyte prm, char *s);  // value of name s or -1
+
    ubyt4  SndID  (char *name, bool xmatch = false);
    SnRow *Snd    (ubyt4 id)  {if (id >= _sn.Ln) id = 0;   return & _sn [id];}
    bool   SndNew (ubyt4 *pnew, ubyt4 pos, char ofs);
@@ -115,9 +125,15 @@ public:
    TStr               _name;
    Arr<SnRow,SND_MAX> _sn;   ubyt4 _nDr;
    Arr<CcRow,128    > _cc;
+   Arr<FpRow,64     > _fp;             // fxparm.txt rows
+   Arr<WStr,256     > _nm;             // value name pool
 private:
+   CcRow *CcRw  (char *map);
+   void   LstLd (char *s, ubyt2 *lst, ubyt2 *nLst);
    static char *SnRec (char *buf, ubyt2 len, ubyt4 pos, void *ptr);
    static char *CcRec (char *buf, ubyt2 len, ubyt4 pos, void *ptr);
+   static char *FpRec (char *buf, ubyt2 len, ubyt4 pos, void *ptr);
+   static char *NmRec (char *buf, ubyt2 len, ubyt4 pos, void *ptr);
 };
 
 

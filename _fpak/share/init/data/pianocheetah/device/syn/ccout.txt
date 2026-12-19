@@ -5,7 +5,7 @@ hold     cc64
 prog     prog
 pBnd     pbnd
 pBnR     rp0
-pStp     cc40
+pStp     cc40   smooth,key,ksig
 fCut     cc16
 fRes     cc17
 vCut     cc18
@@ -29,12 +29,12 @@ x12      cc39
 fx1Send  cc91
 dry      cc92
 fx2Send  cc93
-fx1      cc94
-fx2      cc95
-fxCh     cc96
+fx1      cc94   off@fx.txt
+fx2      cc95   off@fx.txt
+fxCh     cc96   none@fx_ch.txt
 fx1Lvl   cc97
 fx2Lvl   cc98
-fxDest   cc99
-fxParm   cc100
+fxDest   cc99   chain,fx1,fx2
+fxParm   cc100  @fxparm.txt
 fxData   cc101
 fxChMix  cc102

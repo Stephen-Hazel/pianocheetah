@@ -201,6 +201,11 @@ It's the most CPU hungry engine - about 16-30x realtime per instance
 (depends on the machine) vs 250-300x for a reverb.
 
 THINGS TO KNOW
+- pianocheetah shows names for fx1, fx2, fxCh, fxDest and fxParm (Hall,
+  Lead, fx2, rvPre), and for an fxData the setting it changes - with
+  the value's name if it has one (2 hall (rvType)).  Dragging them steps
+  thru just their values.  Lists come from device/syn/ccout.txt's 3rd
+  column and device/syn/fxparm.txt.
 - fxData with fxDest 1 or 2 changes only that processor.  (The old
   setting CCs went to both.)
 - Loading a preset only changes the engine settings it lists; anything

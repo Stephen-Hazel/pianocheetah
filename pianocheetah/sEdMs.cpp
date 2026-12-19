@@ -243,7 +243,6 @@ void Song::MsMv (Qt::MouseButtons b, sbyt2 x, sbyt2 y)
 { PagDef *pg;
   ColDef  co;
   ubyt4   t;
-  ubyt2   cx, th = Up.txH;
   ubyte   v1;
   TStr    s, s2, s3, cs;
   char    c, ct;
@@ -314,6 +313,9 @@ void Song::MsMv (Qt::MouseButtons b, sbyt2 x, sbyt2 y)
                {StrCp (& s [4], s);   MemCp (s, CC("[+] "), 4);}
             if (! StrCm (cs, CC("tmpo")))
                  StrAp (s, StrFmt (s2, "`d", TmpoAct (v1 | e->val2 << 8)));
+            else if ((ct != 'x') && CtlLst (Up.pos.tr, cs))
+                 StrAp (s, CtlVStr (s2, Up.pos.tr, cs, v1, e->time,
+                                    Up.pos.p));
             else if     (ct != 'x')
                  StrAp (s, StrFmt (s2, "`d", (ct=='s') ? ((sbyt4)v1-64) : v1));
             else StrAp (s, CtlX2Str (s2, cs, e));
@@ -352,15 +354,15 @@ DBG("  nope");
       for (t = 0;  t < NMCC;  t++)  if (! StrCm (MCC [t].s, cs))  break;
       ct = (t >= NMCC) ? 'u' : MCC [t].typ;
       if (ct != 'x') {
-         if (Up.pos.got)  v1 = _f.trk [Up.pos.tr].e [Up.pos.p].valu;  // init v1
-         else            {cx = co.cx + th  *  Up.pos.cp;
-                          v1 = (ubyte)(127 * (Up.pos.xp - cx) / (th-1));}
-         if (x >= Up.pos.xp)                                   // offset by xpos
-               {if ((x - Up.pos.xp) >= (127-v1))  v1  = 127;
-                else v1 += (x - Up.pos.xp);}
-         else  {if ((Up.pos.xp - x) <=      v1 )  v1  = 0;
-                else v1 -= (Up.pos.xp - x);}
-         StrAp (s2, StrFmt (s, " value=`d", (ct=='s') ? ((sbyt4)v1-64) : v1));
+        ubyte tr = CtlTrk ();
+        ubyt4 tm = Y2Tm (y, & co);
+         e  = Up.pos.got ? & _f.trk [Up.pos.tr].e [Up.pos.p] : nullptr;
+         v1 = DrgV (x, & co, e, CtlMx (tr, cs, tm, NONE));
+         if (CtlLst (tr, cs))
+              StrAp (s2, StrFmt (s3, " value=`s",
+                                 CtlVStr (s, tr, cs, v1, tm, NONE)));
+         else StrAp (s2, StrFmt (s, " value=`d",
+                                 (ct=='s') ? ((sbyt4)v1-64) : v1));
       }
       Info (s2);
    }
@@ -380,7 +382,6 @@ DBG("  nope");
 void Song::MsUp (Qt::MouseButton b, sbyt2 x, sbyt2 y)
 { TStr  st, c, s1, s2;
   ubyte t, v1;
-  ubyt2 cx, th = Up.txH;
   char  ct;
   PagDef *pg;
   ColDef  co;
@@ -449,14 +450,7 @@ void Song::MsUp (Qt::MouseButton b, sbyt2 x, sbyt2 y)
          else                               StrCp (st, CC("*"));     // prog
       }
       else {
-         if (e)  v1 = e->valu;         // init v1
-         else   {cx = co.cx + th  *  Up.pos.cp;
-                 v1 = (ubyte)(127 * (Up.pos.xp - cx) / (th-1));}
-         if (x >= Up.pos.xp)           // offset by xpos
-               {if ((x - Up.pos.xp) >= (127-v1))  v1  = 127;
-                else v1 += (x - Up.pos.xp);}
-         else  {if ((Up.pos.xp - x) <=      v1 )  v1  = 0;
-                else v1 -= (Up.pos.xp - x);}
+         v1 = DrgV (x, & co, e, CtlMx (CtlTrk (), c, Up.pos.tm, NONE));
          StrFmt (st, "`d", v1);
       }
       if (*st)
