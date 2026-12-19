@@ -1,0 +1,416 @@
+syn modulation - hear every control and envelope, step by step
+(2026-12-19.  from stv/syn.cpp, device/cc.txt, device/syn/env.txt)
+
+Parts 1-5 walk through the demo songs.  Part 6 explains every control
+and envelope, with sounds to try them on, and how to build your own.
+
+There are 11 demo songs in song/testo_mod, laid out like testo (a rec
+track, a learn track, a muted drum track).  Each has a good sound loaded
+and plays itself:  a phrase repeats every 2 bars, and every 2 bars
+something changes.  The lyric line says which control and value.
+
+
+1. LOAD ONE
+
+ a. Start PianoCheetah.  Click the "pick from song list" button.
+ b. Type testo_mod in the filter box.  Double click 01_bend.
+ c. Space plays / pauses.  Keys:  1 restart,  2 and 3 back / ahead a
+    bar,  x next song,  z previous song.
+ d. Use headphones for 04_level, 08_pano and 11_spread.
+
+In 01 to 09 every step sets all of its song's controls again.
+
+
+2. WHAT MOVES A NOTE
+
+Controls you send:
+   pBnd pBnR pStp          bend
+   glide glRate glFrom     slide from note to note
+   fCut fRes vCut          filter (how bright)
+   vol pan hold            level, position, pedal
+
+Envelopes, which move every note by themselves.  They're named at the
+end of the track's name after a [     for example   demo [vibr.1.2
+   .1   x1 sets how DEEP it is        (0 none .. 127 full)
+   .2   x2 sets how FAST it is        (127 normal .. 0 fastest)
+   .0.1 means no depth control, and x1 is the speed
+
+
+3. THE TOUR
+
+01_bend     SynLead_Square_aria, one held note
+   pBnd      64 is no bend.  Up to 127 and back, then down to 0
+   pBnR      2 7 12         how far:  whole step, 5th, octave
+   pStp      0 1 2          smooth > semitone steps > tiny steps
+             (pStp = 2 is hard to hear.  That's normal)
+
+02_glide    SynLead_Square_aria, a line with wide jumps
+   glide     0 127          off, on
+   glRate    10 60 127      quick > slow slide
+   glFrom    52 62 66       each note starts an octave below, a whole
+                            step below, a whole step above  (64 = from
+                            the last note)
+   pStp      1              the slide becomes a chromatic run
+
+03_filter   SynLead_Sawtooth_aria, a held chord
+   fCut      127 80 45      open > mellow > dull, then a sweep down to
+                            20 and back
+   fRes      20 45          nasal > whistles, then 30 with the sweep
+   vCut      0 127          plays soft, medium, hard.  Off:  only the
+                            volume changes.  On:  soft is darker too
+
+04_level    Piano_AcousticGrand_Salamander3, an arpeggio then a rest
+   vol       90 50 115
+   pan       0 64 127       left, center, right
+   hold      0 127          pedal up, down.  Down, it rings on
+
+05_vibr     Reed_Clarinet_aria, one held note        [vibr.1.2
+   x1        0 50 127       vibrato depth, then it fades in
+   x2        127 64 30      speed:  2, 4, 8 wobbles a second
+
+06_wow      SynLead_Sawtooth_aria, a held chord      [wow.1.2
+   x1        127 90 50      how far the filter opens
+   x2        127 64 30      speed
+
+07_trem     Piano_Elec1_aria, a held chord           [trem.0.1
+   x1        127 64 32      speed, then it speeds up by itself
+
+08_pano     Organ_Drawbar_aria, a held chord         [pano.1.2
+   x1        0 60 127       how wide it swings left - right
+   x2        127 64 30      speed
+
+09_scoop    Reed_SaxAlto_aria, a short line          [scoop.0.1
+   x1        127 64 0       how long the scoop up takes.  It's quick
+                            even at 127 - listen to the very start of
+                            each note
+
+10_shapes   no controls, just envelopes:  plain first, then with it
+   pluck     SynLead_Sawtooth_aria    bright start, then it closes
+   swell     Ensemble_Str1_aria       each chord fades in
+   relLong   SynPad_Halo_aria         rings on after the chord stops
+
+11_spread   same idea, for width
+   panl panr    Guitar_NylonStr_aria     notes drift left, right, left
+   panran       ChromPerc_MusicBox_aria  every note somewhere else
+   nop|phaser   Piano_Elec1_aria         two voices, slightly apart:
+                                         thicker and louder
+
+
+4. MOVE THEM YOURSELF
+
+Your slider map (ccmap.txt) is set up for this.  On sldrz:
+       knb_2  fCut          knb_6  glide
+       knb_3  fRes          knb_7  glRate
+       knb_4  x1            knb_8  glFrom
+       knb_5  x2            knb_9  vCut
+and rk88's bend wheel is pBnd.
+To change it, load a song and click on the piano keys strip over the
+notes.  Pick from the _SongControl column.
+
+Easiest way to play with one:
+   Let a demo song play, and turn the knob the lyric line is showing.
+   It changes the same sound until the next step comes along.  In
+   10_shapes the rec track has pluck on it, and in 11_spread it has
+   panl, so play the keys to hear those live.
+
+ - It has to be playing.  Paused, the knobs make no sound.
+ - What you move gets recorded on the rec track (rh), and it's saved
+   when you leave the song.  w wipes just that track.
+
+Try another envelope:
+ a. Load testo.  Give track 1 a sound that holds, like SynPad_Warm_aria.
+ b. Change the end of its name to   [pano.1.2   or any from part 6.
+ c. Load another song, then load testo again.  syn only gets the name
+    when a song loads.
+ d. Play, hold a chord, and turn x1 up.  x1 starts at 0, which for
+    wow means shut, and for vibr and pano means no effect.
+
+
+5. IF SOMETHING'S ODD
+
+ - No vibrato, wah or panning:  turn x1 up.  For trem and scoop x1 is
+   the speed, so there it's 127 for normal.
+ - You changed the [ part of a track's name and hear no difference:
+   syn gets it when the song loads, so load the song again.
+ - Everything got quieter:  syn turns itself down after a peak that's
+   too loud.  Restart PianoCheetah.
+
+
+6. EVERY CONTROL AND ENVELOPE, AND SOUNDS TO TRY THEM ON
+
+Control names are pianocheetah's;  the midi cc is in ().  Values 0-127.
+"on" controls are on at 64+.  Drum channel (10) skips vCut and glide.
+Play held notes for filter / envelope demos, and legato lines for glide.
+
+
+PITCH
+
+pBnd  (pitch bend wheel)  64 = center
+   bends pitch up / down by up to pBnR semitones.
+   Demo:  Guitar_Overdriven_aria or SynLead_Sawtooth_aria.  Hold a note,
+   ramp pBnd 64 > 127 > 64 for a guitar bend.  Dip below 64 for a dive.
+
+pBnR  (rpn 0)  default 2
+   bend range in semitones.  2 = a whole step at full bend, 12 = an
+   octave.
+   Demo:  same held note and the same pBnd ramp, with pBnR 2, then 7,
+   then 12.  At 12 you get a full octave siren on SynLead_Square_aria.
+
+pStp  (cc40)  smooth key ksig  (0 1 2)
+   0 smooth bend.  1 snaps the pitch to whole semitones, so a bend
+   climbs in steps like a glissando on a fretted or keyed instrument.
+   2 snaps to 25 cent steps (quarter of a semitone - cc.txt calls it
+   ksig, but syn just does 25 cents for now).
+   Demo:  Brass_Trombone_aria or SynLead_Sawtooth_aria, pBnR 12, a slow
+   pBnd ramp - first with pStp 0 (a slide), then 1 (a staircase).
+   With glide on, pStp 1 turns a glide into a fast chromatic run too.
+
+
+GLIDE  (portamento - slides from note to note)
+
+glide  (cc65)  on / off
+   each new note slides from the previous note's pitch.
+glRate  (cc5)  slide time, 0 fast .. 127 slow (about 3/4 sec)
+glFrom  (cc84)  64 = slide from the previous note.  Otherwise slide from
+   (this note + glFrom - 64 semitones):  52 = scoop up from an octave
+   below, 62 = up from a whole step below, 66 = down from above.
+   Demo:  SynLead_Square_aria or Bass_Syn1_aria, glide on.  Play a
+   legato line of wide jumps (c - g - high c - e) with glRate 10, then
+   60, then 120.  Then glFrom 62 on Reed_SaxAlto_aria or
+   Brass_Trumpet_aria for a jazz scoop into each note.
+
+
+FILTER  (a lowpass on every voice)
+
+fCut  (cc16)  cutoff, 127 = open (about 20 kHz) .. 0 = very dull (about
+   80 Hz).  The scale is musical (exponential), so the sweep sounds even.
+fRes  (cc17)  resonance, 0 none .. 50 a strong whistle at the cutoff.
+   Past about 50 nothing more happens.
+   Demo:  SynLead_Sawtooth_aria or Ensemble_SynStrs1_aria held chord.
+   fRes 0, sweep fCut 127 > 20 > 127 (the classic filter sweep).  Then
+   fRes 30 and sweep again - the resonance makes it "wah" and squeal.
+   Brass_BrassSection_aria with fCut ~70 = a mellow, distant section.
+   Drums:  fCut 50 on a drum groove = a "kit in the next room".
+
+vCut  (cc18)  on / off - velocity controls the cutoff
+   soft notes come out darker, hard notes brighter, like a real piano or
+   brass.  Works with whatever fCut is set to.
+   Demo:  SynLead_Sawtooth_aria or Piano_Elec1_aria, vCut on, play the
+   same note soft, medium, hard.  Then vCut off and do it again - only
+   the volume changes.
+
+
+LEVEL / POSITION
+
+vol  (cc7)   channel volume.  Demo:  any pad - fades, swells.
+pan  (cc10)  64 center, 0 left, 127 right.
+   Demo:  Organ_Drawbar_aria held chord, ramp pan 0 > 127 (headphones).
+hold  (cc64)  sustain pedal.
+   Demo:  Piano_AcousticGrand_Salamander3 - arpeggio with hold on vs off.
+
+
+ENVELOPES + x1 - x12  (cc28 - cc39)
+
+syn has envelopes:  shapes over time that move the pitch, filter,
+volume or pan of every note while it plays.  They're in
+device/syn/env.txt and they're timed in note lengths, so they follow the
+tempo.  x1-x12 are spare controls that scale an envelope live.
+
+Picking envelopes:  put them at the end of the track's name after a
+[ - for example a track named  Lead [vibr.1.2
+syn gets this when the song loads, so save and reload the song after
+renaming a track.
+
+The .1.2 part is optional:
+   first number   which x scales the envelope's DEPTH.  x = 0 means the
+                  envelope does nothing (or for amp/filter envelopes,
+                  silence / fully closed), 127 = full depth.
+   second number  which x scales its SPEED.  127 = normal speed, lower =
+                  faster, down to 32x faster at 0.
+So vibr.1.2 means x1 = vibrato depth, x2 = vibrato speed.  Both can be
+changed while a note is held and you hear it right away.
+
+Several envelopes:  space separated - Lead [vibr.1.2 pano.3
+Layered voices:  | between envelope sets plays each note twice - once
+per set.  Lead [nop|phaser gives a clean voice plus a phased one.
+
+Envelopes in env.txt now:
+   release   (amp)      default note release - used if you don't name a
+                        rel* envelope last
+   nop       (oscCent)  does nothing - the "plain" voice in a | layer
+   wow       (fltCut)   filter cutoff swells up and down every quarter
+                        note (8th up, 8th down)
+   phaser    (oscCent)  0-3 cent pitch wobble, a cycle every 8th note -
+                        for a 2nd voice
+   panr      (pan)      pans right over a quarter note, then stays
+   panl      (pan)      same to the left
+   pano      (pan)      pans right - left - right ... a cycle every
+                        quarter note
+   vibr      (oscCent)  vibrato, +-20 cents, a cycle every quarter note
+   trem      (amp)      tremolo, full > half volume, a cycle every
+                        quarter note  (use trem.0.1)
+   pluck     (fltCut)   filter starts open, closes to 0.3 over an 8th
+   swell     (amp)      each note fades in over a half note
+   relLong   (amp)      a half note release - put it last
+   scoop     (oscCent)  each note starts a semitone flat, slides up
+                        over a 16th
+   panran    (pan)      each note lands at its own random spot,
+                        left..right, and stays there
+   (trem .. scoop are the worked examples below)
+
+Demos:
+   vibr.1.2     Reed_Clarinet_aria or SoloStr_Violin_aria, track named
+                Clarinet [vibr.1.2.  Hold a long note, x1 0 > 80 (the
+                vibrato fades in like a real player), x2 127 > 40
+                (speeds up).  x1 0 = no vibrato at all.
+   wow.1.2      SynLead_Sawtooth_aria or Ensemble_SynStrs1_aria, fRes 20.
+                x1 127 = full wah, x2 lower = faster wah (64 is about
+                twice as fast).  Note:  with x1 at 0 the filter stays
+                shut, so set x1 first.
+   pano.1.2     Organ_Drawbar_aria or SynPad_Halo_aria held chord,
+                headphones.  x1 = how wide (0 center .. 127 full
+                left-right), x2 = how fast.
+   panr / panl  Two Guitar_NylonStr_aria tracks that take turns playing
+                notes, one [panl one [panr - each note drifts out to
+                its side.  (With the same notes on both, they just
+                cancel out to the middle.)
+   panran       Drum/HHat_HHCl_Std_aria 16ths, ChromPerc_MusicBox_aria or
+                ChromPerc_Celesta_aria arpeggios, track named
+                Bells [panran - headphones:  every note pops up
+                somewhere new across the stereo field.  x has no effect
+                here (no .1).  Replaying gives new spots, but syn's
+                random numbers start the same way each time it starts,
+                so song2wav renders of a song always match.
+   nop|phaser   Piano_Elec1_aria or SynPad_Warm_aria named
+                Pad [nop|phaser - a thick, beating double voice
+                (a chorus without the fx).  Uses twice the voices.
+
+HOW AN ENVELOPE IS BUILT  (device/syn/env.txt)
+
+An envelope is a name line, then stage lines:
+
+   wow fltCut           name and destination - starts in column 1
+     0 e sin            stage:  level  duration  curve - starts with a
+     1 e sin                    space
+     0 loop             last stage:  no duration = end, or "loop"
+
+Each stage goes from its level to the NEXT stage's level, taking its
+duration to get there.  So wow starts at 0, rises to 1 over an 8th,
+falls back to 0 over an 8th, then "loop" jumps back to the 1st stage.
+A last stage with nothing after the level just ends - the envelope sits
+at that level for the rest of the note.  Lines starting with # or - are
+skipped.
+
+Random levels:  a level can be ran instead of a number - syn picks a new
+random level for each note:  -1..1 for oscNote oscCent pan, 0..1 for
+fltCut fltRes amp.  ran20 = -20..20 (or 0..20), since on oscCent 1 is
+just 1 cent.  A stereo sound's left and right get the same value.
+   panran   ran (alone)          a random pan per note
+   ideas    ran15 (oscCent)      each note a little out of tune -
+                                 a loose, human ensemble
+            amp, 2 stages:       each note starts at a random volume
+              ran q              and rises to full over a quarter
+              1
+
+Destinations - what a level means:
+   oscNote   pitch offset in semitones  (12 = an octave up)
+   oscCent   pitch offset in cents  (100 = a semitone, vibr uses +-20)
+   fltCut    0-1, times the fCut setting  (1 = as set, 0 = shut)
+   fltRes    0-1, times the fRes setting
+   amp       0-1, times the volume  (vol x velocity)
+   pan       -1 left .. 1 right, added to the pan control
+Several envelopes on the same destination multiply together.  A
+destination with no envelope just uses its control as is.
+
+Durations are note lengths, so they follow the song's tempo:
+   w whole   h half   q quarter   e 8th   s 16th   t 32nd   6 64th
+   1 128th   2 256th
+   letters add up:  qe = a quarter + an 8th,  www = 3 bars of 4/4
+   . makes it dotted (x 1.5) and 3 makes it a triplet (x 2/3) - put them
+   at the end, they apply to everything before them:  e. = dotted 8th
+
+Curves (3rd column):
+   a number:  how the level gets to the next one.  Small = exponential
+              (fast start, slow finish, like a real decay), up to ~8 =
+              nearly a straight line.  Left out = .001 (exponential).
+              The numbers assume the level moves by 1 (0 > 1, 1 > 0).
+              On a smaller move (1 > 0.5) a big number makes the stage
+              finish early - stick to the default there.
+   sin       a quarter of a sine wave - smooth.  Use it between 0 and a
+             peak (0 > 1, 1 > 0, 0 > -1 ..);  four sin stages make one
+             full smooth wave, like vibr and pano do.
+
+Release:  when you let go of a key, the note plays its release envelope,
+and the note ends when that envelope ends.  The default (the 1st one in
+env.txt, named release) drops the volume 1 > 0 over a 16th.  To use
+your own, give it a name starting with rel, make it an amp envelope that
+ends at 0, and put it LAST in the track's list.  Never loop a release -
+the note would never end.
+
+Limits:  64 envelopes and 128 stage lines in env.txt in all, 16
+envelopes per note, x1-x12.  syn reads env.txt when it starts, so
+restart pianocheetah after editing it (edit the one in your data dir,
+~/_/pianocheetah/device/syn/env.txt).
+
+
+WORKED EXAMPLES  (all in env.txt now - restart, name a track, play)
+
+1. trem - tremolo (the volume wobbles)
+
+   trem amp
+     1   e
+     0.5 e
+     1   loop
+
+   Starts at full volume, goes down to half over an 8th, back up to full
+   over an 8th, repeats - a wobble every quarter note.  Make the 0.5
+   lower for a deeper wobble.
+   Track name:  Organ [trem.0.1
+   0 = no depth control (x on an amp envelope scales the whole volume,
+   so x = 0 would be silence), 1 = x1 is the speed:  127 normal, 64
+   twice as fast, 32 four times.
+   Demo:  Organ_Drawbar_aria or Piano_Elec1_aria (the classic tremolo
+   Rhodes), hold a chord, sweep x1.
+
+2. pluck - a filter that starts bright and closes, like a synth pluck
+
+   pluck fltCut
+     1   e
+     0.3
+
+   Starts open, closes to 0.3 over an 8th (exponential), then stays.
+   Track name:  Synth [pluck
+   Demo:  SynLead_Sawtooth_aria, fRes 20, short notes.  Change the e to
+   s for a snappier pluck, q for a slow one.
+
+3. swell - fade in each note
+
+   swell amp
+     0 h 8
+     1
+
+   Every note starts silent and fades in over a half note, then stays.
+   The 8 makes it an even fade.  Without it, most of the fade is over in
+   the first 8th.
+   Demo:  Ensemble_Str1_aria or SynPad_Warm_aria held chords - a
+   reversed-tape / bowed swell.
+
+4. relLong - a long release (a pad that rings after you let go)
+
+   relLong amp
+     1 h
+     0
+
+   Track name:  Pad [vibr.1 relLong   - relLong LAST.
+   Demo:  SynPad_Halo_aria short chords:  each one fades over a half
+   note after you let go, instead of a 16th.
+
+5. scoop - every note starts a semitone flat and slides up
+
+   scoop oscCent
+     -100 s
+     0
+
+   Demo:  Reed_SaxAlto_aria or Brass_Trumpet_aria, track name
+   Sax [scoop.0.1 - x1 sets how fast the scoop is.  (glFrom does a
+   similar thing with the glide controls.)

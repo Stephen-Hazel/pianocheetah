@@ -1,0 +1,316 @@
+syn effects - hear every setting, step by step
+(2026-12-19.  more detail in docs/fx.txt)
+
+Parts 1-5 walk through the demo songs.  Part 6 lists every setting and
+preset, with sounds to try it on.
+
+There are 7 demo songs in song/testo_fx, one per effect, laid out like
+testo (a rec track, a learn track, a muted drum track).  Each has a good
+sound loaded and plays itself:  a phrase repeats every 2 bars, and every
+2 bars one control changes.  The lyric line says which control and value.
+
+
+1. LOAD ONE
+
+ a. Start PianoCheetah.  Click the "pick from song list" button.
+ b. Type testo_fx in the filter box.  Double click 1_reverb.
+ c. Space plays / pauses.  Keys:  1 restart,  2 and 3 back / ahead a
+    bar,  x next song,  z previous song.
+ d. Use headphones.  Most of this is about space and left / right.
+
+The first 2 bars have no effect, so you know the plain sound.  Start
+from the top the first time:  if you hop into the middle, settings from
+earlier steps may be missing till the next step plays.
+
+
+2. WHICH CONTROLS DO WHAT
+
+To pick an effect:
+   fx1       preset for the shared effect (Plate, Hall, Echo ..)
+   fx1Send   how much of this track goes to it
+   fxCh      or:  an effect just for this track (Chorus, Crunch ..)
+
+To change one setting inside it, send these 3 in order:
+   fxDest    where:  0 = this track's fxCh,  1 = fx1,  2 = fx2
+   fxParm    which setting (numbers are in the lists below)
+   fxData    its value, 0-127
+
+Picking fx1 or fxCh again puts back the settings its preset lists.
+
+
+3. THE TOUR
+
+1_reverb    Piano_AcousticGrand_Salamander3, short chords with gaps
+   Listen to what's left after each chord stops.
+   fx1       Plate, Room, Hall, Gate, Gate_Decay, Reverse
+             (with fx1Send 75)
+   Then fx1 = Hall, fxDest = 1 (fx1), fx1Send up to 127 and dry down to
+   40 so the reverb is easy to hear:
+   fxParm  1 rvSize   0 64 127     small box > huge space
+   fxParm  2 rvTime   15 58 90     how long the tail rings
+   fxParm  3 rvDamp   0 55 127     tail gets darker
+   fxParm  4 rvPre    0 40 100     gap before the reverb starts
+   fxParm  5 rvLvl    20 64 127    faint > soaked
+   (rvSize does nothing on Plate, rvPre does nothing on the gates)
+
+2_chorus    Piano_Elec1_aria, held chords
+   fxCh = Chorus, fxDest = 0 (this track's fxCh):
+   fxParm  6 chRate   6 41 110     slow swirl > fast warble
+   fxParm  7 chDep    0 17 80      still > seasick
+   fxParm  8 chDly    5 35 120     tight > loose and doubled
+   fxParm  9 chFb     0 60 110     plain > hollow > ringing
+   fxParm 10 chLvl    20 64 127    faint > full
+
+3_flanger   Ensemble_SynStrs1_aria, one long chord
+   Same settings as chorus, but with a very short chDly.
+   fxCh = Flanger, fxDest = 0:
+   fxParm  9 chFb     0 60 110     gentle > jet plane
+   fxParm  6 chRate   1 10 50      slow > fast sweep
+   fxParm  7 chDep    5 20 70      narrow > wide sweep
+   fxParm  8 chDly    0 15 50      flanger turns into chorus
+
+4_delay     Guitar_ElecClean_aria, 3 quick notes then rest
+   fx1       Slap, Echo  (with fx1Send 75)
+   Then fx1 = Echo, fxDest = 1:
+   fxParm 11 dlTimL   5 20 50      left echo:  75, 300, 750 ms
+   fxParm 12 dlTimR   5 30 60      right echo:  75, 450, 900 ms
+   fxParm 13 dlFb     0 50 110     one echo > lots of repeats
+   fxParm 14 dlLvl    20 70 127    faint > loud
+
+5_eq        Piano_AcousticGrand_aria, low to high arpeggio
+   fxCh      EQ_Bright, EQ_Warm
+   Then fxDest = 0:
+   fxParm 16 eqLoG    0 64 127     bass cut, flat, bass boost
+   fxParm 15 eqLoF    20 70 127    how far up the bass boost reaches
+   fxParm 18 eqHiG    0 64 127     treble cut, flat, treble boost
+   fxParm 17 eqHiF    0 50 110     where the treble boost starts
+   fxParm 19 eqLvl    40 127       level only, the tone stays the same
+   (eqLoF and eqHiF only do something when their gain isn't 64)
+
+6_exciter   Guitar_NylonStr_aria, the same arpeggio
+   fxCh = Exciter, fxDest = 0:
+   fxParm 21 xcAmt    0 60 127     off > sparkle > harsh
+   fxParm 20 xcFrq    0 40 110     edgy > airy  (with xcAmt at 110)
+   fxParm 22 xcLvl    50 127       level only
+
+7_dist      Guitar_ElecClean_aria, power chords and a riff
+   fxCh      Crunch, Dist, Lead
+   Then fxCh = Dist, fxDest = 0:
+   fxParm 23 dsAmt    5 35 80 120  barely dirty > crunch > lead.  One
+                      chord in the riff is played soft:  at low dsAmt
+                      it cleans up, at high dsAmt it doesn't.
+   fxParm 24 dsTone   0 64 127     dark > bright
+   fxParm 25 dsLvl    40 100       level only
+   fxChMix            0 64 127     clean, half, all amp  (its own
+                      control - no fxDest or fxParm needed)
+
+
+4. MOVE THEM YOURSELF
+
+Your slider map (ccmap.txt) is set up for this.  On sldrz:
+       sld_1  fx1          sld_6  fxCh
+       sld_2  fx2          sld_7  fxDest
+       sld_3  dry          sld_8  fxParm
+       sld_4  fx1Send      sld_9  fxData
+       sld_5  fx2Send      knb_1  fxChMix
+To change it, load a song and click on the piano keys strip over the
+notes.  Pick from the _SongControl column.  Click Show? on any you want
+to see as a column.
+
+Easiest way to play with a setting:
+   Let a demo song play.  When the lyric line shows the setting you
+   want, move sld_9 (fxData).  It changes that same setting until the
+   next step comes along.
+
+ - It has to be playing.  Paused, the sliders make no sound.
+ - What you move gets recorded on the rec track (rh), and it's saved
+   when you leave the song.  w wipes just that track - the demo is on
+   the other one, so it's safe.
+
+All by hand, in plain testo:
+ a. Load testo.  Track 1 (rh) is the rec track.  Set its _SnGrp and
+    _Sound, for example Piano and AcousticGrand_Salamander3.
+ b. Press space so it's playing, and play some chords.
+ c. fx1Send to about 75.  fx1 to 13 (Hall).
+ d. fxDest to 1:  one notch up from the bottom.  The line at the top
+    shows  fxDest = 1.  Past 2 does nothing.
+ e. fxParm to 2 (rvTime).  Now sweep fxData.
+ f. For another setting, change fxParm and sweep fxData again.
+ When the song loops back to bar 1, the controls you've used go back to
+ their defaults, then your moves play back where you made them.
+
+The fx1 and fxCh numbers are at the end of part 6.  0 turns either one off.
+
+
+5. IF SOMETHING'S ODD
+
+ - Everything got quieter:  syn turns itself down after a peak that's
+   too loud.  Restart PianoCheetah, and lower vol on that track.
+ - No effect:  for fx1, check fx1Send isn't 0.  For fxCh settings,
+   check fxDest is 0.
+
+
+6. EVERY SETTING AND PRESET, AND SOUNDS TO TRY THEM ON
+
+Sound names are syn's sound.txt names.  The number before each setting
+is its fxParm.  Play short, separated notes or hits to hear tails and
+echoes, and long held notes to hear chorus, flanger and eq.
+
+For a Drum/ sound, the controls have to be in the drum track.
+
+
+REVERB  (fx1 presets Plate, Dark_Plate, Long_Plate, Room, Big_Room, Hall,
+         Gate, Gate_Decay, Reverse)
+Best previews:  Drum/Snar_Snar_Std_aria (short hit, so you hear the bare
+tail), Piano_AcousticGrand_Salamander3 (staccato chords), Reed_SaxAlto_aria
+or Ensemble_VoiceOohs_aria (a plate on a solo line, a vocal-like sound).
+
+ 0 rvType   plate room hall gate1 gate2 gate3
+            Hear it:  Drum/Snar_Snar_Std_aria, one hit a bar.  Plate is
+            smooth and bright, room short and boxy, hall big and slow,
+            gates are the 80s snare (a burst that cuts off).  gate3 is the
+            reverse swell.
+ 1 rvSize   room/hall size,  gate density.  The plate ignores it.
+            Hear it:  Drum/Snar_Snar_Std_aria or Drum/Kick_Kick_Std_aria
+            on Room / Big_Room.  Bigger spaces have more spread-out early
+            echoes.  On Gate, low is grainy and high is smooth.
+ 2 rvTime   tail length (the gate's length on gates)
+            Hear it:  Piano_AcousticGrand_Salamander3 staccato chords with
+            gaps.  Try 30, 64, 110.
+ 3 rvDamp   how fast the highs die.  Higher is darker.
+            Hear it:  Drum/Cymb_Cras_Std_aria or Drum/HHat_HHOp_Std_aria
+            (lots of highs), or Piano_AcousticGrand_aria up high.
+ 4 rvPre    gap before the reverb starts (2 ms a step).  Not on gates.
+            Hear it:  Drum/Snar_Snar_Std_aria or Guitar_NylonStr_aria
+            plucks.  Above ~30 you hear the hit, then the space.
+ 5 rvLvl    the reverb's wet level
+            Hear it:  anything.  Ensemble_Str1_aria works.
+
+CHORUS / FLANGER  (fx2 Chorus, Slow_Chorus, Flanger;  fxCh Chorus,
+                   Flanger)
+Best previews:  Piano_Elec1_aria (the classic chorused Rhodes),
+Guitar_ElecClean_aria, SynPad_Warm_aria held chords.  For the flanger,
+Drum/HHat_HHCl_Std_aria 8ths or Ensemble_SynStrs1_aria held.
+
+ 6 chRate   wobble speed  0.05-6.4 Hz  (41 = 2.1 Hz is the presets')
+            Hear it:  SynPad_Warm_aria or Organ_Drawbar_aria held chords.
+            6-16 is a slow swirl, 60+ is a fast shimmer or vibrato.
+ 7 chDep    how far it wobbles (detune amount)
+            Hear it:  Piano_Elec1_aria held chords.  Too high sounds
+            seasick.
+ 8 chDly    base delay.  ~35 is a chorus, 0-5 is flanger territory.
+            Hear it:  Guitar_ElecClean_aria.  Sweep it down to hear the
+            chorus turn into a flanger.
+ 9 chFb     feedback.  High with a short chDly is the jet whoosh.
+            Hear it:  Drum/HHat_HHCl_Std_aria 8ths, or
+            Ensemble_SynStrs1_aria, on Flanger (chFb 100).  Try 0, 60, 100.
+10 chLvl    chorus wet level
+            Hear it:  Piano_Elec1_aria.
+
+DELAY  (fx1 Echo, Slap, Dly>Plate, Lead;  fxCh Slap, Lead)
+Best previews:  Guitar_ElecClean_aria or SynLead_Square_aria short notes
+with rests, Drum/Snar_Snar_Std_aria hits, Brass_Trumpet_aria stabs.
+
+11 dlTimL   left echo time (15 ms a step:  20 = 300 ms, 6-7 = slapback)
+12 dlTimR   right echo time.  Different from L = ping-pong width.
+            Hear it:  Drum/Snar_Snar_Std_aria once a bar, with headphones
+            for the L/R spread.  Slap on Guitar_ElecClean_aria, or a
+            rockabilly Bass_Acoustic_aria.
+13 dlFb     repeats.  0 = one echo.  Each repeat gets darker.
+            Hear it:  SynLead_Square_aria single notes with long rests.
+14 dlLvl    echo level
+            Hear it:  Brass_Trumpet_aria or Reed_SaxTenor_aria phrases.
+
+EQ  (an insert;  fx1 EQ, Plate>EQ, Cho>EQ;  fxCh EQ_Bright, EQ_Warm)
+Best previews:  full-range sounds.  Piano_AcousticGrand_Salamander3 (low
+and high notes together), Drum kit grooves (kick + hats),
+Bass_ElecFinger_aria for the bass shelf.
+Note:  as an fx1 insert, only the sent part gets eq'd.  Use fxCh to eq
+the whole channel.
+
+15 eqLoF    bass shelf frequency  30 Hz - 1 kHz
+16 eqLoG    bass gain  (64 flat, 0 = -12 dB, 127 = +12 dB)
+            Hear it:  Bass_ElecFinger_aria or Drum/Kick_Kick_Std_aria.
+            Boost low to get boom, raise eqLoF to make it muddy.
+17 eqHiF    treble shelf frequency  1 - 16 kHz
+18 eqHiG    treble gain  (64 flat)
+            Hear it:  Drum/HHat_HHCl_Std_aria, Drum/Cymb_Ride_Std_aria,
+            Guitar_SteelStr_aria strums.  Cut for dull, boost for
+            sizzle.
+19 eqLvl    output level  (127 = unity)
+
+EXCITER  (an insert;  fx1 Exciter, Exc>Plate;  fxCh Exciter)
+Best previews:  sounds that are a bit dull.  Guitar_NylonStr_aria,
+Piano_AcousticGrand_aria, Bass_Acoustic_aria (brings out the string
+noise), Ensemble_VoiceOohs_aria.
+
+20 xcFrq    where the sparkle starts  1.5 - 15 kHz
+            Hear it:  Guitar_NylonStr_aria.  Low = forward and edgy,
+            high = airy.
+21 xcAmt    how much
+            Hear it:  Bass_Acoustic_aria or Guitar_NylonStr_aria.  Too
+            much sounds harsh or fizzy.
+22 xcLvl    output level  (127 = unity)
+
+DIST  (an insert, a guitar amp;  fxCh Crunch, Dist, Lead, Dist>Cho>EQ,
+       Bass_Grit;  fx1 Crunch, Dist, Lead, Dist>Cho, Dist>Hall)
+Best previews:  Guitar_ElecClean_aria (clean in, so the amp does all of
+it).  Power chords (root + 5th) and single-note riffs.  Also
+Organ_Rock_aria (rock organ through an amp) and Bass_ElecPick_aria with
+Bass_Grit.  Don't preview on Guitar_Distortion_aria or
+Guitar_Overdriven_aria - those samples are already distorted.
+
+23 dsAmt    gain  (~30 crunch, ~80 distortion, 110+ lead)
+            Hear it:  Guitar_ElecClean_aria power chords, and play soft
+            vs hard - at crunch levels it cleans up when you play soft.
+24 dsTone   dark to bright
+            Hear it:  Guitar_ElecClean_aria single notes up high.
+25 dsLvl    output level  (127 = about unity at full gain)
+
+CHAIN MIX  (fxChMix, its own control, not an fxParm)
+            chain vs clean.  Hear it:  Bass_ElecPick_aria on fxCh
+            Bass_Grit (64 = half).  Grit on top while the low end stays
+            clean.
+
+
+FX1 / FX2 PRESETS  (fx.txt) - what to try each on
+ 1 Plate        Piano_AcousticGrand_Salamander3, Reed_SaxAlto_aria
+ 2 Chorus       Piano_Elec1_aria, Guitar_ElecClean_aria
+ 3 Dark_Plate   SoloStr_Cello_aria, Pipe_Flute_VSCO2
+ 4 Room         Drum kit grooves, Guitar_NylonStr_aria
+ 5 Long_Plate   SynPad_Halo_aria, Ensemble_VoiceOohs_aria
+ 6 Slow_Chorus  SynPad_Warm_aria, Organ_Drawbar_aria
+ 7 Flanger      Drum/HHat_HHCl_Std_aria, Ensemble_SynStrs1_aria
+ 8 Echo         SynLead_Square_aria, Guitar_ElecClean_aria
+ 9 Slap         Guitar_ElecClean_aria, Bass_Acoustic_aria
+10 Dly>Plate    Brass_Trumpet_aria, Reed_SaxTenor_aria
+11 Cho>Plate    Piano_Elec1_aria (DPM's most used combo)
+12 Cho+Plate    Piano_ElecGrand_aria, Ensemble_SynStrs2_aria
+13 Hall         Ensemble_Str1_aria, Brass_FrenchHorn_VSCO2
+14 Big_Room     Drum kit grooves, Brass_BrassSection_aria
+15 Gate         Drum/Snar_Snar_Std_aria (the 80s snare)
+16 Gate_Decay   Drum/Snar_Snar_Std_aria, Drum toms
+17 Reverse      Drum/Snar_Snar_Std_aria, Piano_AcousticGrand_aria hits
+18 EQ           Piano_AcousticGrand_Salamander3 (default flat - tweak it)
+19 Plate>EQ     Piano_AcousticGrand_aria (darker, thinner tail)
+20 Cho>EQ       Piano_Elec1_aria
+21 Exciter      Guitar_NylonStr_aria, Ensemble_VoiceOohs_aria
+22 Exc>Plate    Bass_Acoustic_aria, Guitar_NylonStr_aria
+23 Crunch       Guitar_ElecClean_aria
+24 Dist         Guitar_ElecClean_aria power chords
+25 Lead         Guitar_ElecClean_aria single notes, Organ_Rock_aria
+26 Dist>Cho     Guitar_ElecClean_aria arpeggios
+27 Dist>Hall    Guitar_ElecClean_aria slow lead notes
+
+INSERT CHAINS  (fx_ch.txt, fxCh)
+ 1 Crunch       Guitar_ElecClean_aria, Piano_Elec1_aria (grungy Rhodes)
+ 2 Dist         Guitar_ElecClean_aria, Organ_Rock_aria
+ 3 Lead         Guitar_ElecClean_aria single notes, SynLead_Sawtooth_aria
+ 4 Dist>Cho>EQ  Guitar_ElecClean_aria arpeggios
+ 5 Bass_Grit    Bass_ElecPick_aria, Bass_Syn1_aria
+ 6 EQ_Bright    Guitar_SteelStr_aria, Piano_AcousticGrand_aria
+ 7 EQ_Warm      Piano_AcousticGrand_Salamander3, Bass_ElecFinger_aria
+ 8 Exciter      Guitar_NylonStr_aria, Ensemble_VoiceOohs_aria
+ 9 Chorus       Piano_Elec1_aria, Bass_Fretless_aria
+10 Flanger      Guitar_ElecClean_aria, Drum/HHat_HHCl_Std_aria
+11 Slap         Guitar_ElecClean_aria, Bass_Acoustic_aria
