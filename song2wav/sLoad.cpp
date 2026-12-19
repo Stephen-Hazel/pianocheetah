@@ -237,6 +237,11 @@ DBG("   tr=`d drum ctl=`d snd=`s", t, _drm [s].ctl, _drm [s].snd);
 
 // do progch's for ALL song melo chans
    for (ubyte t = 0;  t < _trk.Ln;  t++)  if (! _trk [t].grp)  SetChn (t);
+
+// n envs - after [ in trk name
+   for (ubyte t = 0;  t < _trk.Ln;  t++)
+      if ((p = StrCh (_trk [t].name, '[')))
+         Sy.Put ((ubyte)_trk [t].chn, MC_CC|19, 0, 0, p+1);
 DBG("Load end");
    Dump ();
 }

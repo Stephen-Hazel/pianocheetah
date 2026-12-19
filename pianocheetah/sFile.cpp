@@ -567,6 +567,11 @@ TRC(" map dev/chn/snd");
    _f.trk.Ln = nt;
    for (t = 0;  t < nt;  t++)  PickDev (t, st [TB_TRK].Get (t, 1),
                                            st [TB_TRK].Get (t, 0));
+// wipe last song's envs off ALL syn chans, then set ours
+   for (t = 0;  t < Up.dev.Ln;  t++)
+      if (Up.dev [t].mo && Up.dev [t].mo->Syn ())
+         for (ubyte c = 0;  c < 128;  c++)
+            Up.dev [t].mo->Put (c, MC_CC|19, 0, 0, CC(""));
    for (t = 0;  t < nt;  t++) {
       if (Up.dev [_f.trk [t].dev].mo->Syn () &&
                                           (p = StrCh (_f.trk [t].name, '[')) ) {
