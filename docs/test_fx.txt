@@ -4,16 +4,19 @@ syn effects - hear every setting, step by step
 Parts 1-5 walk through the demo songs.  Part 6 lists every setting and
 preset, with sounds to try it on.
 
-There are 7 demo songs in song/testo_fx, one per effect, laid out like
-testo (a rec track, a learn track, a muted drum track).  Each has a good
-sound loaded and plays itself:  a phrase repeats every 2 bars, and every
-2 bars one control changes.  The lyric line says which control and value.
+The demo songs are in song/testo_fx:  one per effect, except reverb has
+6, one per reverb type.  They're laid out like testo (a rec track, a
+learn track, a muted drum track).  Each has a good sound loaded and plays
+itself:  a phrase repeats every 2 bars, and every 2 bars one control
+changes.  The lyric line says which control and value.  In the reverb
+songs, the line under it says what that control does.
 
 
 1. LOAD ONE
 
  a. Start PianoCheetah.  Click the "pick from song list" button.
- b. Type testo_fx in the filter box.  Double click 1_reverb.
+ b. Type testo_fx in the filter box.  Double click
+    1_reverb_hall.
  c. Space plays / pauses.  Keys:  1 restart,  2 and 3 back / ahead a
     bar,  x next song,  z previous song.
  d. Use headphones.  Most of this is about space and left / right.
@@ -40,18 +43,26 @@ Picking fx1 or fxCh again puts back the settings its preset lists.
 
 3. THE TOUR
 
-1_reverb    Piano_AcousticGrand_Salamander3, short chords with gaps
-   Listen to what's left after each chord stops.
-   fx1       Plate, Room, Hall, Gate, Gate_Decay, Reverse
-             (with fx1Send 75)
-   Then fx1 = Hall, fxDest = 1 (fx1), fx1Send up to 127 and dry down to
-   40 so the reverb is easy to hear:
-   fxParm  1 rvSize   0 64 127     small box > huge space
-   fxParm  2 rvTime   15 58 90     how long the tail rings
-   fxParm  3 rvDamp   0 55 127     tail gets darker
-   fxParm  4 rvPre    0 40 100     gap before the reverb starts
-   fxParm  5 rvLvl    20 64 127    faint > soaked
-   (rvSize does nothing on Plate, rvPre does nothing on the gates)
+1_reverb_*  Piano_AcousticGrand_Salamander3, short chords with gaps
+   Listen to what's left after each chord stops.  One song per type:
+      1_reverb_plate        fx1 = Plate
+      1_reverb_room         fx1 = Room
+      1_reverb_hall         fx1 = Hall
+      1_reverb_gate         fx1 = Gate
+      1_reverb_gate_decay   fx1 = Gate_Decay
+      1_reverb_reverse      fx1 = Reverse
+   Each plays the plain piano, then the preset with fx1Send 75.  Then
+   fxDest = 1 (fx1), fx1Send up to 127 and dry down to 40 so the reverb
+   is easy to hear.  Each setting below goes thru 0 21 42 64 85 106 127,
+   then goes back to the preset's value before the next one starts:
+   fxParm  1 rvSize   small > big space.  On the gates, grainy > smooth.
+                      (not in the plate song - plate ignores it)
+   fxParm  2 rvTime   how long the tail rings, or the gate's burst lasts
+   fxParm  3 rvDamp   tail gets darker
+   fxParm  4 rvPre    gap before the reverb starts
+                      (not in the gate songs - gates ignore it)
+   fxParm  5 rvLvl    none > soaked
+   At high rvTime on plate, room and hall, the chords pile up.
 
 2_chorus    Piano_Elec1_aria, held chords
    fxCh = Chorus, fxDest = 0 (this track's fxCh):
