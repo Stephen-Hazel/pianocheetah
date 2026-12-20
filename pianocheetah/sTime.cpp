@@ -93,6 +93,7 @@ ubyt4 Song::Bar2Tm (ubyt2 b, ubyte bt)      // get song time of a bar + bt
 
 ubyt4 Song::Str2Tm (char *s)           // turn rel str time to abs ubyt4
 { ubyt2 br = (ubyt2)Str2Int (s, & s);
+   if (br < 1)  br = 1;                // bar 0 would wrap to a huge time
    if (*s++ != '.')  return Bar2Tm (br, 1);
   ubyte bt = (ubyte)Str2Int (s, & s);
    if (*s++ != '.')  return Bar2Tm (br, bt);

@@ -237,7 +237,7 @@ TRC("  i=`d/`d x=`d/2 `s.`s", i, nD, x, dLst [i][0], dLst [i][1]);
          if (! MemCm (sndName, CC("Drum/"), 5))
               {if (dt._nDr)  {cOk = true;   d = i;   c = 9;}}
          else {                        // melodic need a new chan + snd match x
-            nc = StrCm (dv, CC("syn")) ? 16 : 128;
+            nc = StrCm (dLst [i][1], CC("syn")) ? 16 : 128;   // by type
             MemSet (cmap, '.', nc);   cmap [9] = 'x';   cmap [nc] = '\0';
             for (m = 0;  m < _f.trk.Ln;  m++)
                if ( (m != tr) && (_f.trk [m].dev < Up.dev.Ln) &&

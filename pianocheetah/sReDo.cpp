@@ -364,6 +364,7 @@ t, q-1, ne, MKey2Str (s3, e [q-1].ctrl), TmSt(s1,e [q-1].time),
 
       // stamp a Dn w all on melo,drum ntDns (drum ctrl => trk's din)
          if (_dn.Full ())  DBG("SetDn  outa room in Dn");
+         if (_dn.Full ())  break;      // don't write past the end
          dp = _dn.Ln;
          _dn [dp].time = tm;   _dn [dp].msec = 0;   _dn [dp].tmpo = 0;
                                                     _dn [dp].clip = '\0';
