@@ -62,3 +62,15 @@ Pha>Crunch  phaser  dist   -    phRate=45 phDep=90 phFb=30 phLvl=127 dsAmt=45 ds
 Crush       crush   -      -    bcAmt=98  bcRate=59 bcLvl=127
 Lo_Fi       crush   eq     -    bcAmt=59  bcRate=39 bcLvl=127 eqLoF=64  eqLoG=72  eqHiF=40 eqHiG=52 eqLvl=127
 Game        crush   -      -    bcAmt=117 bcRate=48 bcLvl=120
+Organ_Amp   dist    chorus -    dsAmt=25  dsTone=55 dsLvl=110 chRate=127 chDep=6 chDly=8 chFb=0 chLvl=110
+EP_Bite     dist    chorus -    dsAmt=28  dsTone=65 dsLvl=110 chRate=41 chDep=17 chDly=35 chFb=0 chLvl=70
+Bass_Comp   comp    eq     -    cpAmt=75  cpAtk=70 cpRel=60 cpLvl=127 eqLoF=50  eqLoG=74  eqHiF=64 eqHiG=58 eqLvl=127
+Bass_Fuzz   fuzz    -      -    dsAmt=95  dsTone=50 dsLvl=100 fxChMix=50
+Acid        dist    delay  -    dsAmt=60  dsTone=75 dsLvl=100 dlTimL=25 dlTimR=17 dlFb=35 dlLvl=40
+Drum_Smash  comp    dist   -    cpAmt=100 cpAtk=30 cpRel=35 cpLvl=127 dsAmt=25 dsTone=70 dsLvl=127 fxChMix=45
+Voice       comp    eq     exciter  cpAmt=65 cpAtk=55 cpRel=60 cpLvl=127 eqLoF=60 eqLoG=48 eqHiF=64 eqHiG=70 eqLvl=127 xcFrq=64 xcAmt=35 xcLvl=127
+Acoustic    comp    eq     exciter  cpAmt=70 cpAtk=75 cpRel=55 cpLvl=127 eqLoF=70 eqLoG=44 eqHiF=70 eqHiG=74 eqLvl=127 xcFrq=75 xcAmt=45 xcLvl=127
+80s_Clean   comp    chorus delay    cpAmt=75 cpAtk=75 cpRel=60 cpLvl=127 chRate=20 chDep=25 chDly=35 chFb=0 chLvl=90 dlTimL=25 dlTimR=17 dlFb=30 dlLvl=35
+Wah>Fuzz    wah     fuzz   -    waSens=75 waFrq=42 waRes=75 waRel=50 waLvl=110 dsAmt=75 dsTone=60 dsLvl=100
+Big_Lead    dist    delay  hall dsAmt=100 dsTone=75 dsLvl=100 dlTimL=25 dlTimR=25 dlFb=35 dlLvl=35 rvSize=90 rvTime=55 rvDamp=60 rvPre=15 rvLvl=40
+Radio       eq      dist   -    eqLoF=127 eqLoG=0 eqHiF=35 eqHiG=15 eqLvl=127 dsAmt=45 dsTone=64 dsLvl=127

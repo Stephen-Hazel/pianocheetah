@@ -54,8 +54,12 @@ Presets (fx.txt - the fx1 / fx2 control's number;  0 = off):
                                     34 Phaser
                                     35 Auto_Wah
                                     36 Crush
+    37 Vocal_Plate    41 Dotted_8th     45 Dly>Hall
+    38 Snare_Plate    42 Bounce         46 Cho>Hall
+    39 Ballad_Hall    43 Dub_Echo       47 Pha>Plate
+    40 Cathedral      44 Tape_Slap      48 Rotary
    > series (A feeds B)  + parallel
-song/testo_fx/0_defaults plays all 36, each on a sound it suits, then 8
+song/testo_fx/0_defaults plays all 48, each on a sound it suits, and 20
 of the insert chains below.
 Insert chains (fx_ch.txt - the fxCh control's number;  0 = none):
      1 Crunch       5 Bass_Grit     9 Chorus
@@ -67,6 +71,10 @@ Insert chains (fx_ch.txt - the fxCh control's number;  0 = none):
     18 Snap        19 Phaser       20 Auto_Wah
     21 Funk        22 Pha>Crunch   23 Crush
     24 Lo_Fi       25 Game
+    26 Organ_Amp   27 EP_Bite      28 Bass_Comp
+    29 Bass_Fuzz   30 Acid         31 Drum_Smash
+    32 Voice       33 Acoustic     34 80s_Clean
+    35 Wah>Fuzz    36 Big_Lead     37 Radio
 Setting names start with their engine:  rv* reverbs,  ch* chorus/flanger,
 dl* delay,  eq* eq,  xc* exciter,  ds* dist,  cp* comp,  ph* phaser,
 wa* wah,  bc* crush.
@@ -295,7 +303,8 @@ VARY - worth moving during a song
              into the reverb or echo, then pull it back.
    dry       down for far away, up for close.
    rvLvl     wetter for a chorus, drier for a verse.
-   rvTime    longer for an ending or a breakdown.
+   rvTime    longer for an ending or a breakdown.  (not on gates)
+   rvDamp    darker or brighter tail.
    chRate    speed up into a big section, like a rotary speaker.
    chDep     deeper on held chords.
    chFb      more for a whoosh (flanger).
@@ -313,12 +322,27 @@ SET - pick it once and leave it
              syn jumps straight to the new value, so these can click if
              you move them while sound is ringing.  If you have to, do it
              in a rest.  Echo times usually want to fit the tempo.
-   rvDamp xcFrq xcAmt dsTone dsType dsGate
+   xcFrq xcAmt dsTone dsType dsGate
              tone choices - match them to the sound.
    eqLvl xcLvl dsLvl
              only a level.  Ride vol instead.
    fx1 fx2 fxCh
              switching presets can click - do it in a rest.
+
+MOVING A REVERB WHILE IT RINGS
+Fine to move, in small steps (a big jump can tick - nothing is smoothed):
+   fx1Send   the best one.  Only new sound changes, the tail rings on.
+   rvTime    plate, room and hall.  Stay under about 110 on the plate, or
+             it hardly dies away.
+   rvDamp    the smoothest of all.
+   rvLvl fx1Lvl   how wet it is overall.
+These can pop, so move them in a rest:
+   rvSize    room, hall and gates  (the plate ignores it)
+   rvPre     plate, room and hall
+   rvTime    on the gates - it moves all their echoes.
+   rvType, or picking another fx1 - it can cut the tail off too.
+To ride rvTime, send fxDest 1 and fxParm 2 once, then just keep moving
+fxData.
 
 A GOOD POP REVERB  (there, but not heavy)
 fx1 = Plate, just as the preset is - short and smooth:
@@ -430,6 +454,22 @@ VARY   phRate (speed up to build), phDep, phFb, phLvl, and waFrq now and
        then for a slow sweep.  bcAmt and bcRate - sweep up to build, then
        drop it.
 SET    all the cp ones, waSens, waRes, waRel, waLvl, bcLvl
+
+DIST ON OTHER SOUNDS
+It's not just for guitar.  Single notes, 5ths and octaves work best.  Full
+chords turn to mush, and pads, strings and acoustic piano get harsh.
+   bass         Bass_Fuzz or Bass_Grit - the clean part keeps the lows
+   organ        Organ_Amp, with fifths or small chords
+   e piano      EP_Bite growls when you dig in
+   synth bass   Acid, while you sweep fCut
+   drums        Drum_Smash, blended under the clean kit
+   cello, sax   Big_Lead, 1 note at a time
+
+TEMPO
+Echo times don't follow the tempo.  Dotted_8th, Bounce, Dub_Echo,
+Dly>Hall, Acid, 80s_Clean and Big_Lead are set for tempo 120.  For others:
+   a quarter note is 4000 / tempo steps  (120 = 33),  an 8th is half that,
+   a dotted 8th is 3/4 of it  (120 = 25)
 
 RHYTHM GUITAR
    wide       play it on 2 tracks, pan 14 and 114, one 10 ms late

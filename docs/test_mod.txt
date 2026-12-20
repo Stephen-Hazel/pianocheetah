@@ -4,7 +4,9 @@ syn modulation - hear every control and envelope, step by step
 Parts 1-5 walk through the demo songs.  Part 6 explains every control
 and envelope, with sounds to try them on, and how to build your own.
 
-There are 11 demo songs in song/testo_mod, laid out like testo (a rec
+0_defaults plays 22 mods on sounds they suit, the most useful first -
+start there.
+Then there are 11 songs in song/testo_mod, laid out like testo (a rec
 track, a learn track, a muted drum track).  Each has a good sound loaded
 and plays itself:  a phrase repeats every 2 bars, and every 2 bars
 something changes.  The lyrics tell you what you're hearing:
@@ -44,6 +46,16 @@ end of the track's name after a [     for example   demo [vibr.1.2
 
 
 3. THE TOUR   (7 steps = 0 21 42 64 85 106 127)
+
+0_defaults  22 mods, 2 bars plain then 2 bars with it.  In order:
+   vol swell, hold, fCut, vibr, pBnd, vCut, fRes, trem, pluck, swell,
+   relLong, wow, glide, scoop, pano, pan, nop|phaser, panran,
+   panl n panr, glFrom, pBnR, pStp
+   It uses some envelopes with an x so 1 track can do plain and modded:
+      swell.0.1 relLong.0.1 scoop.0.1    x1 = 0 is so quick it's plain
+      panl.1 panr.1 panran.1             x1 = 0 is center
+      nop|phaser.1                       x1 = 0 is no wobble
+   Handy in your own songs too, since x1 can move during the song.
 
 01_bend     SynLead_Square_aria, one held note
    pBnd      64 is no bend.  Up to 127 and back, then down to 0

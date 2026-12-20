@@ -78,3 +78,15 @@ Comp        comp    -      ser  cpAmt=70  cpAtk=60 cpRel=60 cpLvl=127
 Phaser      phaser  -      ser  phRate=50 phDep=90 phFb=40 phLvl=127
 Auto_Wah    wah     -      ser  waSens=70 waFrq=42 waRes=75 waRel=50 waLvl=110
 Crush       crush   -      ser  bcAmt=98  bcRate=59 bcLvl=127
+Vocal_Plate plate   eq     ser  rvTime=48 rvDamp=60 rvPre=20 rvLvl=100 eqLoF=80 eqLoG=30 eqHiF=64 eqHiG=64 eqLvl=127
+Snare_Plate plate   -      ser  rvTime=50 rvDamp=25 rvPre=4  rvLvl=100
+Ballad_Hall hall    -      ser  rvSize=95  rvTime=64 rvDamp=65 rvPre=20 rvLvl=90
+Cathedral   hall    -      ser  rvSize=127 rvTime=90 rvDamp=60 rvPre=35 rvLvl=80
+Dotted_8th  delay   -      ser  dlTimL=25 dlTimR=25 dlFb=45  dlLvl=80
+Bounce      delay   -      ser  dlTimL=17 dlTimR=34 dlFb=35  dlLvl=80
+Dub_Echo    delay   eq     ser  dlTimL=25 dlTimR=50 dlFb=90  dlLvl=90 eqLoF=85 eqLoG=30 eqHiF=42 eqHiG=10 eqLvl=127
+Tape_Slap   delay   eq     ser  dlTimL=7  dlTimR=8  dlFb=15  dlLvl=90 eqLoF=70 eqLoG=45 eqHiF=50 eqHiG=30 eqLvl=127
+Dly>Hall    delay   hall   ser  dlTimL=25 dlTimR=17 dlFb=45  dlLvl=50 rvSize=100 rvTime=64 rvDamp=60 rvPre=5 rvLvl=70
+Cho>Hall    chorus  hall   ser  chRate=10 chDep=35  chDly=40 chFb=0 chLvl=90 rvSize=100 rvTime=60 rvDamp=60 rvPre=10 rvLvl=80
+Pha>Plate   phaser  plate  ser  phRate=40 phDep=90  phFb=40  phLvl=127 rvTime=50 rvDamp=60 rvPre=8 rvLvl=60
+Rotary      chorus  -      ser  chRate=127 chDep=6  chDly=8  chFb=0 chLvl=110

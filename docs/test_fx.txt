@@ -54,14 +54,16 @@ Picking fx1 or fxCh again puts back the settings its preset lists.
 
 3. THE TOUR
 
-0_defaults  all 36 fx1 presets in fx.txt, just as they come
-   Start here.  Each one plays on a sound it suits:  2 bars plain, then
+0_defaults  all 48 fx1 presets in fx.txt, just as they come
+   Start here.  It does 1-36, then 8 fxCh ones, then 37-48, then fxCh
+   26-37.  Each one plays on a sound it suits:  2 bars plain, then
    the same 2 bars with the effect.  The lyrics say how much fx1Send, and
    what it's good for.  EQ is flat, so it sounds the same as plain - it's
    a start for your own eqLoG and eqHiG.
-   Then 8 fxCh presets that fx.txt hasn't got, the same way:
+   The first 8 fxCh presets are ones fx.txt hasn't got:
    Dist>Cho>EQ, Bass_Grit, EQ_Warm, Snap, Funk, Pha>Crunch, Lo_Fi, Game.
    The lyrics say the fxCh number and dry.
+   The new ones start at bar 177 (fx1) and bar 225 (fxCh).
 
 The rest start with the plain sound, then the preset(s).  Then each
 setting goes thru 0 42 85 127.  Before the next setting starts, they all
@@ -420,6 +422,18 @@ FX1 / FX2 PRESETS  (fx.txt) - what to try each on
 34 Phaser       Guitar_ElecClean_aria chords, Piano_Elec1_aria
 35 Auto_Wah     Guitar_ElecClean_aria funk, Piano_Clavinet_aria
 36 Crush        Drum kit grooves, SynLead_Square_aria
+37 Vocal_Plate  Ensemble_VoiceOohs_aria, Reed_SaxAlto_aria
+38 Snare_Plate  Drum/Snar_Snar_Std_aria, Drum kit grooves
+39 Ballad_Hall  Piano_AcousticGrand_Salamander3, Ensemble_Str1_aria
+40 Cathedral    Ensemble_VoiceOohs_aria, Organ_Church_aria
+41 Dotted_8th   Guitar_ElecClean_aria 8ths  (tempo 120)
+42 Bounce       Pipe_Flute_VSCO2, SynLead_Square_aria  (tempo 120)
+43 Dub_Echo     Guitar_ElecClean_aria chops, Drum/Snar_Snar_Std_aria
+44 Tape_Slap    Reed_SaxTenor_aria, Guitar_ElecClean_aria
+45 Dly>Hall     Guitar_NylonStr_aria, Piano_Elec1_aria
+46 Cho>Hall     SynPad_Warm_aria, Ensemble_SynStrs1_aria
+47 Pha>Plate    Piano_Elec1_aria, Piano_Clavinet_aria
+48 Rotary       Organ_Drawbar_aria, Organ_Rock_aria
 
 INSERT CHAINS  (fx_ch.txt, fxCh)
  1 Crunch       Guitar_ElecClean_aria, Piano_Elec1_aria (grungy Rhodes)
@@ -447,3 +461,16 @@ INSERT CHAINS  (fx_ch.txt, fxCh)
 23 Crush        Drum kit grooves, Bass_Syn1_aria
 24 Lo_Fi        Drum kit grooves, Piano_Elec1_aria
 25 Game         SynLead_Square_aria, Bass_Syn1_aria
+26 Organ_Amp    Organ_Drawbar_aria, Organ_Rock_aria
+27 EP_Bite      Piano_Elec1_aria, Piano_Clavinet_aria
+28 Bass_Comp    Bass_ElecFinger_aria, Bass_Fretless_aria
+29 Bass_Fuzz    Bass_ElecPick_aria, Bass_Fretless_aria
+30 Acid         SynLead_Square_aria low, Bass_Syn1_aria, while you sweep
+                fCut
+31 Drum_Smash   Drum kit grooves
+32 Voice        Ensemble_VoiceOohs_aria
+33 Acoustic     Guitar_SteelStr_aria, Guitar_NylonStr_aria
+34 80s_Clean    Guitar_ElecClean_aria arpeggios
+35 Wah>Fuzz     Guitar_ElecClean_aria solos
+36 Big_Lead     Guitar_ElecClean_aria solos, SoloStr_Cello_aria
+37 Radio        Drum kit grooves, Piano_AcousticGrand_aria
