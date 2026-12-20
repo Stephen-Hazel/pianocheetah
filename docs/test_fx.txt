@@ -4,7 +4,8 @@ syn effects - hear every setting, step by step
 Parts 1-5 walk through the demo songs.  Part 6 lists every setting and
 preset, with sounds to try it on.
 
-0_defaults plays every fx.txt preset - start there.
+0_defaults plays every fx.txt preset, then the fxCh ones fx.txt hasn't
+got - start there.
 The demo songs are in song/testo_fx:  one per effect, except reverb has
 6 and dist has 5, one per type.  8_metal is a little metal band.  The
 rest are laid out like testo (a rec track, a
@@ -58,6 +59,9 @@ Picking fx1 or fxCh again puts back the settings its preset lists.
    the same 2 bars with the effect.  The lyrics say how much fx1Send, and
    what it's good for.  EQ is flat, so it sounds the same as plain - it's
    a start for your own eqLoG and eqHiG.
+   Then 8 fxCh presets that fx.txt hasn't got, the same way:
+   Dist>Cho>EQ, Bass_Grit, EQ_Warm, Snap, Funk, Pha>Crunch, Lo_Fi, Game.
+   The lyrics say the fxCh number and dry.
 
 The rest start with the plain sound, then the preset(s).  Then each
 setting goes thru 0 42 85 127.  Before the next setting starts, they all

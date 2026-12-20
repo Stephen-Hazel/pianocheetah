@@ -55,7 +55,8 @@ Presets (fx.txt - the fx1 / fx2 control's number;  0 = off):
                                     35 Auto_Wah
                                     36 Crush
    > series (A feeds B)  + parallel
-song/testo_fx/0_defaults plays all 36, each on a sound it suits.
+song/testo_fx/0_defaults plays all 36, each on a sound it suits, then 8
+of the insert chains below.
 Insert chains (fx_ch.txt - the fxCh control's number;  0 = none):
      1 Crunch       5 Bass_Grit     9 Chorus
      2 Dist         6 EQ_Bright    10 Flanger
