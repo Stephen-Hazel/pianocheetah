@@ -1,0 +1,59 @@
+tempo=10000
+transpose=0
+learn=a
+info={
+bars   4
+prac   LH 
+tempo  120 
+lyric  4
+}
+Track:
+syn  SynLead_Square_aria  .@4  rh [nop
+syn  SynLead_Square_aria  +?3  demo [nop
+syn  Drum/*  .#  DrumTrack
+DrumMap:
+HHCl . 127 64 # . HHCl
+Lyric:
+1         Glide__glide_=_0___off/
+2.4.190   each_note_just_starts_where_it_is/
+3         Glide__glRate_=_0___27_ms/
+4.4.190   how_long_the_slide_from_the_last_note_takes.__SET_-_pick_one_per_part/
+Event:
+EndTrack 1 #ev=0
+1         !vol=70
+1.1.2     !glide=0
+1.1.4     !glRate=60
+1.1.6     !glFrom=64
+1.1.8     !pStp=0
+1.1.24    4c_100
+1.2.153   4c^64
+1.3       4g_100
+1.4.153   4g^64
+2         5c_100
+2.2.153   5c^64
+2.3       4e_100
+2.4.76    4e^64
+2.4.160   !vol=70
+2.4.162   !glide=127
+2.4.164   !glRate=0
+2.4.166   !glFrom=64
+2.4.168   !pStp=0
+3         4c_100
+3.2.153   4c^64
+3.3       4g_100
+3.4.153   4g^64
+4         5c_100
+4.2.153   5c^64
+4.3       4e_100
+4.4.76    4e^64
+EndTrack 2 #ev=26
+1         !Tmpo=120
+1         HHCl_60
+1.1.48    HHCl^0
+2         HHCl_60
+2.1.48    HHCl^0
+3         HHCl_60
+3.1.48    HHCl^0
+4         HHCl_60
+4.1.48    HHCl^0
+EndTrack 3 #ev=9

@@ -1,0 +1,171 @@
+tempo=10000
+transpose=0
+learn=a
+info={
+bars   14
+prac   LH 
+tempo  120 
+lyric  14
+}
+Track:
+syn  Piano_AcousticGrand_Salamander3  .@4  rh [nop
+syn  Piano_AcousticGrand_Salamander3  +?3  demo [nop
+syn  Drum/*  .#  DrumTrack
+DrumMap:
+HHCl . 127 64 # . HHCl
+Lyric:
+1         Level__pan_=_0___100%_left/
+2.4.190   where_it_sits,_left_to_right.__VARY_-_now_n_then,_for_a_slow_drift/
+3         Level__pan_=_21___68%_left/
+4.4.190   where_it_sits,_left_to_right.__VARY_-_now_n_then,_for_a_slow_drift/
+5         Level__pan_=_42___35%_left/
+6.4.190   where_it_sits,_left_to_right.__VARY_-_now_n_then,_for_a_slow_drift/
+7         Level__pan_=_64___center/
+8.4.190   where_it_sits,_left_to_right.__VARY_-_now_n_then,_for_a_slow_drift/
+9         Level__pan_=_85___33%_right/
+10.4.190  where_it_sits,_left_to_right.__VARY_-_now_n_then,_for_a_slow_drift/
+11        Level__pan_=_106___67%_right/
+12.4.190  where_it_sits,_left_to_right.__VARY_-_now_n_then,_for_a_slow_drift/
+13        Level__pan_=_127___100%_right/
+14.4.190  where_it_sits,_left_to_right.__VARY_-_now_n_then,_for_a_slow_drift/
+Event:
+EndTrack 1 #ev=0
+1         !vol=127
+1         !pan=64
+1         !hold=0
+1         !vol=90
+1         !pan=0
+1         !hold=0
+1         3c_90
+1.1.57    3c^64
+1.1.96    3g_90
+1.1.153   3g^64
+1.2       4c_90
+1.2.57    4c^64
+1.2.96    4e_90
+1.2.153   4e^64
+1.3       4g_90
+1.3.57    4g^64
+1.3.96    5c_90
+1.3.153   5c^64
+2.4.160   !vol=90
+2.4.162   !pan=21
+2.4.164   !hold=0
+3         3c_90
+3.1.57    3c^64
+3.1.96    3g_90
+3.1.153   3g^64
+3.2       4c_90
+3.2.57    4c^64
+3.2.96    4e_90
+3.2.153   4e^64
+3.3       4g_90
+3.3.57    4g^64
+3.3.96    5c_90
+3.3.153   5c^64
+4.4.160   !vol=90
+4.4.162   !pan=42
+4.4.164   !hold=0
+5         3c_90
+5.1.57    3c^64
+5.1.96    3g_90
+5.1.153   3g^64
+5.2       4c_90
+5.2.57    4c^64
+5.2.96    4e_90
+5.2.153   4e^64
+5.3       4g_90
+5.3.57    4g^64
+5.3.96    5c_90
+5.3.153   5c^64
+6.4.160   !vol=90
+6.4.162   !pan=64
+6.4.164   !hold=0
+7         3c_90
+7.1.57    3c^64
+7.1.96    3g_90
+7.1.153   3g^64
+7.2       4c_90
+7.2.57    4c^64
+7.2.96    4e_90
+7.2.153   4e^64
+7.3       4g_90
+7.3.57    4g^64
+7.3.96    5c_90
+7.3.153   5c^64
+8.4.160   !vol=90
+8.4.162   !pan=85
+8.4.164   !hold=0
+9         3c_90
+9.1.57    3c^64
+9.1.96    3g_90
+9.1.153   3g^64
+9.2       4c_90
+9.2.57    4c^64
+9.2.96    4e_90
+9.2.153   4e^64
+9.3       4g_90
+9.3.57    4g^64
+9.3.96    5c_90
+9.3.153   5c^64
+10.4.160  !vol=90
+10.4.162  !pan=106
+10.4.164  !hold=0
+11        3c_90
+11.1.57   3c^64
+11.1.96   3g_90
+11.1.153  3g^64
+11.2      4c_90
+11.2.57   4c^64
+11.2.96   4e_90
+11.2.153  4e^64
+11.3      4g_90
+11.3.57   4g^64
+11.3.96   5c_90
+11.3.153  5c^64
+12.4.160  !vol=90
+12.4.162  !pan=127
+12.4.164  !hold=0
+13        3c_90
+13.1.57   3c^64
+13.1.96   3g_90
+13.1.153  3g^64
+13.2      4c_90
+13.2.57   4c^64
+13.2.96   4e_90
+13.2.153  4e^64
+13.3      4g_90
+13.3.57   4g^64
+13.3.96   5c_90
+13.3.153  5c^64
+EndTrack 2 #ev=108
+1         !Tmpo=120
+1         HHCl_60
+1.1.48    HHCl^0
+2         HHCl_60
+2.1.48    HHCl^0
+3         HHCl_60
+3.1.48    HHCl^0
+4         HHCl_60
+4.1.48    HHCl^0
+5         HHCl_60
+5.1.48    HHCl^0
+6         HHCl_60
+6.1.48    HHCl^0
+7         HHCl_60
+7.1.48    HHCl^0
+8         HHCl_60
+8.1.48    HHCl^0
+9         HHCl_60
+9.1.48    HHCl^0
+10        HHCl_60
+10.1.48   HHCl^0
+11        HHCl_60
+11.1.48   HHCl^0
+12        HHCl_60
+12.1.48   HHCl^0
+13        HHCl_60
+13.1.48   HHCl^0
+14        HHCl_60
+14.1.48   HHCl^0
+EndTrack 3 #ev=29

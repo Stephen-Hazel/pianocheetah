@@ -1,16 +1,17 @@
 syn effects - hear every setting, step by step
-(2026-12-19.  more detail in docs/fx.txt)
+(2026-12-20.  more detail in docs/fx.txt)
 
 Parts 1-5 walk through the demo songs.  Part 6 lists every setting and
 preset, with sounds to try it on.
 
-0_defaults plays every fx.txt preset, then the fxCh ones fx.txt hasn't
-got - start there.
-The demo songs are in song/testo_fx:  one per effect, except reverb has
-6 and dist has 5, one per type.  8_metal is a little metal band.  The
-rest are laid out like testo (a rec track, a
+The demo songs are in 2 folders:
+   song/_demo/fx1    the shared (send) effects - reverb, chorus, delay
+   song/_demo/fxCh   the effects just for one track (insert) - amps, eq,
+                     comp, wah, crush and chains of them
+00_presets in each plays all its presets - start there.  Then there's
+one short song per setting.  They're laid out like testo (a rec track, a
 learn track, a muted drum track).  Each has a good sound loaded and plays
-itself:  a phrase repeats every 2 bars, and every 2 bars one control
+itself:  a phrase repeats every 2 bars, and every 2 bars something
 changes.  The lyrics tell you what you're hearing:
 
    Chorus  chRate = 42   2.15 Hz
@@ -26,15 +27,13 @@ docs/fx.txt has all the units and the whole VARY / SET list.
 1. LOAD ONE
 
  a. Start PianoCheetah.  Click the "pick from song list" button.
- b. Type testo_fx in the filter box.  Double click
-    1_reverb_hall.
+ b. Type _demo/fx1 in the filter box.  Double click 00_presets.
  c. Space plays / pauses.  Keys:  1 restart,  2 and 3 back / ahead a
     bar,  x next song,  z previous song.
  d. Use headphones.  Most of this is about space and left / right.
 
-The first 2 bars have no effect, so you know the plain sound.  Start
-from the top the first time:  if you hop into the middle, settings from
-earlier steps may be missing till the next step plays.
+x steps thru a folder's songs in order, so you can hear one effect's
+settings one after another.
 
 
 2. WHICH CONTROLS DO WHAT
@@ -54,68 +53,70 @@ Picking fx1 or fxCh again puts back the settings its preset lists.
 
 3. THE TOUR
 
-0_defaults  all 48 fx1 presets in fx.txt, just as they come
-   Start here.  It does 1-36, then 8 fxCh ones, then 37-48, then fxCh
-   26-37.  Each one plays on a sound it suits:  2 bars plain, then
-   the same 2 bars with the effect.  The lyrics say how much fx1Send, and
-   what it's good for.  EQ is flat, so it sounds the same as plain - it's
-   a start for your own eqLoG and eqHiG.
-   The first 8 fxCh presets are ones fx.txt hasn't got:
-   Dist>Cho>EQ, Bass_Grit, EQ_Warm, Snap, Funk, Pha>Crunch, Lo_Fi, Game.
-   The lyrics say the fxCh number and dry.
-   The new ones start at bar 177 (fx1) and bar 225 (fxCh).
+_demo/fx1/00_presets   the 32 fx.txt presets that are sends
+   Every reverb, chorus, flanger, echo and phaser in fx.txt, and the
+   combos of them (Dly>Plate, Cho>Hall ..), in fx.txt order.  Plus the 5
+   that end in an eq:  Plate>EQ, Cho>EQ, Vocal_Plate, Dub_Echo,
+   Tape_Slap.  Each plays on a sound it suits:  2 bars plain, then the
+   same 2 bars with the effect.  The lyrics say how much fx1Send, and
+   what it's good for.
 
-The rest start with the plain sound, then the preset(s).  Then each
-setting goes thru 0 42 85 127.  Before the next setting starts, they all
-go back to the preset.
+_demo/fxCh/00_presets  all 37 fxCh presets in fx_ch.txt, in order
+   Same idea, with fxCh on the track.  The lyrics say the fxCh number
+   and dry.
 
-1_reverb_*  Piano_AcousticGrand_Salamander3, short chords with gaps
-   Listen to what's left after each chord stops.  One song per type:
-      1_reverb_plate        fx1 = Plate
-      1_reverb_room         fx1 = Room
-      1_reverb_hall         fx1 = Hall
-      1_reverb_gate         fx1 = Gate
-      1_reverb_gate_decay   fx1 = Gate_Decay
-      1_reverb_reverse      fx1 = Reverse
-   The preset plays with fx1Send 75.  Then fxDest = 1 (fx1), fx1Send 127
-   and dry 40 so the reverb is easy to hear:
+The other fx.txt presets (Crunch, Metal, Comp ..) are inserts.  They
+work as fx1, with dry at 0, but their fxCh copies are the way to go.
+
+The setting songs are all 12 bars:
+   bars 1-2    plain
+   bars 3-4    the preset
+   bars 5-12   the setting at 0, 42, 85, 127, 2 bars each
+Their names are  number_engine_setting,  like 11_hall_rvTime.
+
+_demo/fx1  (fxDest = 1)
+01-26  plate, room, hall, gate, gate_decay, reverse
+   Piano_AcousticGrand_Salamander3, short chords with gaps.  Listen to
+   what's left after each chord stops.  The preset plays with fx1Send
+   75.  Then fx1Send 127 and dry 40 so the reverb is easy to hear:
    fxParm  1 rvSize   small > big space.  On the gates, grainy > smooth.
-                      (not in the plate song - plate ignores it)
+                      (no plate song - plate ignores it)
    fxParm  2 rvTime   how long the tail rings, or the gate's burst lasts
    fxParm  3 rvDamp   tail gets darker
    fxParm  4 rvPre    gap before the reverb starts
-                      (not in the gate songs - gates ignore it)
+                      (no gate songs - gates ignore it)
    fxParm  5 rvLvl    none > soaked
    At high rvTime on plate, room and hall, the chords pile up.
 
-2_chorus    Piano_Elec1_aria, held chords
-   fxCh = Chorus, fxDest = 0 (this track's fxCh):
+27-31 chorus   Piano_Elec1_aria, held chords, fx1 = Chorus
    fxParm  6 chRate   slow swirl > fast warble
    fxParm  7 chDep    still > seasick
    fxParm  8 chDly    tight > loose and doubled
    fxParm  9 chFb     plain > hollow > ringing
    fxParm 10 chLvl    none > full
 
-3_flanger   Ensemble_SynStrs1_aria, one long chord
+32-36 flanger  Ensemble_SynStrs1_aria, one long chord, fx1 = Flanger
    Same settings as chorus, but with a very short chDly.
-   fxCh = Flanger, fxDest = 0:
    fxParm  9 chFb     gentle > jet plane
    fxParm  6 chRate   slow > fast sweep
    fxParm  7 chDep    narrow > wide sweep
    fxParm  8 chDly    flanger turns into chorus
    fxParm 10 chLvl    none > full
 
-4_delay     Guitar_ElecClean_aria, 3 quick notes then rest
-   fx1       Slap, Echo  (with fx1Send 75)
-   Then fx1 = Echo, fxDest = 1:
+37-40 delay    Guitar_ElecClean_aria, 3 quick notes then rest, fx1 = Echo
    fxParm 11 dlTimL   left echo:  0 to 1905 ms
    fxParm 12 dlTimR   right echo:  0 to 1905 ms
    fxParm 13 dlFb     one echo > lots of repeats
    fxParm 14 dlLvl    none > loud
 
-5_eq        Piano_AcousticGrand_aria, low to high arpeggio
-   fxCh      EQ_Bright, EQ_Warm
-   Then fxDest = 0:
+41-44 phaser   Guitar_ElecClean_aria, held chords, fx1 = Phaser
+   fxParm 32 phRate   slow swirl > fast warble
+   fxParm 33 phDep    still > wide sweep
+   fxParm 34 phFb     gentle > sharp, like a vowel
+   fxParm 35 phLvl    none > full
+
+_demo/fxCh  (fxDest = 0, this track's fxCh)
+01-05 eq       Piano_AcousticGrand_aria, low to high arpeggio, EQ_Bright
    fxParm 16 eqLoG    bass cut > flat > bass boost
    fxParm 15 eqLoF    how far up the bass boost reaches (eqLoG at 120)
    fxParm 18 eqHiG    treble cut > flat > treble boost
@@ -123,36 +124,53 @@ go back to the preset.
    fxParm 19 eqLvl    level only, the tone stays the same
    (eqLoF and eqHiF only do something when their gain isn't 64)
 
-6_exciter   Guitar_NylonStr_aria, the same arpeggio
-   fxCh = Exciter, fxDest = 0:
+06-08 exciter  Guitar_NylonStr_aria, the same arpeggio, fxCh = Exciter
    fxParm 21 xcAmt    off > sparkle > harsh
    fxParm 20 xcFrq    edgy > airy  (with xcAmt at 110)
    fxParm 22 xcLvl    level only
 
-7_dist      Guitar_ElecClean_aria, power chords and a riff
-   fxCh      Crunch, Dist, Lead
-   Then fxCh = Dist, fxDest = 0:
+09-13 dist     SynLead_Bass+Lead_aria, power chords and a riff, fxCh = Dist
    fxParm 23 dsAmt    barely dirty > crunch > lead.  One chord in the
                       riff is played soft:  at low dsAmt it cleans up, at
                       high dsAmt it doesn't.
    fxParm 24 dsTone   dark > bright
+   fxParm 27 dsGate   off > the gaps between notes go quiet
    fxParm 25 dsLvl    level only
    fxChMix            clean > half > all amp  (its own control - no
                       fxDest or fxParm needed)
 
-7_dist_*    the other kinds of distortion, one song per type
-      7_dist_metal     fxCh = Metal     Guitar_ElecMuted_aria chugs
-      7_dist_buzzsaw   fxCh = Buzzsaw   Guitar_ElecClean_aria fast picking
-      7_dist_fuzz      fxCh = Fuzz      Guitar_ElecClean_aria slow riff
-      7_dist_octave    fxCh = Octave    Guitar_ElecClean_aria single notes
-   Then fxDest = 0:
+14-29 the other kinds of distortion, 4 songs per type
+      metal     fxCh = Metal     Guitar_ElecMuted_aria chugs
+      buzzsaw   fxCh = Buzzsaw   Guitar_ElecClean_aria fast picking
+      fuzz      fxCh = Fuzz      Guitar_ElecClean_aria slow riff
+      octave    fxCh = Octave    Guitar_ElecClean_aria single notes
    fxParm 23 dsAmt    a little dirty > flat out
    fxParm 24 dsTone   dark > bright
    fxParm 27 dsGate   off > chugs stop dead.  Listen to the gaps between
-                      notes.  Easiest to hear in 7_dist_metal.
+                      notes.  Easiest to hear in 16_metal_dsGate.
    fxParm 25 dsLvl    level only
 
-8_metal     a band, adding one thing every 2 bars
+30-33 comp     Guitar_ElecClean_aria, hard and soft strums, fxCh = Comp
+   fxParm 28 cpAmt    uneven > even
+   fxParm 29 cpAtk    flat > snappy
+   fxParm 30 cpRel    pumping > smooth
+   fxParm 31 cpLvl    level only
+
+34-38 wah      Guitar_ElecClean_aria, funk 16ths, some hard, some soft,
+               fxCh = Auto_Wah
+   fxParm 36 waSens   shut > opens on hard notes > always open
+   fxParm 37 waFrq    low > high
+   fxParm 38 waRes    smooth > quacky
+   fxParm 39 waRel    tight > slow
+   fxParm 40 waLvl    none > full
+
+39-41 crush    a drum beat and Bass_Syn1_aria (the drums aren't muted
+               here), fxCh = Crush
+   fxParm 41 bcAmt    clean > gritty > sputtering  (with bcRate at 0)
+   fxParm 42 bcRate   clean > metallic > robot  (with bcAmt at 0)
+   fxParm 43 bcLvl    level only
+
+99_band  a metal band, adding one thing every 2 bars
    Plain guitar, then Metal, then a second guitar, bass, drums, a chorus
    with big chords, a solo and the riff again.  How it's done:
    - 2 rhythm guitars, pan 14 and 114, the right one 10 ms late and a bit
@@ -161,38 +179,6 @@ go back to the preset.
      for open chords, all on fxCh = Metal
    - bass on fxCh = Bass_Grit, solo on fxCh = Metal_Lead
    - guitars are turned down with dry, not vol, so they stay dirty
-
-9_comp      Guitar_ElecClean_aria, hard and soft strums
-   fxCh      Comp, Snap
-   Then fxCh = Comp, fxDest = 0:
-   fxParm 28 cpAmt    uneven > even
-   fxParm 29 cpAtk    flat > snappy
-   fxParm 30 cpRel    pumping > smooth
-   fxParm 31 cpLvl    level only
-
-9_phaser    Guitar_ElecClean_aria, held chords
-   fxCh      Phaser, Pha>Crunch
-   Then fxCh = Phaser, fxDest = 0:
-   fxParm 32 phRate   slow swirl > fast warble
-   fxParm 33 phDep    still > wide sweep
-   fxParm 34 phFb     gentle > sharp, like a vowel
-   fxParm 35 phLvl    none > full
-
-9_auto_wah  Guitar_ElecClean_aria, funk 16ths, some hard, some soft
-   fxCh      Auto_Wah, Funk
-   Then fxCh = Auto_Wah, fxDest = 0:
-   fxParm 36 waSens   shut > opens on hard notes > always open
-   fxParm 37 waFrq    low > high
-   fxParm 38 waRes    smooth > quacky
-   fxParm 39 waRel    tight > slow
-   fxParm 40 waLvl    none > full
-
-9_crush     a drum beat and Bass_Syn1_aria (the drums aren't muted here)
-   fxCh      Crush, Lo_Fi, Game
-   Then fxCh = Crush, fxDest = 0:
-   fxParm 41 bcAmt    clean > gritty > sputtering  (with bcRate at 0)
-   fxParm 42 bcRate   clean > metallic > robot  (with bcAmt at 0)
-   fxParm 43 bcLvl    level only
 
 
 4. MOVE THEM YOURSELF
@@ -357,7 +343,7 @@ Guitar_Overdriven_aria - those samples are already distorted.
             Hear it:  Guitar_ElecClean_aria single notes up high.
 25 dsLvl    output level  (127 = about unity at full gain)
 26 dsType   0 amp  1 metal  2 buzzsaw  3 fuzz  4 octave
-            The presets set it.  Hear it:  the 7_dist songs.
+            The presets set it.  Hear it:  _demo/fxCh 09-29.
 27 dsGate   noise gate, 0 off  (~95 tight chugs, ~60 solos)
             Hear it:  Guitar_ElecMuted_aria chugs on fxCh Metal.
 

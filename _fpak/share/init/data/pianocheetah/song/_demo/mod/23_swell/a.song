@@ -1,0 +1,67 @@
+tempo=10000
+transpose=0
+learn=a
+info={
+bars   4
+prac   LH 
+tempo  120 
+lyric  4
+}
+Track:
+syn  Ensemble_Str1_aria  .@4  rh [swell
+syn  Ensemble_Str1_aria  .?3  plain [nop
+syn  Ensemble_Str1_aria  .?3  demo [swell
+syn  Drum/*  .#  DrumTrack
+DrumMap:
+HHCl . 127 64 # . HHCl
+Lyric:
+1         no_envelope___plain_strings/
+2.4.190   compare_the_next_one/
+3         swell___fades_in_over_1_second/
+4.4.190   like_a_bow,_or_tape_backwards.__SET_-_on_the_track_name,_can_not_change_mid_song/
+Event:
+1         !vol=60
+1         !fRes=20
+EndTrack 1 #ev=2
+1         !vol=75
+1         3c_100
+1         3g_100
+1         4c_100
+1         4e_100
+1.4.115   3c^64
+1.4.115   3g^64
+1.4.115   4c^64
+1.4.115   4e^64
+2         3a_100
+2         4c_100
+2         4f_100
+2.4.76    3a^64
+2.4.76    4c^64
+2.4.76    4f^64
+EndTrack 2 #ev=15
+1         !vol=75
+3         3c_100
+3         3g_100
+3         4c_100
+3         4e_100
+3.4.115   3c^64
+3.4.115   3g^64
+3.4.115   4c^64
+3.4.115   4e^64
+4         3a_100
+4         4c_100
+4         4f_100
+4.4.76    3a^64
+4.4.76    4c^64
+4.4.76    4f^64
+EndTrack 3 #ev=15
+1         !Tmpo=120
+1         HHCl_60
+1.1.48    HHCl^0
+2         HHCl_60
+2.1.48    HHCl^0
+3         HHCl_60
+3.1.48    HHCl^0
+4         HHCl_60
+4.1.48    HHCl^0
+EndTrack 4 #ev=9

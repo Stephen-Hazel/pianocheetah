@@ -1,15 +1,15 @@
 syn modulation - hear every control and envelope, step by step
-(2026-12-19.  from stv/syn.cpp, device/cc.txt, device/syn/env.txt)
+(2026-12-20.  from stv/syn.cpp, device/cc.txt, device/syn/env.txt)
 
 Parts 1-5 walk through the demo songs.  Part 6 explains every control
 and envelope, with sounds to try them on, and how to build your own.
 
-0_defaults plays 22 mods on sounds they suit, the most useful first -
-start there.
-Then there are 11 songs in song/testo_mod, laid out like testo (a rec
-track, a learn track, a muted drum track).  Each has a good sound loaded
-and plays itself:  a phrase repeats every 2 bars, and every 2 bars
-something changes.  The lyrics tell you what you're hearing:
+The demo songs are in song/_demo/mod.  00_presets plays 22 mods on
+sounds they suit, the most useful first - start there.  Then there's one
+short song per control or envelope, laid out like testo (a rec track, a
+learn track, a muted drum track).  Each has a good sound loaded and
+plays itself:  a phrase repeats every 2 bars, and every 2 bars something
+changes.  The lyrics tell you what you're hearing:
 
    Filter  fCut = 64   1.3 kHz
    how bright it is - cuts highs above this.  VARY - the most useful ..
@@ -22,12 +22,13 @@ something changes.  The lyrics tell you what you're hearing:
 1. LOAD ONE
 
  a. Start PianoCheetah.  Click the "pick from song list" button.
- b. Type testo_mod in the filter box.  Double click 01_bend.
+ b. Type _demo/mod in the filter box.  Double click 00_presets.
  c. Space plays / pauses.  Keys:  1 restart,  2 and 3 back / ahead a
     bar,  x next song,  z previous song.
- d. Use headphones for 04_level, 08_pano and 11_spread.
+ d. Use headphones for 11-13 (vol, pan, hold), 19-20 (pano) and 25-27.
 
-In 01 to 09 every step sets all of its song's controls again.
+x steps thru the songs in order.  01 to 21 set all of their song's
+controls again at every step.
 
 
 2. WHAT MOVES A NOTE
@@ -47,7 +48,7 @@ end of the track's name after a [     for example   demo [vibr.1.2
 
 3. THE TOUR   (7 steps = 0 21 42 64 85 106 127)
 
-0_defaults  22 mods, 2 bars plain then 2 bars with it.  In order:
+00_presets  22 mods, 2 bars plain then 2 bars with it.  In order:
    vol swell, hold, fCut, vibr, pBnd, vCut, fRes, trem, pluck, swell,
    relLong, wow, glide, scoop, pano, pan, nop|phaser, panran,
    panl n panr, glFrom, pBnR, pStp
@@ -57,13 +58,15 @@ end of the track's name after a [     for example   demo [vibr.1.2
       nop|phaser.1                       x1 = 0 is no wobble
    Handy in your own songs too, since x1 can move during the song.
 
-01_bend     SynLead_Square_aria, one held note
+01-03       SynLead_Square_aria, one held note
+            01_pBnd  02_pBnR  03_pStp
    pBnd      64 is no bend.  Up to 127 and back, then down to 0
    pBnR      2 7 12         how far:  whole step, 5th, octave
    pStp      0 1 2          smooth > semitone steps > tiny steps
              (pStp = 2 is hard to hear.  That's normal)
 
-02_glide    SynLead_Square_aria, a line with wide jumps
+04-07       SynLead_Square_aria, a line with wide jumps
+            04_glide  05_glRate  06_glFrom  07_glide_pStp
    glide     0              off, then on (127) for the rest
    glRate    7 steps        quick > slow slide
    glFrom    52 62 66       each note starts an octave below, a whole
@@ -71,7 +74,8 @@ end of the track's name after a [     for example   demo [vibr.1.2
                             the last note)
    pStp      1              the slide becomes a chromatic run
 
-03_filter   SynLead_Sawtooth_aria, a held chord
+08-10       SynLead_Sawtooth_aria, a held chord
+            08_fCut  09_fRes  10_vCut
    fCut      127 down to 0  open > mellow > dull, then a sweep down to
                             20 and back
    fRes      7 steps        none > nasal > whistles, then 30 with the
@@ -79,37 +83,38 @@ end of the track's name after a [     for example   demo [vibr.1.2
    vCut      0 127          plays soft, medium, hard.  Off:  only the
                             volume changes.  On:  soft is darker too
 
-04_level    Piano_AcousticGrand_Salamander3, an arpeggio then a rest
+11-13       Piano_AcousticGrand_Salamander3, an arpeggio then a rest
+            11_vol  12_pan  13_hold
    vol       7 steps        silent > full
    pan       7 steps        left > center > right
    hold      0 127          pedal up, down.  Down, it rings on
 
-05_vibr     Reed_Clarinet_aria, one held note        [vibr.1.2
+14-15 vibr  Reed_Clarinet_aria, one held note        [vibr.1.2
    x1        7 steps        vibrato depth, then it fades in
    x2        127 down to 0  speed.  At 0 it's a buzz
 
-06_wow      SynLead_Sawtooth_aria, a held chord      [wow.1.2
+16-17 wow   SynLead_Sawtooth_aria, a held chord      [wow.1.2
    x1        7 steps        how far the filter opens
    x2        127 down to 0  speed
 
-07_trem     Piano_Elec1_aria, a held chord           [trem.0.1
+18 trem     Piano_Elec1_aria, a held chord           [trem.0.1
    x1        127 down to 0  speed, then it speeds up by itself
 
-08_pano     Organ_Drawbar_aria, a held chord         [pano.1.2
+19-20 pano  Organ_Drawbar_aria, a held chord         [pano.1.2
    x1        7 steps        how wide it swings left - right
    x2        127 down to 0  speed
 
-09_scoop    Reed_SaxAlto_aria, a short line          [scoop.0.1
+21 scoop    Reed_SaxAlto_aria, a short line          [scoop.0.1
    x1        127 down to 0  how long the scoop up takes.  It's quick
                             even at 127 - listen to the very start of
                             each note
 
-10_shapes   no controls, just envelopes:  plain first, then with it
+22-24       no controls, just envelopes:  plain first, then with it
    pluck     SynLead_Sawtooth_aria    bright start, then it closes
    swell     Ensemble_Str1_aria       each chord fades in
    relLong   SynPad_Halo_aria         rings on after the chord stops
 
-11_spread   same idea, for width
+25-27       same idea, for width
    panl panr    Guitar_NylonStr_aria     notes drift left, right, left
    panran       ChromPerc_MusicBox_aria  every note somewhere else
    nop|phaser   Piano_Elec1_aria         two voices, slightly apart:
@@ -167,8 +172,8 @@ notes.  Pick from the _SongControl column.
 Easiest way to play with one:
    Let a demo song play, and turn the knob the lyric line is showing.
    It changes the same sound until the next step comes along.  In
-   10_shapes the rec track has pluck on it, and in 11_spread it has
-   panl, so play the keys to hear those live.
+   22-27 the rec track has the song's envelope on it, so play the
+   keys to hear it live.
 
  - It has to be playing.  Paused, the knobs make no sound.
  - What you move gets recorded on the rec track (rh), and it's saved

@@ -1,0 +1,103 @@
+tempo=10000
+transpose=0
+learn=a
+info={
+bars   14
+prac   LH 
+tempo  120 
+lyric  14
+}
+Track:
+syn  Reed_Clarinet_aria  .@4  rh [vibr.1.2
+syn  Reed_Clarinet_aria  +?3  demo [vibr.1.2
+syn  Drum/*  .#  DrumTrack
+DrumMap:
+HHCl . 127 64 # . HHCl
+Lyric:
+1         Vibrato__x2_=_127___about_2_wobbles_a_second/
+2.4.190   how_fast_(timed_to_tempo,_127_is_slowest).__VARY_-_speed_up_to_build/
+3         Vibrato__x2_=_106___about_2.5_wobbles_a_second/
+4.4.190   how_fast_(timed_to_tempo,_127_is_slowest).__VARY_-_speed_up_to_build/
+5         Vibrato__x2_=_85___about_3_wobbles_a_second/
+6.4.190   how_fast_(timed_to_tempo,_127_is_slowest).__VARY_-_speed_up_to_build/
+7         Vibrato__x2_=_64___about_4_wobbles_a_second/
+8.4.190   how_fast_(timed_to_tempo,_127_is_slowest).__VARY_-_speed_up_to_build/
+9         Vibrato__x2_=_42___about_5.8_wobbles_a_second/
+10.4.190  how_fast_(timed_to_tempo,_127_is_slowest).__VARY_-_speed_up_to_build/
+11        Vibrato__x2_=_21___about_11_wobbles_a_second/
+12.4.190  how_fast_(timed_to_tempo,_127_is_slowest).__VARY_-_speed_up_to_build/
+13        Vibrato__x2_=_0___about_64_wobbles_a_second/
+14.4.190  how_fast_(timed_to_tempo,_127_is_slowest).__VARY_-_speed_up_to_build/
+Event:
+EndTrack 1 #ev=0
+1         !vol=100
+1         !x1=100
+1         !x2=127
+1         !vol=100
+1         !x1=127
+1         !x2=127
+1         4g_100
+2.4.76    4g^64
+2.4.160   !vol=100
+2.4.162   !x1=127
+2.4.164   !x2=106
+3         4g_100
+4.4.76    4g^64
+4.4.160   !vol=100
+4.4.162   !x1=127
+4.4.164   !x2=85
+5         4g_100
+6.4.76    4g^64
+6.4.160   !vol=100
+6.4.162   !x1=127
+6.4.164   !x2=64
+7         4g_100
+8.4.76    4g^64
+8.4.160   !vol=100
+8.4.162   !x1=127
+8.4.164   !x2=42
+9         4g_100
+10.4.76   4g^64
+10.4.160  !vol=100
+10.4.162  !x1=127
+10.4.164  !x2=21
+11        4g_100
+12.4.76   4g^64
+12.4.160  !vol=100
+12.4.162  !x1=127
+12.4.164  !x2=0
+13        4g_100
+14.4.76   4g^64
+EndTrack 2 #ev=38
+1         !Tmpo=120
+1         HHCl_60
+1.1.48    HHCl^0
+2         HHCl_60
+2.1.48    HHCl^0
+3         HHCl_60
+3.1.48    HHCl^0
+4         HHCl_60
+4.1.48    HHCl^0
+5         HHCl_60
+5.1.48    HHCl^0
+6         HHCl_60
+6.1.48    HHCl^0
+7         HHCl_60
+7.1.48    HHCl^0
+8         HHCl_60
+8.1.48    HHCl^0
+9         HHCl_60
+9.1.48    HHCl^0
+10        HHCl_60
+10.1.48   HHCl^0
+11        HHCl_60
+11.1.48   HHCl^0
+12        HHCl_60
+12.1.48   HHCl^0
+13        HHCl_60
+13.1.48   HHCl^0
+14        HHCl_60
+14.1.48   HHCl^0
+14.4      HHCl_60
+14.4.180  HHCl^0
+EndTrack 3 #ev=31

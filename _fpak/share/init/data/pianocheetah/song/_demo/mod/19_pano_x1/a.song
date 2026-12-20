@@ -1,0 +1,140 @@
+tempo=10000
+transpose=0
+learn=a
+info={
+bars   14
+prac   LH 
+tempo  120 
+lyric  14
+}
+Track:
+syn  Organ_Drawbar_aria  .@4  rh [pano.1.2
+syn  Organ_Drawbar_aria  +?3  demo [pano.1.2
+syn  Drum/*  .#  DrumTrack
+DrumMap:
+HHCl . 127 64 # . HHCl
+Lyric:
+1         Auto_pan__x1_=_0___0%_wide/
+2.4.190   how_far_it_swings_left_n_right.__VARY_-_widen_it_for_a_big_section/
+3         Auto_pan__x1_=_21___17%_wide/
+4.4.190   how_far_it_swings_left_n_right.__VARY_-_widen_it_for_a_big_section/
+5         Auto_pan__x1_=_42___33%_wide/
+6.4.190   how_far_it_swings_left_n_right.__VARY_-_widen_it_for_a_big_section/
+7         Auto_pan__x1_=_64___50%_wide/
+8.4.190   how_far_it_swings_left_n_right.__VARY_-_widen_it_for_a_big_section/
+9         Auto_pan__x1_=_85___67%_wide/
+10.4.190  how_far_it_swings_left_n_right.__VARY_-_widen_it_for_a_big_section/
+11        Auto_pan__x1_=_106___83%_wide/
+12.4.190  how_far_it_swings_left_n_right.__VARY_-_widen_it_for_a_big_section/
+13        Auto_pan__x1_=_127___100%_wide/
+14.4.190  how_far_it_swings_left_n_right.__VARY_-_widen_it_for_a_big_section/
+Event:
+EndTrack 1 #ev=0
+1         !vol=20
+1.1.2     !x1=0
+1.1.4     !x2=127
+1.1.24    3c_100
+1.1.24    3g_100
+1.1.24    4c_100
+1.1.24    4e_100
+2.4.76    3c^64
+2.4.76    3g^64
+2.4.76    4c^64
+2.4.76    4e^64
+2.4.160   !vol=20
+2.4.162   !x1=21
+2.4.164   !x2=127
+3         3c_100
+3         3g_100
+3         4c_100
+3         4e_100
+4.4.76    3c^64
+4.4.76    3g^64
+4.4.76    4c^64
+4.4.76    4e^64
+4.4.160   !vol=20
+4.4.162   !x1=42
+4.4.164   !x2=127
+5         3c_100
+5         3g_100
+5         4c_100
+5         4e_100
+6.4.76    3c^64
+6.4.76    3g^64
+6.4.76    4c^64
+6.4.76    4e^64
+6.4.160   !vol=20
+6.4.162   !x1=64
+6.4.164   !x2=127
+7         3c_100
+7         3g_100
+7         4c_100
+7         4e_100
+8.4.76    3c^64
+8.4.76    3g^64
+8.4.76    4c^64
+8.4.76    4e^64
+8.4.160   !vol=20
+8.4.162   !x1=85
+8.4.164   !x2=127
+9         3c_100
+9         3g_100
+9         4c_100
+9         4e_100
+10.4.76   3c^64
+10.4.76   3g^64
+10.4.76   4c^64
+10.4.76   4e^64
+10.4.160  !vol=20
+10.4.162  !x1=106
+10.4.164  !x2=127
+11        3c_100
+11        3g_100
+11        4c_100
+11        4e_100
+12.4.76   3c^64
+12.4.76   3g^64
+12.4.76   4c^64
+12.4.76   4e^64
+12.4.160  !vol=20
+12.4.162  !x1=127
+12.4.164  !x2=127
+13        3c_100
+13        3g_100
+13        4c_100
+13        4e_100
+14.4.76   3c^64
+14.4.76   3g^64
+14.4.76   4c^64
+14.4.76   4e^64
+EndTrack 2 #ev=77
+1         !Tmpo=120
+1         HHCl_60
+1.1.48    HHCl^0
+2         HHCl_60
+2.1.48    HHCl^0
+3         HHCl_60
+3.1.48    HHCl^0
+4         HHCl_60
+4.1.48    HHCl^0
+5         HHCl_60
+5.1.48    HHCl^0
+6         HHCl_60
+6.1.48    HHCl^0
+7         HHCl_60
+7.1.48    HHCl^0
+8         HHCl_60
+8.1.48    HHCl^0
+9         HHCl_60
+9.1.48    HHCl^0
+10        HHCl_60
+10.1.48   HHCl^0
+11        HHCl_60
+11.1.48   HHCl^0
+12        HHCl_60
+12.1.48   HHCl^0
+13        HHCl_60
+13.1.48   HHCl^0
+14        HHCl_60
+14.1.48   HHCl^0
+EndTrack 3 #ev=29

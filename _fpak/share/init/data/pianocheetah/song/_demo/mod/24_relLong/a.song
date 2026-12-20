@@ -1,0 +1,69 @@
+tempo=10000
+transpose=0
+learn=a
+info={
+bars   4
+prac   LH 
+tempo  120 
+lyric  4
+}
+Track:
+syn  SynPad_Halo_aria  .@4  rh [relLong
+syn  SynPad_Halo_aria  .?3  plain [nop
+syn  SynPad_Halo_aria  .?3  demo [relLong
+syn  Drum/*  .#  DrumTrack
+DrumMap:
+HHCl . 127 64 # . HHCl
+Lyric:
+1         no_envelope___plain_pad/
+2.4.190   compare_the_next_one/
+3         relLong___1_second_release/
+4.4.190   rings_on_after_you_let_go.__SET_-_on_the_track_name,_can_not_change_mid_song/
+Event:
+1         !vol=60
+1         !fRes=20
+EndTrack 1 #ev=2
+1         !vol=80
+1         3c_90
+1         3g_90
+1         4c_90
+1         4e_90
+1.1.153   3c^64
+1.1.153   3g^64
+1.1.153   4c^64
+1.1.153   4e^64
+2         3a_90
+2         4c_90
+2         4f_90
+2.1.153   3a^64
+2.1.153   4c^64
+2.1.153   4f^64
+EndTrack 2 #ev=15
+1         !vol=80
+3         3c_90
+3         3g_90
+3         4c_90
+3         4e_90
+3.1.153   3c^64
+3.1.153   3g^64
+3.1.153   4c^64
+3.1.153   4e^64
+4         3a_90
+4         4c_90
+4         4f_90
+4.1.153   3a^64
+4.1.153   4c^64
+4.1.153   4f^64
+EndTrack 3 #ev=15
+1         !Tmpo=120
+1         HHCl_60
+1.1.48    HHCl^0
+2         HHCl_60
+2.1.48    HHCl^0
+3         HHCl_60
+3.1.48    HHCl^0
+4         HHCl_60
+4.1.48    HHCl^0
+4.4       HHCl_60
+4.4.180   HHCl^0
+EndTrack 4 #ev=11

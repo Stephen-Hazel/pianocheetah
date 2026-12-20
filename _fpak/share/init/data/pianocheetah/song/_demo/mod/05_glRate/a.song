@@ -1,0 +1,159 @@
+tempo=10000
+transpose=0
+learn=a
+info={
+bars   14
+prac   LH 
+tempo  120 
+lyric  14
+}
+Track:
+syn  SynLead_Square_aria  .@4  rh [nop
+syn  SynLead_Square_aria  +?3  demo [nop
+syn  Drum/*  .#  DrumTrack
+DrumMap:
+HHCl . 127 64 # . HHCl
+Lyric:
+1         Glide__glRate_=_0___27_ms/
+2.4.190   how_long_the_slide_from_the_last_note_takes.__SET_-_pick_one_per_part/
+3         Glide__glRate_=_21___139_ms/
+4.4.190   how_long_the_slide_from_the_last_note_takes.__SET_-_pick_one_per_part/
+5         Glide__glRate_=_42___251_ms/
+6.4.190   how_long_the_slide_from_the_last_note_takes.__SET_-_pick_one_per_part/
+7         Glide__glRate_=_64___368_ms/
+8.4.190   how_long_the_slide_from_the_last_note_takes.__SET_-_pick_one_per_part/
+9         Glide__glRate_=_85___480_ms/
+10.4.190  how_long_the_slide_from_the_last_note_takes.__SET_-_pick_one_per_part/
+11        Glide__glRate_=_106___592_ms/
+12.4.190  how_long_the_slide_from_the_last_note_takes.__SET_-_pick_one_per_part/
+13        Glide__glRate_=_127___704_ms/
+14.4.190  how_long_the_slide_from_the_last_note_takes.__SET_-_pick_one_per_part/
+Event:
+EndTrack 1 #ev=0
+1         !vol=70
+1         !glide=0
+1         !glRate=60
+1         !glFrom=64
+1         !pStp=0
+1         !vol=70
+1         !glide=127
+1         !glRate=0
+1         !glFrom=64
+1         !pStp=0
+1         4c_100
+1.2.153   4c^64
+1.3       4g_100
+1.4.153   4g^64
+2         5c_100
+2.2.153   5c^64
+2.3       4e_100
+2.4.76    4e^64
+2.4.160   !vol=70
+2.4.162   !glide=127
+2.4.164   !glRate=21
+2.4.166   !glFrom=64
+2.4.168   !pStp=0
+3         4c_100
+3.2.153   4c^64
+3.3       4g_100
+3.4.153   4g^64
+4         5c_100
+4.2.153   5c^64
+4.3       4e_100
+4.4.76    4e^64
+4.4.160   !vol=70
+4.4.162   !glide=127
+4.4.164   !glRate=42
+4.4.166   !glFrom=64
+4.4.168   !pStp=0
+5         4c_100
+5.2.153   4c^64
+5.3       4g_100
+5.4.153   4g^64
+6         5c_100
+6.2.153   5c^64
+6.3       4e_100
+6.4.76    4e^64
+6.4.160   !vol=70
+6.4.162   !glide=127
+6.4.164   !glRate=64
+6.4.166   !glFrom=64
+6.4.168   !pStp=0
+7         4c_100
+7.2.153   4c^64
+7.3       4g_100
+7.4.153   4g^64
+8         5c_100
+8.2.153   5c^64
+8.3       4e_100
+8.4.76    4e^64
+8.4.160   !vol=70
+8.4.162   !glide=127
+8.4.164   !glRate=85
+8.4.166   !glFrom=64
+8.4.168   !pStp=0
+9         4c_100
+9.2.153   4c^64
+9.3       4g_100
+9.4.153   4g^64
+10        5c_100
+10.2.153  5c^64
+10.3      4e_100
+10.4.76   4e^64
+10.4.160  !vol=70
+10.4.162  !glide=127
+10.4.164  !glRate=106
+10.4.166  !glFrom=64
+10.4.168  !pStp=0
+11        4c_100
+11.2.153  4c^64
+11.3      4g_100
+11.4.153  4g^64
+12        5c_100
+12.2.153  5c^64
+12.3      4e_100
+12.4.76   4e^64
+12.4.160  !vol=70
+12.4.162  !glide=127
+12.4.164  !glRate=127
+12.4.166  !glFrom=64
+12.4.168  !pStp=0
+13        4c_100
+13.2.153  4c^64
+13.3      4g_100
+13.4.153  4g^64
+14        5c_100
+14.2.153  5c^64
+14.3      4e_100
+14.4.76   4e^64
+EndTrack 2 #ev=96
+1         !Tmpo=120
+1         HHCl_60
+1.1.48    HHCl^0
+2         HHCl_60
+2.1.48    HHCl^0
+3         HHCl_60
+3.1.48    HHCl^0
+4         HHCl_60
+4.1.48    HHCl^0
+5         HHCl_60
+5.1.48    HHCl^0
+6         HHCl_60
+6.1.48    HHCl^0
+7         HHCl_60
+7.1.48    HHCl^0
+8         HHCl_60
+8.1.48    HHCl^0
+9         HHCl_60
+9.1.48    HHCl^0
+10        HHCl_60
+10.1.48   HHCl^0
+11        HHCl_60
+11.1.48   HHCl^0
+12        HHCl_60
+12.1.48   HHCl^0
+13        HHCl_60
+13.1.48   HHCl^0
+14        HHCl_60
+14.1.48   HHCl^0
+EndTrack 3 #ev=29

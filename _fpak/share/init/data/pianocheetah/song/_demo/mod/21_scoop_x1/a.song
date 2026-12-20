@@ -1,0 +1,149 @@
+tempo=10000
+transpose=0
+learn=a
+info={
+bars   14
+prac   LH 
+tempo  120 
+lyric  14
+}
+Track:
+syn  Reed_SaxAlto_aria  .@4  rh [scoop.0.1
+syn  Reed_SaxAlto_aria  +?3  demo [scoop.0.1
+syn  Drum/*  .#  DrumTrack
+DrumMap:
+HHCl . 127 64 # . HHCl
+Lyric:
+1         Scoop__x1_=_127___125_ms/
+2.4.190   how_long_each_slide_up_takes_(from_100_cents_flat).__SET_-_pick_one_per_part/
+3         Scoop__x1_=_106___102_ms/
+4.4.190   how_long_each_slide_up_takes_(from_100_cents_flat).__SET_-_pick_one_per_part/
+5         Scoop__x1_=_85___82_ms/
+6.4.190   how_long_each_slide_up_takes_(from_100_cents_flat).__SET_-_pick_one_per_part/
+7         Scoop__x1_=_64___62_ms/
+8.4.190   how_long_each_slide_up_takes_(from_100_cents_flat).__SET_-_pick_one_per_part/
+9         Scoop__x1_=_42___43_ms/
+10.4.190  how_long_each_slide_up_takes_(from_100_cents_flat).__SET_-_pick_one_per_part/
+11        Scoop__x1_=_21___23_ms/
+12.4.190  how_long_each_slide_up_takes_(from_100_cents_flat).__SET_-_pick_one_per_part/
+13        Scoop__x1_=_0___4_ms/
+14.4.190  how_long_each_slide_up_takes_(from_100_cents_flat).__SET_-_pick_one_per_part/
+Event:
+EndTrack 1 #ev=0
+1         !vol=90
+1.1.2     !x1=127
+1.1.24    4g_100
+1.1.172   4g^64
+1.2       4b_100
+1.2.172   4b^64
+1.3       5d_105
+1.4.153   5d^64
+2         4b_100
+2.1.172   4b^64
+2.2       4g_100
+2.4.38    4g^64
+2.4.160   !vol=90
+2.4.162   !x1=106
+3         4g_100
+3.1.172   4g^64
+3.2       4b_100
+3.2.172   4b^64
+3.3       5d_105
+3.4.153   5d^64
+4         4b_100
+4.1.172   4b^64
+4.2       4g_100
+4.4.38    4g^64
+4.4.160   !vol=90
+4.4.162   !x1=85
+5         4g_100
+5.1.172   4g^64
+5.2       4b_100
+5.2.172   4b^64
+5.3       5d_105
+5.4.153   5d^64
+6         4b_100
+6.1.172   4b^64
+6.2       4g_100
+6.4.38    4g^64
+6.4.160   !vol=90
+6.4.162   !x1=64
+7         4g_100
+7.1.172   4g^64
+7.2       4b_100
+7.2.172   4b^64
+7.3       5d_105
+7.4.153   5d^64
+8         4b_100
+8.1.172   4b^64
+8.2       4g_100
+8.4.38    4g^64
+8.4.160   !vol=90
+8.4.162   !x1=42
+9         4g_100
+9.1.172   4g^64
+9.2       4b_100
+9.2.172   4b^64
+9.3       5d_105
+9.4.153   5d^64
+10        4b_100
+10.1.172  4b^64
+10.2      4g_100
+10.4.38   4g^64
+10.4.160  !vol=90
+10.4.162  !x1=21
+11        4g_100
+11.1.172  4g^64
+11.2      4b_100
+11.2.172  4b^64
+11.3      5d_105
+11.4.153  5d^64
+12        4b_100
+12.1.172  4b^64
+12.2      4g_100
+12.4.38   4g^64
+12.4.160  !vol=90
+12.4.162  !x1=0
+13        4g_100
+13.1.172  4g^64
+13.2      4b_100
+13.2.172  4b^64
+13.3      5d_105
+13.4.153  5d^64
+14        4b_100
+14.1.172  4b^64
+14.2      4g_100
+14.4.38   4g^64
+EndTrack 2 #ev=84
+1         !Tmpo=120
+1         HHCl_60
+1.1.48    HHCl^0
+2         HHCl_60
+2.1.48    HHCl^0
+3         HHCl_60
+3.1.48    HHCl^0
+4         HHCl_60
+4.1.48    HHCl^0
+5         HHCl_60
+5.1.48    HHCl^0
+6         HHCl_60
+6.1.48    HHCl^0
+7         HHCl_60
+7.1.48    HHCl^0
+8         HHCl_60
+8.1.48    HHCl^0
+9         HHCl_60
+9.1.48    HHCl^0
+10        HHCl_60
+10.1.48   HHCl^0
+11        HHCl_60
+11.1.48   HHCl^0
+12        HHCl_60
+12.1.48   HHCl^0
+13        HHCl_60
+13.1.48   HHCl^0
+14        HHCl_60
+14.1.48   HHCl^0
+14.4      HHCl_60
+14.4.180  HHCl^0
+EndTrack 3 #ev=31
