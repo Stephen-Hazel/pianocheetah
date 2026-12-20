@@ -1,4 +1,4 @@
-// devtyp.h - syn's controls (no need fo sounds)
+// devtyp.h - syn's controls n drum sound names (no need fo melodic sounds)
 
 class DevTyp {                         // ctls used in syn
 public:
@@ -10,6 +10,26 @@ DBG("load controls for syn");
       _nCc = 0;
       App.Path (fn, 'd');   StrAp (fn, "/device/syn/ccout.txt");
       f.DoText (fn, this, CcRec);
+
+      _dr.Ln = 0;                      // n sound.txt's drums
+      App.Path (fn, 'd');   StrAp (fn, "/device/syn/sound.txt");
+      f.DoText (fn, this, DrRec);
+   }
+
+   void DrmSnd (char *nm)
+   // turn nm into a full drum sound name - same rules as pianocheetah's
+   // DevTyp::SndID:  1st one startin with nm, else 1st in it's group, else 1st
+   { ubyt4 i;
+     TStr  g;
+      for (i = 0;  i < _dr.Ln;  i++)
+         if (! MemCm (nm, _dr [i], StrLn (nm)))
+            {StrCp (nm, _dr [i]);   return;}
+      StrCp (g, nm);
+     ColSep c (g, 3, '_');             // Drum/Grp
+      for (i = 0;  i < _dr.Ln;  i++)
+         if (! MemCm (c.Col [0], _dr [i], StrLn (c.Col [0])))
+            {StrCp (nm, _dr [i]);   return;}
+      if (_dr.Ln)  StrCp (nm, _dr [0]);
    }
 
    ubyt2 CCID (char *name)
@@ -37,5 +57,17 @@ private:
                      d->_nCc++;
       return NULL;
    }
+
+   static char *DrRec (char *buf, ubyt2 /*len*/, ubyt4 /*pos*/, void *ptr)
+   // parse a record of the sound.txt file - just keep drums
+   { DevTyp *d = (DevTyp *)ptr;
+     ColSep  ss (buf, 2);
+      if (MemCm (ss.Col [0], "Drum/", 5) || d->_dr.Full ())  return NULL;
+     ubyt4 n = d->_dr.Ins ();
+      StrCp (d->_dr [n], ss.Col [0]);
+      return NULL;
+   }
+
    CcDef _cc [128];   ubyte _nCc;
+   Arr<TStr,2048> _dr;                 // drum sounds in sound.txt order
 };

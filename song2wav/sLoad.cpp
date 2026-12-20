@@ -183,8 +183,14 @@ DBG(" set events");
       _trk [t].chn = MemCm (_trk [t].snd, "Drum/", 5) ? 0xFF : 9;
    }
   ubyte mc = 0;                        // finalize _chn n get maxchans for syn
-   for (t = 0;  t < nt;  t++)  if (_trk [t].chn != 9)
-      _trk [t].chn = (_trk [t].grp && t) ? _trk [t-1].chn : mc++;
+   for (t = 0;  t < nt;  t++)  if (_trk [t].chn != 9) {
+      if (_trk [t].grp && t && (_trk [t-1].chn != 9))
+            _trk [t].chn = _trk [t-1].chn;
+      else {
+         if (mc == 9)  mc++;           // midi chan 10 is only fer drums
+         _trk [t].chn = mc++;
+      }
+   }
 
 DBG(" sortin trks");
    for (t = 0;  t < nt;  t++)          // sort trk events
@@ -199,9 +205,22 @@ DBG(" sortin trks");
       if (*buf == '#')  _drm [e].shh = true;
       StrCp (buf, st [TB_DRM].Get (e, 1));  // sound
       if (*buf == '.')  MDrm2StG (buf, _drm [e].ctl);
+      _dvt.DrmSnd (buf);
       StrCp (_drm [e].snd, buf);
 DBG("   dmap `d ctl=`d snd=`s", e, _drm [e].ctl, buf);
    }
+// any drums played but not in DrumMap get their default sound
+   for (t = 0;  t < nt;  t++)  if (_trk [t].chn == 9)
+      for (ln = 0;  ln < _trk [t].ne;  ln++) {
+         e2 = & _trk [t].e [ln];
+         if (ECTRL (e2))  continue;
+         for (e = 0;  e < _drm.Ln;  e++)  if (_drm [e].ctl == e2->ctrl)  break;
+         if ((e < _drm.Ln) || _drm.Full ())  continue;
+         e = _drm.Ins ();
+         _drm [e].ctl = e2->ctrl;   _drm [e].shh = false;
+         MDrm2StG (buf, e2->ctrl);   _dvt.DrmSnd (buf);
+         StrCp (_drm [e].snd, buf);
+      }
 TStr t1;
 DBG("drm shh ctl snd");
 for (t = 0; t < _drm.Ln; t++)  DBG("`d/`d `b `s `s",
