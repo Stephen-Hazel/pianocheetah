@@ -278,6 +278,56 @@ SET - pick it once and leave it
    fx1 fx2 fxCh
              switching presets can click - do it in a rest.
 
+A GOOD POP REVERB  (there, but not heavy)
+fx1 = Plate, just as the preset is - short and smooth:
+   rvTime 45    about 1.3 seconds, gone before it muddies the next chord
+   rvPre  10    20 ms gap, so words and notes stay clear in front of it
+   rvDamp 65    highs cut above about 5.5 kHz, so it isn't hissy
+Leave dry at 127.  How wet it sounds is up to each track's fx1Send.
+Places to start:
+   30  -12.5 dB   lead vocal or melody
+   40  -10.0 dB   backing vocals, strings, pads
+   25  -14.1 dB   piano, guitars
+   15  -18.6 dB   drums (the whole kit)
+    0  off        bass - reverb on bass turns to mud
+Turn a send up till you just notice the reverb, then back it off a bit.
+Start lower on sampled pianos and strings - those recordings often have
+some room in them already.
+To adjust it:
+   slow ballad            rvTime 60-65, a bit under 2 seconds
+   fast, busy song        rvTime 30-35, around 1.1 seconds, or try Room
+   vocal getting buried   rvPre 15-20, 30-40 ms
+During the song, bump fx1Send up 10 or so for the chorus, or throw in just
+the last word of a line.
+
+WHAT ROOM AND THE GATES ARE FOR
+Room      sounds like it was played in a real, smallish space.  Short
+          tail, so you hear "in a room" more than "reverb".
+             drums - makes a dry kit sound like one kit in one place
+             dry guitars, organ or synths that sound pasted on
+             fast, busy songs where a plate would smear
+Big_Room  the same with more size - good for rock drums.
+The gates are a special effect, not a space:  a big burst of reverb that
+stops dead, so it's huge but leaves no mud behind.
+Gate         stays flat, then cuts.  The 80s drum sound - snare and toms.
+Gate_Decay   fades a bit before it cuts.  Softer, for when Gate is too
+             obvious.  Makes a snare fatter.
+Reverse      swells up, then cuts, like a tape played backwards.  For a
+             spooky or dreamy moment on one snare hit, word or chord.
+Tips:
+- Gates work best on short, separate hits.  On held chords or fast parts
+  the bursts run together and you lose the cutoff.
+- Fit rvTime to the song.  40 is 190 ms, and an eighth note at tempo 120
+  is 250 ms, so it's done before the next eighth.
+- Keep gates off kick and bass, or the low end gets messy.
+- All the drums share one channel, so one fx1Send, fx2Send, dry and fxCh
+  for the whole kit.  To gate just the snare or a tom, put fx2Send 100 a
+  hair before the hit and 0 an eighth note or so after it.  Anything else
+  sounding right then (a hihat) gets gated too.
+- For pop:  Plate on fx1 for everything, Gate on fx2 for just those snare
+  and tom hits.  That replaces the chorus fx2 starts with, but fxCh =
+  Chorus still puts chorus on a track.
+
 THINGS TO KNOW
 - pianocheetah shows names for fx1, fx2, fxCh, fxDest and fxParm (Hall,
   Lead, fx2, rvPre), and for an fxData the setting it changes - with
