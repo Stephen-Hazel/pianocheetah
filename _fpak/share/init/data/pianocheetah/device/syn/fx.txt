@@ -8,8 +8,10 @@
 # name  slotA  slotB  route  setting=valu ...
 #
 # name   no spaces
-# slot   - delay chorus eq exciter dist
+# slot   - delay chorus eq exciter
 #        plate room hall gate1 gate2 gate3  (reverbs - sets rvType too)
+#        dist metal buzzsaw fuzz octave  (sets dsType too, n
+#        turns dsGate off unless the line has it)
 #        only 1 of each engine per line
 # route  ser - B gets the send + A's output.  out = A + B
 #        par - A n B both get the send.       out = A + B
@@ -26,7 +28,7 @@
 #    dlTimL dlTimR dlFb  dlLvl           (delay - times in 15 ms steps)
 #    eqLoF  eqLoG  eqHiF eqHiG eqLvl     (eq - gains 64 = 0 dB)
 #    xcFrq  xcAmt  xcLvl                 (exciter)
-#    dsAmt  dsTone dsLvl                 (dist - guitar amp)
+#    dsType dsAmt  dsTone dsLvl dsGate   (dist - guitar amps n pedals)
 # engine settings not listed stay as they were.  during a song, the
 # fxDest, fxParm, fxData controls change them (see docs/fx.txt)
 #
@@ -61,3 +63,8 @@ Dist        dist   -      ser  dsAmt=80  dsTone=64 dsLvl=100
 Lead        dist   delay  ser  dsAmt=110 dsTone=80 dsLvl=100 dlTimL=24 dlTimR=25 dlFb=35 dlLvl=45
 Dist>Cho    dist   chorus ser  dsAmt=70  dsTone=64 dsLvl=100 chRate=20 chDep=25 chDly=35 chFb=0 chLvl=100
 Dist>Hall   dist   hall   ser  dsAmt=90  dsTone=70 dsLvl=100 rvSize=90 rvTime=50 rvDamp=60 rvPre=10 rvLvl=50
+Metal       metal   -      ser  dsAmt=90  dsTone=70 dsLvl=100 dsGate=95
+Metal_Lead  metal   delay  ser  dsAmt=105 dsTone=75 dsLvl=100 dsGate=60 dlTimL=24 dlTimR=25 dlFb=35 dlLvl=40
+Buzzsaw     buzzsaw -      ser  dsAmt=100 dsTone=64 dsLvl=100 dsGate=90
+Fuzz        fuzz    -      ser  dsAmt=90  dsTone=55 dsLvl=110
+Octave      octave  -      ser  dsAmt=85  dsTone=60 dsLvl=100

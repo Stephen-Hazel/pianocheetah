@@ -6,7 +6,8 @@ preset, with sounds to try it on.
 
 0_defaults plays every fx.txt preset - start there.
 The demo songs are in song/testo_fx:  one per effect, except reverb has
-6, one per reverb type.  They're laid out like testo (a rec track, a
+6 and dist has 5, one per type.  8_metal is a little metal band.  The
+rest are laid out like testo (a rec track, a
 learn track, a muted drum track).  Each has a good sound loaded and plays
 itself:  a phrase repeats every 2 bars, and every 2 bars one control
 changes.  The lyrics tell you what you're hearing:
@@ -52,7 +53,7 @@ Picking fx1 or fxCh again puts back the settings its preset lists.
 
 3. THE TOUR
 
-0_defaults  all 27 fx1 presets in fx.txt, just as they come
+0_defaults  all 32 fx1 presets in fx.txt, just as they come
    Start here.  Each one plays on a sound it suits:  2 bars plain, then
    the same 2 bars with the effect.  The lyrics say how much fx1Send, and
    what it's good for.  EQ is flat, so it sounds the same as plain - it's
@@ -132,6 +133,28 @@ go back to the preset.
    fxParm 25 dsLvl    level only
    fxChMix            clean > half > all amp  (its own control - no
                       fxDest or fxParm needed)
+
+7_dist_*    the other kinds of distortion, one song per type
+      7_dist_metal     fxCh = Metal     Guitar_ElecMuted_aria chugs
+      7_dist_buzzsaw   fxCh = Buzzsaw   Guitar_ElecClean_aria fast picking
+      7_dist_fuzz      fxCh = Fuzz      Guitar_ElecClean_aria slow riff
+      7_dist_octave    fxCh = Octave    Guitar_ElecClean_aria single notes
+   Then fxDest = 0:
+   fxParm 23 dsAmt    a little dirty > flat out
+   fxParm 24 dsTone   dark > bright
+   fxParm 27 dsGate   off > chugs stop dead.  Listen to the gaps between
+                      notes.  Easiest to hear in 7_dist_metal.
+   fxParm 25 dsLvl    level only
+
+8_metal     a band, adding one thing every 2 bars
+   Plain guitar, then Metal, then a second guitar, bass, drums, a chorus
+   with big chords, a solo and the riff again.  How it's done:
+   - 2 rhythm guitars, pan 14 and 114, the right one 10 ms late and a bit
+     softer.  That's what makes it wide.
+   - each guitar is 2 tracks:  Guitar_ElecMuted for chugs, Guitar_ElecClean
+     for open chords, all on fxCh = Metal
+   - bass on fxCh = Bass_Grit, solo on fxCh = Metal_Lead
+   - guitars are turned down with dry, not vol, so they stay dirty
 
 
 4. MOVE THEM YOURSELF
@@ -295,6 +318,10 @@ Guitar_Overdriven_aria - those samples are already distorted.
 24 dsTone   dark to bright
             Hear it:  Guitar_ElecClean_aria single notes up high.
 25 dsLvl    output level  (127 = about unity at full gain)
+26 dsType   0 amp  1 metal  2 buzzsaw  3 fuzz  4 octave
+            The presets set it.  Hear it:  the 7_dist songs.
+27 dsGate   noise gate, 0 off  (~95 tight chugs, ~60 solos)
+            Hear it:  Guitar_ElecMuted_aria chugs on fxCh Metal.
 
 CHAIN MIX  (fxChMix, its own control, not an fxParm)
             chain vs clean.  Hear it:  Bass_ElecPick_aria on fxCh
@@ -330,6 +357,11 @@ FX1 / FX2 PRESETS  (fx.txt) - what to try each on
 25 Lead         Guitar_ElecClean_aria single notes, Organ_Rock_aria
 26 Dist>Cho     Guitar_ElecClean_aria arpeggios
 27 Dist>Hall    Guitar_ElecClean_aria slow lead notes
+28 Metal        Guitar_ElecMuted_aria chugs, Bass_ElecPick_aria
+29 Metal_Lead   Guitar_ElecClean_aria solos
+30 Buzzsaw      Guitar_ElecClean_aria fast low power chords
+31 Fuzz         Guitar_ElecClean_aria slow riffs, Bass_ElecPick_aria
+32 Octave       Guitar_ElecClean_aria single notes up high
 
 INSERT CHAINS  (fx_ch.txt, fxCh)
  1 Crunch       Guitar_ElecClean_aria, Piano_Elec1_aria (grungy Rhodes)
@@ -343,3 +375,8 @@ INSERT CHAINS  (fx_ch.txt, fxCh)
  9 Chorus       Piano_Elec1_aria, Bass_Fretless_aria
 10 Flanger      Guitar_ElecClean_aria, Drum/HHat_HHCl_Std_aria
 11 Slap         Guitar_ElecClean_aria, Bass_Acoustic_aria
+12 Metal        Guitar_ElecMuted_aria chugs, Guitar_ElecClean_aria chords
+13 Metal_Lead   Guitar_ElecClean_aria solos
+14 Buzzsaw      Guitar_ElecClean_aria fast low power chords
+15 Fuzz         Guitar_ElecClean_aria slow riffs, Bass_ElecPick_aria
+16 Octave       Guitar_ElecClean_aria single notes up high

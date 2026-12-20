@@ -32,3 +32,5 @@ xcLvl
 dsAmt
 dsTone
 dsLvl
+dsType    amp,metal,buzzsaw,fuzz,octave
+dsGate

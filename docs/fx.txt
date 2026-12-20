@@ -25,7 +25,7 @@ piano.  The syn's plate is Dattorro's algorithm.
 eq         bass and treble tone controls (shelves).  Changes the sound
            instead of adding to it.
 exciter    adds new high harmonics so things sound brighter and closer.
-dist       a guitar amp:  overdrive, crunch, lead.
+dist       guitar amps and pedals:  crunch, lead, metal, fuzz.
 
 ENGINES
    reverb   plate, room, hall, gate1, gate2, gate3  (rvType picks)
@@ -41,16 +41,20 @@ Presets (fx.txt - the fx1 / fx2 control's number;  0 = off):
      5 Long_Plate   15 Gate         25 Lead
      6 Slow_Chorus  16 Gate_Decay   26 Dist>Cho
      7 Flanger      17 Reverse      27 Dist>Hall
-     8 Echo         18 EQ
-     9 Slap         19 Plate>EQ
-    10 Dly>Plate    20 Cho>EQ
+     8 Echo         18 EQ           28 Metal
+     9 Slap         19 Plate>EQ     29 Metal_Lead
+    10 Dly>Plate    20 Cho>EQ       30 Buzzsaw
+                                    31 Fuzz
+                                    32 Octave
    > series (A feeds B)  + parallel
-song/testo_fx/0_defaults plays all 27, each on a sound it suits.
+song/testo_fx/0_defaults plays all 32, each on a sound it suits.
 Insert chains (fx_ch.txt - the fxCh control's number;  0 = none):
      1 Crunch       5 Bass_Grit     9 Chorus
      2 Dist         6 EQ_Bright    10 Flanger
      3 Lead         7 EQ_Warm      11 Slap
      4 Dist>Cho>EQ  8 Exciter
+    12 Metal       13 Metal_Lead   14 Buzzsaw
+    15 Fuzz        16 Octave
 Setting names start with their engine:  rv* reverbs,  ch* chorus/flanger,
 dl* delay,  eq* eq,  xc* exciter,  ds* dist.
 
@@ -187,19 +191,39 @@ xcFrq  (20)     where the sparkle starts, 1.5 kHz at 0 to 15 kHz at 127.
 xcAmt  (21)     how much.
 xcLvl  (22)     output level.  127 is unity.
 
-DIST  (an insert - a guitar amp)
-Signal:  low cut (100 Hz, keeps it tight) > a mid hump at 720 Hz (like an
-overdrive pedal in front of an amp) > gain > two tube-style clipping
-stages with filters between them, run 8x oversampled so it doesn't fizz
-or alias > a Fender style tone stack ('59 Bassman model) > a speaker
-cabinet (low cut, 110 Hz thump, 2.4 kHz presence, steep roll off above
-5 kHz like a 4x12).
+DIST  (an insert - guitar amps and pedals)
+dsType (26)     0 amp      '59 Bassman.  Clean edge to classic rock lead.
+                1 metal    modern high gain.  Tight lows, scooped mids,
+                           3 clipping stages instead of 2, and 12 dB more
+                           gain at the same dsAmt.  Chugs and solos.
+                2 buzzsaw  Swedish death metal, like a Boss HM-2 pedal
+                           with every knob all the way up.
+                3 fuzz     Big Muff style.  Huge and woolly - doom,
+                           stoner, grunge.
+                4 octave   fuzz plus the note an octave up, like Hendrix's
+                           Octavia.  Single notes - chords get clangy.
+                Presets naming dist, metal, buzzsaw.. set this for you,
+                and turn dsGate off unless their line has it.
 dsAmt  (23)     gain, 6 dB to 60 dB.  ~30 crunch, ~80 distortion, 110+
                 lead.
 dsTone (24)     dark to bright (treble up, bass down a bit).
 dsLvl  (25)     output level.  127 is about unity at full drive.
-It's the most CPU hungry engine - about 16-30x realtime per instance
-(depends on the machine) vs 250-300x for a reverb.
+dsGate (27)     noise gate, 0 is off.  Cuts the ringing between chugs so
+                they stop dead.  It listens to the clean sound coming in
+                and shuts the amp when that's under a level, -80 dB at 1
+                to -20 dB at 127.  ~95 for tight chugs, ~60 for solos.
+                Too high and it chops the end off long notes.
+Turn an amp down with dry or dsLvl, not vol.  vol comes before the amp, so
+it changes how dirty it is and when the gate shuts.
+Signal (amp):  low cut (100 Hz, keeps it tight) > a mid hump at 720 Hz
+(like an overdrive pedal in front of an amp) > gain > two tube-style
+clipping stages with filters between them, run 8x oversampled so it
+doesn't fizz or alias > a Fender style tone stack ('59 Bassman model) > a
+speaker cabinet (low cut, 110 Hz thump, 2.4 kHz presence, steep roll off
+above 5 kHz like a 4x12).  The other types go the same way with their own
+filters and clipping, and a simple treble and bass tilt for dsTone.
+It's the most CPU hungry engine - about 13-30x realtime per instance
+(depends on the type and the machine) vs 250-300x for a reverb.
 
 REAL UNITS, AND WHAT TO VARY IN A SONG
 Each row is the setting at 0, 21, 42, 64, 85, 106, 127.  (silent = off)
@@ -241,6 +265,7 @@ Exciter
 Dist
    dsAmt     +6, +15, +24, +33, +42, +51, +60 dB
    dsTone    0, 17, 33, 50, 67, 83, 100 %
+   dsGate    off, -70, -60, -50, -40, -30, -20 dB
 All the levels and sends:  rvLvl chLvl dlLvl eqLvl xcLvl dsLvl fx1Send
 fx2Send dry fx1Lvl fx2Lvl
              silent, -15.6 dB, -9.6 dB, -6.0 dB, -3.5 dB, -1.6 dB, 0 dB
@@ -274,7 +299,7 @@ SET - pick it once and leave it
              syn jumps straight to the new value, so these can click if
              you move them while sound is ringing.  If you have to, do it
              in a rest.  Echo times usually want to fit the tempo.
-   rvDamp xcFrq xcAmt dsTone
+   rvDamp xcFrq xcAmt dsTone dsType dsGate
              tone choices - match them to the sound.
    eqLvl xcLvl dsLvl
              only a level.  Ride vol instead.
