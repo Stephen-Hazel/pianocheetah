@@ -172,11 +172,16 @@ void Song::ReCtlO ()                   // rebuild used _f.dvts' CCMaps
   TStr  s;
    for (d = 0;  d < Up.dvt.Ln;  d++)  if (Up.dvt [d].Name () [0]) {  // used?
       MemSet (Up.dvt [d].CCMap, 0, sizeof (Up.dvt [d].CCMap));
-      for (i = 3;  i < _f.ctl.Ln;  i++)     // skip tmpo,tsig,ksig
+      for (i = 0;  i < _f.ctl.Ln;  i++) {
+      // skip tmpo,tsig,ksig - by name cuz CtlClean moves em
+         if ( (! StrCm (_f.ctl [i].s, CC("Tmpo"))) ||
+              (! StrCm (_f.ctl [i].s, CC("TSig"))) ||
+              (! StrCm (_f.ctl [i].s, CC("KSig"))) )  continue;
          if (! (Up.dvt [d].CCMap [i] = Up.dvt [d].CCID (_f.ctl [i].s))) {
 Info(StrFmt (s, "DvT=`s can't do cc=`s", Up.dvt [d].Name(), _f.ctl [i].s));
 DBG (           "DvT=`s can't do cc=`s", Up.dvt [d].Name(), _f.ctl [i].s);
          }
+      }
    }
 }
 
