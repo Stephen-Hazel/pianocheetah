@@ -8,8 +8,16 @@ The demo songs are in song/testo_fx:  one per effect, except reverb has
 6, one per reverb type.  They're laid out like testo (a rec track, a
 learn track, a muted drum track).  Each has a good sound loaded and plays
 itself:  a phrase repeats every 2 bars, and every 2 bars one control
-changes.  The lyric line says which control and value.  In the reverb
-songs, the line under it says what that control does.
+changes.  The lyrics tell you what you're hearing:
+
+   Chorus  chRate = 42   2.15 Hz
+   how fast it wobbles.  VARY - speed up into a big section
+
+ - top line:  effect, setting, value, and the value in real units
+ - under it:  what it does, then VARY (worth moving during a song) or
+   SET (pick it once and leave it), and why
+
+docs/fx.txt has all the units and the whole VARY / SET list.
 
 
 1. LOAD ONE
@@ -43,6 +51,10 @@ Picking fx1 or fxCh again puts back the settings its preset lists.
 
 3. THE TOUR
 
+Every song starts with the plain sound, then the preset(s).  Then each
+setting goes thru 0 21 42 64 85 106 127.  Before the next setting starts,
+they all go back to the preset.
+
 1_reverb_*  Piano_AcousticGrand_Salamander3, short chords with gaps
    Listen to what's left after each chord stops.  One song per type:
       1_reverb_plate        fx1 = Plate
@@ -51,10 +63,8 @@ Picking fx1 or fxCh again puts back the settings its preset lists.
       1_reverb_gate         fx1 = Gate
       1_reverb_gate_decay   fx1 = Gate_Decay
       1_reverb_reverse      fx1 = Reverse
-   Each plays the plain piano, then the preset with fx1Send 75.  Then
-   fxDest = 1 (fx1), fx1Send up to 127 and dry down to 40 so the reverb
-   is easy to hear.  Each setting below goes thru 0 21 42 64 85 106 127,
-   then goes back to the preset's value before the next one starts:
+   The preset plays with fx1Send 75.  Then fxDest = 1 (fx1), fx1Send 127
+   and dry 40 so the reverb is easy to hear:
    fxParm  1 rvSize   small > big space.  On the gates, grainy > smooth.
                       (not in the plate song - plate ignores it)
    fxParm  2 rvTime   how long the tail rings, or the gate's burst lasts
@@ -66,54 +76,55 @@ Picking fx1 or fxCh again puts back the settings its preset lists.
 
 2_chorus    Piano_Elec1_aria, held chords
    fxCh = Chorus, fxDest = 0 (this track's fxCh):
-   fxParm  6 chRate   6 41 110     slow swirl > fast warble
-   fxParm  7 chDep    0 17 80      still > seasick
-   fxParm  8 chDly    5 35 120     tight > loose and doubled
-   fxParm  9 chFb     0 60 110     plain > hollow > ringing
-   fxParm 10 chLvl    20 64 127    faint > full
+   fxParm  6 chRate   slow swirl > fast warble
+   fxParm  7 chDep    still > seasick
+   fxParm  8 chDly    tight > loose and doubled
+   fxParm  9 chFb     plain > hollow > ringing
+   fxParm 10 chLvl    none > full
 
 3_flanger   Ensemble_SynStrs1_aria, one long chord
    Same settings as chorus, but with a very short chDly.
    fxCh = Flanger, fxDest = 0:
-   fxParm  9 chFb     0 60 110     gentle > jet plane
-   fxParm  6 chRate   1 10 50      slow > fast sweep
-   fxParm  7 chDep    5 20 70      narrow > wide sweep
-   fxParm  8 chDly    0 15 50      flanger turns into chorus
+   fxParm  9 chFb     gentle > jet plane
+   fxParm  6 chRate   slow > fast sweep
+   fxParm  7 chDep    narrow > wide sweep
+   fxParm  8 chDly    flanger turns into chorus
+   fxParm 10 chLvl    none > full
 
 4_delay     Guitar_ElecClean_aria, 3 quick notes then rest
    fx1       Slap, Echo  (with fx1Send 75)
    Then fx1 = Echo, fxDest = 1:
-   fxParm 11 dlTimL   5 20 50      left echo:  75, 300, 750 ms
-   fxParm 12 dlTimR   5 30 60      right echo:  75, 450, 900 ms
-   fxParm 13 dlFb     0 50 110     one echo > lots of repeats
-   fxParm 14 dlLvl    20 70 127    faint > loud
+   fxParm 11 dlTimL   left echo:  0 to 1905 ms
+   fxParm 12 dlTimR   right echo:  0 to 1905 ms
+   fxParm 13 dlFb     one echo > lots of repeats
+   fxParm 14 dlLvl    none > loud
 
 5_eq        Piano_AcousticGrand_aria, low to high arpeggio
    fxCh      EQ_Bright, EQ_Warm
    Then fxDest = 0:
-   fxParm 16 eqLoG    0 64 127     bass cut, flat, bass boost
-   fxParm 15 eqLoF    20 70 127    how far up the bass boost reaches
-   fxParm 18 eqHiG    0 64 127     treble cut, flat, treble boost
-   fxParm 17 eqHiF    0 50 110     where the treble boost starts
-   fxParm 19 eqLvl    40 127       level only, the tone stays the same
+   fxParm 16 eqLoG    bass cut > flat > bass boost
+   fxParm 15 eqLoF    how far up the bass boost reaches (eqLoG at 120)
+   fxParm 18 eqHiG    treble cut > flat > treble boost
+   fxParm 17 eqHiF    where the treble boost starts (eqHiG at 120)
+   fxParm 19 eqLvl    level only, the tone stays the same
    (eqLoF and eqHiF only do something when their gain isn't 64)
 
 6_exciter   Guitar_NylonStr_aria, the same arpeggio
    fxCh = Exciter, fxDest = 0:
-   fxParm 21 xcAmt    0 60 127     off > sparkle > harsh
-   fxParm 20 xcFrq    0 40 110     edgy > airy  (with xcAmt at 110)
-   fxParm 22 xcLvl    50 127       level only
+   fxParm 21 xcAmt    off > sparkle > harsh
+   fxParm 20 xcFrq    edgy > airy  (with xcAmt at 110)
+   fxParm 22 xcLvl    level only
 
 7_dist      Guitar_ElecClean_aria, power chords and a riff
    fxCh      Crunch, Dist, Lead
    Then fxCh = Dist, fxDest = 0:
-   fxParm 23 dsAmt    5 35 80 120  barely dirty > crunch > lead.  One
-                      chord in the riff is played soft:  at low dsAmt
-                      it cleans up, at high dsAmt it doesn't.
-   fxParm 24 dsTone   0 64 127     dark > bright
-   fxParm 25 dsLvl    40 100       level only
-   fxChMix            0 64 127     clean, half, all amp  (its own
-                      control - no fxDest or fxParm needed)
+   fxParm 23 dsAmt    barely dirty > crunch > lead.  One chord in the
+                      riff is played soft:  at low dsAmt it cleans up, at
+                      high dsAmt it doesn't.
+   fxParm 24 dsTone   dark > bright
+   fxParm 25 dsLvl    level only
+   fxChMix            clean > half > all amp  (its own control - no
+                      fxDest or fxParm needed)
 
 
 4. MOVE THEM YOURSELF

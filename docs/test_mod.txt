@@ -7,7 +7,14 @@ and envelope, with sounds to try them on, and how to build your own.
 There are 11 demo songs in song/testo_mod, laid out like testo (a rec
 track, a learn track, a muted drum track).  Each has a good sound loaded
 and plays itself:  a phrase repeats every 2 bars, and every 2 bars
-something changes.  The lyric line says which control and value.
+something changes.  The lyrics tell you what you're hearing:
+
+   Filter  fCut = 64   1.3 kHz
+   how bright it is - cuts highs above this.  VARY - the most useful ..
+
+ - top line:  effect, control, value, and the value in real units
+ - under it:  what it does, then VARY (worth moving during a song) or
+   SET (pick it once and leave it), and why
 
 
 1. LOAD ONE
@@ -36,7 +43,7 @@ end of the track's name after a [     for example   demo [vibr.1.2
    .0.1 means no depth control, and x1 is the speed
 
 
-3. THE TOUR
+3. THE TOUR   (7 steps = 0 21 42 64 85 106 127)
 
 01_bend     SynLead_Square_aria, one held note
    pBnd      64 is no bend.  Up to 127 and back, then down to 0
@@ -45,42 +52,43 @@ end of the track's name after a [     for example   demo [vibr.1.2
              (pStp = 2 is hard to hear.  That's normal)
 
 02_glide    SynLead_Square_aria, a line with wide jumps
-   glide     0 127          off, on
-   glRate    10 60 127      quick > slow slide
+   glide     0              off, then on (127) for the rest
+   glRate    7 steps        quick > slow slide
    glFrom    52 62 66       each note starts an octave below, a whole
                             step below, a whole step above  (64 = from
                             the last note)
    pStp      1              the slide becomes a chromatic run
 
 03_filter   SynLead_Sawtooth_aria, a held chord
-   fCut      127 80 45      open > mellow > dull, then a sweep down to
+   fCut      127 down to 0  open > mellow > dull, then a sweep down to
                             20 and back
-   fRes      20 45          nasal > whistles, then 30 with the sweep
+   fRes      7 steps        none > nasal > whistles, then 30 with the
+                            sweep
    vCut      0 127          plays soft, medium, hard.  Off:  only the
                             volume changes.  On:  soft is darker too
 
 04_level    Piano_AcousticGrand_Salamander3, an arpeggio then a rest
-   vol       90 50 115
-   pan       0 64 127       left, center, right
+   vol       7 steps        silent > full
+   pan       7 steps        left > center > right
    hold      0 127          pedal up, down.  Down, it rings on
 
 05_vibr     Reed_Clarinet_aria, one held note        [vibr.1.2
-   x1        0 50 127       vibrato depth, then it fades in
-   x2        127 64 30      speed:  2, 4, 8 wobbles a second
+   x1        7 steps        vibrato depth, then it fades in
+   x2        127 down to 0  speed.  At 0 it's a buzz
 
 06_wow      SynLead_Sawtooth_aria, a held chord      [wow.1.2
-   x1        127 90 50      how far the filter opens
-   x2        127 64 30      speed
+   x1        7 steps        how far the filter opens
+   x2        127 down to 0  speed
 
 07_trem     Piano_Elec1_aria, a held chord           [trem.0.1
-   x1        127 64 32      speed, then it speeds up by itself
+   x1        127 down to 0  speed, then it speeds up by itself
 
 08_pano     Organ_Drawbar_aria, a held chord         [pano.1.2
-   x1        0 60 127       how wide it swings left - right
-   x2        127 64 30      speed
+   x1        7 steps        how wide it swings left - right
+   x2        127 down to 0  speed
 
 09_scoop    Reed_SaxAlto_aria, a short line          [scoop.0.1
-   x1        127 64 0       how long the scoop up takes.  It's quick
+   x1        127 down to 0  how long the scoop up takes.  It's quick
                             even at 127 - listen to the very start of
                             each note
 
@@ -94,6 +102,43 @@ end of the track's name after a [     for example   demo [vibr.1.2
    panran       ChromPerc_MusicBox_aria  every note somewhere else
    nop|phaser   Piano_Elec1_aria         two voices, slightly apart:
                                          thicker and louder
+
+
+3b. REAL UNITS, AND WHAT TO VARY IN A SONG
+
+Each row is the control at 0, 21, 42, 64, 85, 106, 127.
+
+   fCut      82 Hz, 204 Hz, 506 Hz, 1.3 kHz, 3.2 kHz, 8.0 kHz, 19.9 kHz
+   fRes      none, +16 dB, +32 dB, +35 dB, +35 dB, +35 dB, +35 dB
+   vol       silent, -15.6 dB, -9.6 dB, -6.0 dB, -3.5 dB, -1.6 dB, 0 dB
+   pan       100% left, 68% left, 35% left, center, 33% right, 67% right,
+             100% right
+   glRate    27, 139, 251, 368, 480, 592, 704 ms
+   vibr x1   0, 3, 7, 10, 13, 17, 20  cents each way
+   x speed   64, 11, 5.8, 4, 3, 2.5, 2  wobbles a second at tempo 120
+             (vibr wow pano trem - they follow the tempo)
+   scoop x1  4, 23, 43, 62, 82, 102, 125 ms  at tempo 120
+fRes is the size of the peak at the cutoff.  It tops out near 46.
+pBnd is 64 = none, 0 and 127 = pBnR semitones down and up.
+pBnR and glFrom are in semitones.  glFrom is from 64, so 52 = 12 below.
+
+VARY - worth moving during a song
+   fCut      the most useful sweep there is.  Open it up to build.
+   vol       always - swells and fades.
+   pBnd      it's made for it.
+   hold      with every chord change.
+   vibr x1   fade it in on long notes, like a real player.
+   fRes      add some to a fCut sweep.
+   x speed   speed vibr, wow, pano or trem up to build.
+   wow x1    open it up to build.
+   pano x1   widen it for a big section.
+   pan       now and then, for a slow drift.
+   glide     on for a slide or two, then off.
+
+SET - pick it once per part and leave it
+   pBnR pStp glRate glFrom vCut, and scoop's x1
+   the envelopes themselves:  they're on the track's name, so they can't
+   change during a song.  Use 2 tracks for that.
 
 
 4. MOVE THEM YOURSELF
