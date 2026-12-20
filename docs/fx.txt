@@ -26,6 +26,9 @@ eq         bass and treble tone controls (shelves).  Changes the sound
            instead of adding to it.
 exciter    adds new high harmonics so things sound brighter and closer.
 dist       guitar amps and pedals:  crunch, lead, metal, fuzz.
+comp       compressor.  Evens out loud and soft.
+phaser     70s swirl, like an MXR Phase 90.
+wah        auto wah.  Opens up the harder you play.
 
 ENGINES
    reverb   plate, room, hall, gate1, gate2, gate3  (rvType picks)
@@ -46,17 +49,23 @@ Presets (fx.txt - the fx1 / fx2 control's number;  0 = off):
     10 Dly>Plate    20 Cho>EQ       30 Buzzsaw
                                     31 Fuzz
                                     32 Octave
+                                    33 Comp
+                                    34 Phaser
+                                    35 Auto_Wah
    > series (A feeds B)  + parallel
-song/testo_fx/0_defaults plays all 32, each on a sound it suits.
+song/testo_fx/0_defaults plays all 35, each on a sound it suits.
 Insert chains (fx_ch.txt - the fxCh control's number;  0 = none):
      1 Crunch       5 Bass_Grit     9 Chorus
      2 Dist         6 EQ_Bright    10 Flanger
      3 Lead         7 EQ_Warm      11 Slap
      4 Dist>Cho>EQ  8 Exciter
     12 Metal       13 Metal_Lead   14 Buzzsaw
-    15 Fuzz        16 Octave
+    15 Fuzz        16 Octave       17 Comp
+    18 Snap        19 Phaser       20 Auto_Wah
+    21 Funk        22 Pha>Crunch
 Setting names start with their engine:  rv* reverbs,  ch* chorus/flanger,
-dl* delay,  eq* eq,  xc* exciter,  ds* dist.
+dl* delay,  eq* eq,  xc* exciter,  ds* dist,  cp* comp,  ph* phaser,
+wa* wah.
 
 HOW IT FITS TOGETHER
 The syn has two effect processors, fx1 and fx2, a bit like the Peavey DPM
@@ -115,7 +124,7 @@ Route - only from the fx.txt line, no control changes it:
 
 INSERT CHAINS (fx_ch.txt)
 - Up to 3 slots, always in series - each gets the one before's output.
-- eq, exciter, dist change the sound:  slot out = their output.
+- eq, exciter, dist, comp, wah change the sound:  slot out = their output.
 - delay, chorus, reverbs add to it:  slot out = their input + output.
   So Lead (dist > delay) is the amp plus its echoes.
 - One of each engine per chain (and per fx.txt line).
@@ -355,6 +364,62 @@ Tips:
 - For pop:  Plate on fx1 for everything, Gate on fx2 for just those snare
   and tom hits.  That replaces the chorus fx2 starts with, but fxCh =
   Chorus still puts chorus on a track.
+
+COMP, PHASER AND WAH
+COMP  (an insert)
+Turns down what's over a level, 4 to 1, then turns it all up so the soft
+parts come up too.  Peaks at -14 dB come out where they went in.
+cpAmt  (28)     how much:  it grabs over 0 dB at 0, -40 dB at 127.
+cpAtk  (29)     how soon it grabs.  Slow lets the pick snap through (and
+                makes loud peaks, so watch the level).
+cpRel  (30)     how soon it lets go.  Fast pumps more.
+cpLvl  (31)     output level.
+   Comp evens out strums.  Snap grabs late, for country and funk.
+
+PHASER  (adds to the sound, like chorus)
+Two notches sweep up and down through the sound, left and right a bit
+apart.  On a send use fx1Send 90 and dry 127, so the notches go deepest.
+phRate (32)     how fast it swirls.
+phDep  (33)     how far, octaves up and down from the middle.
+phFb   (34)     sharper and more like a vowel.
+phLvl  (35)     how much.  127 is the full effect.
+   Pha>Crunch is a phaser into an amp, like early Van Halen.
+
+WAH  (an insert)
+A filter that opens up to 3 octaves as you play harder.
+waSens (36)     how easily it opens.  Up if it barely moves, down if it's
+                always open.
+waFrq  (37)     where it rests when you play soft.
+waRes  (38)     how sharp and quacky.
+waRel  (39)     how fast it closes after a note.
+waLvl  (40)     output level.
+   It needs loud and soft notes to work with, so put a comp after it, not
+   before.  Funk (wah > comp) does that.  vol comes before it, so vol
+   changes how much it opens.
+
+In real units, at 0, 21, 42, 64, 85, 106, 127:
+   cpAmt     0, -7, -13, -20, -27, -33, -40 dB
+   cpAtk     0.1, 0.3, 1, 3.2, 10, 32, 100 ms
+   cpRel     20, 38, 73, 144, 274, 524, 1000 ms
+   phRate    0.05, 0.12, 0.29, 0.72, 1.73, 4.2, 10 Hz
+   phDep     0, 0.3, 0.7, 1, 1.3, 1.7, 2 octaves
+   phFb      0, 13, 26, 40, 54, 67, 80 %
+   waSens    off, +6, +12, +18, +24, +30, +36 dB
+   waFrq     150, 196, 255, 338, 440, 575, 750 Hz
+   waRes     Q of 1, 1.5, 2.1, 3.2, 4.7, 6.8, 10
+   waRel     30, 52, 89, 157, 270, 465, 800 ms
+VARY   phRate (speed up to build), phDep, phFb, phLvl, and waFrq now and
+       then for a slow sweep
+SET    all the cp ones, waSens, waRes, waRel, waLvl
+
+RHYTHM GUITAR
+   wide       play it on 2 tracks, pan 14 and 114, one 10 ms late
+   chugs      Guitar_ElecMuted on fxCh Metal
+   funk       Guitar_ElecClean on Funk, or Snap
+   clean pop  Guitar_ElecClean on Comp, or Chorus
+   70s        Phaser, or Pha>Crunch
+   surf       the trem envelope plus some Plate
+   rockabilly Slap
 
 THINGS TO KNOW
 - pianocheetah shows names for fx1, fx2, fxCh, fxDest and fxParm (Hall,

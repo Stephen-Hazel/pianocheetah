@@ -34,3 +34,16 @@ dsTone
 dsLvl
 dsType    amp,metal,buzzsaw,fuzz,octave
 dsGate
+cpAmt
+cpAtk
+cpRel
+cpLvl
+phRate
+phDep
+phFb
+phLvl
+waSens
+waFrq
+waRes
+waRel
+waLvl

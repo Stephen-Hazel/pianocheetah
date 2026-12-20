@@ -53,7 +53,7 @@ Picking fx1 or fxCh again puts back the settings its preset lists.
 
 3. THE TOUR
 
-0_defaults  all 32 fx1 presets in fx.txt, just as they come
+0_defaults  all 35 fx1 presets in fx.txt, just as they come
    Start here.  Each one plays on a sound it suits:  2 bars plain, then
    the same 2 bars with the effect.  The lyrics say how much fx1Send, and
    what it's good for.  EQ is flat, so it sounds the same as plain - it's
@@ -155,6 +155,31 @@ go back to the preset.
      for open chords, all on fxCh = Metal
    - bass on fxCh = Bass_Grit, solo on fxCh = Metal_Lead
    - guitars are turned down with dry, not vol, so they stay dirty
+
+9_comp      Guitar_ElecClean_aria, hard and soft strums
+   fxCh      Comp, Snap
+   Then fxCh = Comp, fxDest = 0:
+   fxParm 28 cpAmt    uneven > even
+   fxParm 29 cpAtk    flat > snappy
+   fxParm 30 cpRel    pumping > smooth
+   fxParm 31 cpLvl    level only
+
+9_phaser    Guitar_ElecClean_aria, held chords
+   fxCh      Phaser, Pha>Crunch
+   Then fxCh = Phaser, fxDest = 0:
+   fxParm 32 phRate   slow swirl > fast warble
+   fxParm 33 phDep    still > wide sweep
+   fxParm 34 phFb     gentle > sharp, like a vowel
+   fxParm 35 phLvl    none > full
+
+9_auto_wah  Guitar_ElecClean_aria, funk 16ths, some hard, some soft
+   fxCh      Auto_Wah, Funk
+   Then fxCh = Auto_Wah, fxDest = 0:
+   fxParm 36 waSens   shut > opens on hard notes > always open
+   fxParm 37 waFrq    low > high
+   fxParm 38 waRes    smooth > quacky
+   fxParm 39 waRel    tight > slow
+   fxParm 40 waLvl    none > full
 
 
 4. MOVE THEM YOURSELF
@@ -323,6 +348,21 @@ Guitar_Overdriven_aria - those samples are already distorted.
 27 dsGate   noise gate, 0 off  (~95 tight chugs, ~60 solos)
             Hear it:  Guitar_ElecMuted_aria chugs on fxCh Metal.
 
+COMP, PHASER, WAH  (hear them in the 9_ songs)
+28 cpAmt    how much it evens out
+29 cpAtk    how soon it grabs  (0.1 - 100 ms)
+30 cpRel    how soon it lets go  (20 ms - 1 second)
+31 cpLvl    output level
+32 phRate   swirl speed  (0.05 - 10 Hz)
+33 phDep    how far it sweeps
+34 phFb     how sharp
+35 phLvl    how much
+36 waSens   how easily it opens
+37 waFrq    where it rests  (150 - 750 Hz)
+38 waRes    how quacky
+39 waRel    how fast it closes  (30 - 800 ms)
+40 waLvl    output level
+
 CHAIN MIX  (fxChMix, its own control, not an fxParm)
             chain vs clean.  Hear it:  Bass_ElecPick_aria on fxCh
             Bass_Grit (64 = half).  Grit on top while the low end stays
@@ -362,6 +402,9 @@ FX1 / FX2 PRESETS  (fx.txt) - what to try each on
 30 Buzzsaw      Guitar_ElecClean_aria fast low power chords
 31 Fuzz         Guitar_ElecClean_aria slow riffs, Bass_ElecPick_aria
 32 Octave       Guitar_ElecClean_aria single notes up high
+33 Comp         Guitar_ElecClean_aria strums, Bass_ElecFinger_aria
+34 Phaser       Guitar_ElecClean_aria chords, Piano_Elec1_aria
+35 Auto_Wah     Guitar_ElecClean_aria funk, Piano_Clavinet_aria
 
 INSERT CHAINS  (fx_ch.txt, fxCh)
  1 Crunch       Guitar_ElecClean_aria, Piano_Elec1_aria (grungy Rhodes)
@@ -380,3 +423,9 @@ INSERT CHAINS  (fx_ch.txt, fxCh)
 14 Buzzsaw      Guitar_ElecClean_aria fast low power chords
 15 Fuzz         Guitar_ElecClean_aria slow riffs, Bass_ElecPick_aria
 16 Octave       Guitar_ElecClean_aria single notes up high
+17 Comp         Guitar_ElecClean_aria strums, Bass_ElecFinger_aria
+18 Snap         Guitar_ElecClean_aria picking, Bass_Slap1_aria
+19 Phaser       Guitar_ElecClean_aria chords, Piano_Elec1_aria
+20 Auto_Wah     Guitar_ElecClean_aria funk, Piano_Clavinet_aria
+21 Funk         Guitar_ElecClean_aria funk, Bass_Slap1_aria
+22 Pha>Crunch   Guitar_ElecClean_aria power chords

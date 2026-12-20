@@ -12,10 +12,12 @@
 #        plate room hall gate1 gate2 gate3  (reverbs - sets rvType too)
 #        dist metal buzzsaw fuzz octave  (sets dsType too, n
 #        turns dsGate off unless the line has it)
+#        comp phaser wah
 #        only 1 of each engine per line.  use - fer empty slots
 # slots are always in series - each gets the one before's output:
-#    eq, exciter, dist ("inserts") change the sound:  out = their out
-#    delay, chorus, reverbs add to it:  out = their in + their out
+#    eq, exciter, dist, comp, wah ("inserts") change the sound:
+#    out = their out
+#    delay, chorus, phaser, reverbs add to it:  out = their in + their out
 #    (so dist then delay is the amp plus its echoes)
 # settings are 0-127:
 #    fxChMix                             (chain vs clean - 127 = all
@@ -28,6 +30,9 @@
 #    eqLoF  eqLoG  eqHiF eqHiG eqLvl     (eq - gains 64 = 0 dB)
 #    xcFrq  xcAmt  xcLvl                 (exciter)
 #    dsType dsAmt  dsTone dsLvl dsGate   (dist - guitar amps n pedals)
+#    cpAmt  cpAtk  cpRel cpLvl           (comp - compressor)
+#    phRate phDep  phFb  phLvl           (phaser)
+#    waSens waFrq  waRes waRel waLvl     (wah - auto wah)
 # engine settings not listed stay as they were.  during a song, the
 # fxDest (0), fxParm, fxData controls change them (see docs/fx.txt)
 #
@@ -47,3 +52,9 @@ Metal_Lead  metal   delay  -    dsAmt=105 dsTone=75 dsLvl=100 dsGate=60 dlTimL=2
 Buzzsaw     buzzsaw -      -    dsAmt=100 dsTone=64 dsLvl=100 dsGate=90
 Fuzz        fuzz    -      -    dsAmt=90  dsTone=55 dsLvl=110
 Octave      octave  -      -    dsAmt=85  dsTone=60 dsLvl=100
+Comp        comp    -      -    cpAmt=70  cpAtk=60 cpRel=60 cpLvl=127
+Snap        comp    -      -    cpAmt=90  cpAtk=90 cpRel=50 cpLvl=110
+Phaser      phaser  -      -    phRate=50 phDep=90 phFb=40 phLvl=127
+Auto_Wah    wah     -      -    waSens=70 waFrq=42 waRes=75 waRel=50 waLvl=110
+Funk        wah     comp   -    waSens=70 waFrq=42 waRes=75 waRel=50 waLvl=110 cpAmt=70 cpAtk=80 cpRel=50 cpLvl=120
+Pha>Crunch  phaser  dist   -    phRate=45 phDep=90 phFb=30 phLvl=127 dsAmt=45 dsTone=70 dsLvl=110
