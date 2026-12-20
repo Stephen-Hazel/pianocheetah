@@ -29,6 +29,7 @@ dist       guitar amps and pedals:  crunch, lead, metal, fuzz.
 comp       compressor.  Evens out loud and soft.
 phaser     70s swirl, like an MXR Phase 90.
 wah        auto wah.  Opens up the harder you play.
+crush      bitcrush.  Old game console or cheap sampler, on purpose.
 
 ENGINES
    reverb   plate, room, hall, gate1, gate2, gate3  (rvType picks)
@@ -52,8 +53,9 @@ Presets (fx.txt - the fx1 / fx2 control's number;  0 = off):
                                     33 Comp
                                     34 Phaser
                                     35 Auto_Wah
+                                    36 Crush
    > series (A feeds B)  + parallel
-song/testo_fx/0_defaults plays all 35, each on a sound it suits.
+song/testo_fx/0_defaults plays all 36, each on a sound it suits.
 Insert chains (fx_ch.txt - the fxCh control's number;  0 = none):
      1 Crunch       5 Bass_Grit     9 Chorus
      2 Dist         6 EQ_Bright    10 Flanger
@@ -62,10 +64,11 @@ Insert chains (fx_ch.txt - the fxCh control's number;  0 = none):
     12 Metal       13 Metal_Lead   14 Buzzsaw
     15 Fuzz        16 Octave       17 Comp
     18 Snap        19 Phaser       20 Auto_Wah
-    21 Funk        22 Pha>Crunch
+    21 Funk        22 Pha>Crunch   23 Crush
+    24 Lo_Fi       25 Game
 Setting names start with their engine:  rv* reverbs,  ch* chorus/flanger,
 dl* delay,  eq* eq,  xc* exciter,  ds* dist,  cp* comp,  ph* phaser,
-wa* wah.
+wa* wah,  bc* crush.
 
 HOW IT FITS TOGETHER
 The syn has two effect processors, fx1 and fx2, a bit like the Peavey DPM
@@ -124,7 +127,8 @@ Route - only from the fx.txt line, no control changes it:
 
 INSERT CHAINS (fx_ch.txt)
 - Up to 3 slots, always in series - each gets the one before's output.
-- eq, exciter, dist, comp, wah change the sound:  slot out = their output.
+- eq, exciter, dist, comp, wah, crush change the sound:
+  slot out = their output.
 - delay, chorus, reverbs add to it:  slot out = their input + output.
   So Lead (dist > delay) is the amp plus its echoes.
 - One of each engine per chain (and per fx.txt line).
@@ -397,6 +401,17 @@ waLvl  (40)     output level.
    before.  Funk (wah > comp) does that.  vol comes before it, so vol
    changes how much it opens.
 
+CRUSH  (an insert)
+Makes the sound worse on purpose.  Great on drums, synths and bass.
+bcAmt  (41)     fewer volume steps, 16 bits at 0 down to 3 at 127.  Adds
+                grit, and quiet tails sputter out.
+bcRate (42)     lower sample rate, 48 kHz at 0 down to 1 kHz at 127.  Adds
+                metallic tones that aren't in tune with the note.
+bcLvl  (43)     output level.
+   Crush is 6 bits at 8 kHz, Lo_Fi 10 bits at 15 kHz and a bit warmer,
+   Game 4 bits at 11 kHz.  With both at 0 it's clean.
+   vol comes before it, so a quieter track gets crushed harder.
+
 In real units, at 0, 21, 42, 64, 85, 106, 127:
    cpAmt     0, -7, -13, -20, -27, -33, -40 dB
    cpAtk     0.1, 0.3, 1, 3.2, 10, 32, 100 ms
@@ -408,9 +423,12 @@ In real units, at 0, 21, 42, 64, 85, 106, 127:
    waFrq     150, 196, 255, 338, 440, 575, 750 Hz
    waRes     Q of 1, 1.5, 2.1, 3.2, 4.7, 6.8, 10
    waRel     30, 52, 89, 157, 270, 465, 800 ms
+   bcAmt     16, 14, 12, 9, 7, 5, 3 bits
+   bcRate    48, 25, 13, 6.8, 3.6, 1.9, 1 kHz
 VARY   phRate (speed up to build), phDep, phFb, phLvl, and waFrq now and
-       then for a slow sweep
-SET    all the cp ones, waSens, waRes, waRel, waLvl
+       then for a slow sweep.  bcAmt and bcRate - sweep up to build, then
+       drop it.
+SET    all the cp ones, waSens, waRes, waRel, waLvl, bcLvl
 
 RHYTHM GUITAR
    wide       play it on 2 tracks, pan 14 and 114, one 10 ms late

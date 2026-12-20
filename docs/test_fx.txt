@@ -53,7 +53,7 @@ Picking fx1 or fxCh again puts back the settings its preset lists.
 
 3. THE TOUR
 
-0_defaults  all 35 fx1 presets in fx.txt, just as they come
+0_defaults  all 36 fx1 presets in fx.txt, just as they come
    Start here.  Each one plays on a sound it suits:  2 bars plain, then
    the same 2 bars with the effect.  The lyrics say how much fx1Send, and
    what it's good for.  EQ is flat, so it sounds the same as plain - it's
@@ -180,6 +180,13 @@ go back to the preset.
    fxParm 38 waRes    smooth > quacky
    fxParm 39 waRel    tight > slow
    fxParm 40 waLvl    none > full
+
+9_crush     a drum beat and Bass_Syn1_aria (the drums aren't muted here)
+   fxCh      Crush, Lo_Fi, Game
+   Then fxCh = Crush, fxDest = 0:
+   fxParm 41 bcAmt    clean > gritty > sputtering  (with bcRate at 0)
+   fxParm 42 bcRate   clean > metallic > robot  (with bcAmt at 0)
+   fxParm 43 bcLvl    level only
 
 
 4. MOVE THEM YOURSELF
@@ -348,7 +355,7 @@ Guitar_Overdriven_aria - those samples are already distorted.
 27 dsGate   noise gate, 0 off  (~95 tight chugs, ~60 solos)
             Hear it:  Guitar_ElecMuted_aria chugs on fxCh Metal.
 
-COMP, PHASER, WAH  (hear them in the 9_ songs)
+COMP, PHASER, WAH, CRUSH  (hear them in the 9_ songs)
 28 cpAmt    how much it evens out
 29 cpAtk    how soon it grabs  (0.1 - 100 ms)
 30 cpRel    how soon it lets go  (20 ms - 1 second)
@@ -362,6 +369,9 @@ COMP, PHASER, WAH  (hear them in the 9_ songs)
 38 waRes    how quacky
 39 waRel    how fast it closes  (30 - 800 ms)
 40 waLvl    output level
+41 bcAmt    fewer bits  (16 - 3)
+42 bcRate   lower sample rate  (48 - 1 kHz)
+43 bcLvl    output level
 
 CHAIN MIX  (fxChMix, its own control, not an fxParm)
             chain vs clean.  Hear it:  Bass_ElecPick_aria on fxCh
@@ -405,6 +415,7 @@ FX1 / FX2 PRESETS  (fx.txt) - what to try each on
 33 Comp         Guitar_ElecClean_aria strums, Bass_ElecFinger_aria
 34 Phaser       Guitar_ElecClean_aria chords, Piano_Elec1_aria
 35 Auto_Wah     Guitar_ElecClean_aria funk, Piano_Clavinet_aria
+36 Crush        Drum kit grooves, SynLead_Square_aria
 
 INSERT CHAINS  (fx_ch.txt, fxCh)
  1 Crunch       Guitar_ElecClean_aria, Piano_Elec1_aria (grungy Rhodes)
@@ -429,3 +440,6 @@ INSERT CHAINS  (fx_ch.txt, fxCh)
 20 Auto_Wah     Guitar_ElecClean_aria funk, Piano_Clavinet_aria
 21 Funk         Guitar_ElecClean_aria funk, Bass_Slap1_aria
 22 Pha>Crunch   Guitar_ElecClean_aria power chords
+23 Crush        Drum kit grooves, Bass_Syn1_aria
+24 Lo_Fi        Drum kit grooves, Piano_Elec1_aria
+25 Game         SynLead_Square_aria, Bass_Syn1_aria

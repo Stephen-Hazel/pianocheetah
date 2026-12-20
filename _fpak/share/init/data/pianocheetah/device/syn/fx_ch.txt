@@ -12,10 +12,10 @@
 #        plate room hall gate1 gate2 gate3  (reverbs - sets rvType too)
 #        dist metal buzzsaw fuzz octave  (sets dsType too, n
 #        turns dsGate off unless the line has it)
-#        comp phaser wah
+#        comp phaser wah crush
 #        only 1 of each engine per line.  use - fer empty slots
 # slots are always in series - each gets the one before's output:
-#    eq, exciter, dist, comp, wah ("inserts") change the sound:
+#    eq, exciter, dist, comp, wah, crush ("inserts") change the sound:
 #    out = their out
 #    delay, chorus, phaser, reverbs add to it:  out = their in + their out
 #    (so dist then delay is the amp plus its echoes)
@@ -33,6 +33,7 @@
 #    cpAmt  cpAtk  cpRel cpLvl           (comp - compressor)
 #    phRate phDep  phFb  phLvl           (phaser)
 #    waSens waFrq  waRes waRel waLvl     (wah - auto wah)
+#    bcAmt  bcRate bcLvl                (crush - bitcrush)
 # engine settings not listed stay as they were.  during a song, the
 # fxDest (0), fxParm, fxData controls change them (see docs/fx.txt)
 #
@@ -58,3 +59,6 @@ Phaser      phaser  -      -    phRate=50 phDep=90 phFb=40 phLvl=127
 Auto_Wah    wah     -      -    waSens=70 waFrq=42 waRes=75 waRel=50 waLvl=110
 Funk        wah     comp   -    waSens=70 waFrq=42 waRes=75 waRel=50 waLvl=110 cpAmt=70 cpAtk=80 cpRel=50 cpLvl=120
 Pha>Crunch  phaser  dist   -    phRate=45 phDep=90 phFb=30 phLvl=127 dsAmt=45 dsTone=70 dsLvl=110
+Crush       crush   -      -    bcAmt=98  bcRate=59 bcLvl=127
+Lo_Fi       crush   eq     -    bcAmt=59  bcRate=39 bcLvl=127 eqLoF=64  eqLoG=72  eqHiF=40 eqHiG=52 eqLvl=127
+Game        crush   -      -    bcAmt=117 bcRate=48 bcLvl=120

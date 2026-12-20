@@ -47,3 +47,6 @@ waFrq
 waRes
 waRel
 waLvl
+bcAmt
+bcRate
+bcLvl

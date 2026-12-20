@@ -12,12 +12,12 @@
 #        plate room hall gate1 gate2 gate3  (reverbs - sets rvType too)
 #        dist metal buzzsaw fuzz octave  (sets dsType too, n
 #        turns dsGate off unless the line has it)
-#        comp phaser wah
+#        comp phaser wah crush
 #        only 1 of each engine per line
 # route  ser - B gets the send + A's output.  out = A + B
 #        par - A n B both get the send.       out = A + B
-#        eq, exciter, dist, comp, wah are "inserts" - they change the
-#        sound instead of addin to it.
+#        eq, exciter, dist, comp, wah, crush are "inserts" - they change
+#        the sound instead of addin to it.
 #        ser with an insert is a chain:  B gets just A's
 #        output.  out = B if B's an insert, else A + B
 #        route only comes from here - no control changes it
@@ -34,6 +34,7 @@
 #    cpAmt  cpAtk  cpRel cpLvl           (comp - compressor)
 #    phRate phDep  phFb  phLvl           (phaser)
 #    waSens waFrq  waRes waRel waLvl     (wah - auto wah)
+#    bcAmt  bcRate bcLvl                (crush - bitcrush)
 # engine settings not listed stay as they were.  during a song, the
 # fxDest, fxParm, fxData controls change them (see docs/fx.txt)
 #
@@ -76,3 +77,4 @@ Octave      octave  -      ser  dsAmt=85  dsTone=60 dsLvl=100
 Comp        comp    -      ser  cpAmt=70  cpAtk=60 cpRel=60 cpLvl=127
 Phaser      phaser  -      ser  phRate=50 phDep=90 phFb=40 phLvl=127
 Auto_Wah    wah     -      ser  waSens=70 waFrq=42 waRes=75 waRel=50 waLvl=110
+Crush       crush   -      ser  bcAmt=98  bcRate=59 bcLvl=127
