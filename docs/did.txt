@@ -1,6 +1,9 @@
 2026Dec
    mod2song wasn't passing dir right from pianocheetah file dialog
    fixin docs
+   have some really good effects in syn now
+   trying to doc the envelopes and modulation settings in syn
+   trying to put my laser back in but it's broke - RMA time :(
 
 
 2026Nov
