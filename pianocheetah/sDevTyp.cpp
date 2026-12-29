@@ -314,6 +314,7 @@ void DevTyp::SGrp (char *t, bool dr)             // to get snd grp (dirs)
    b = 0;   e = _sn.Ln;   if (dr)  e = _nDr;   else b = _nDr;
    for (i = b;  i < e;  i++) {         // ^ are we in drum list or melo?
       StrCp (s, _sn [i].name);
+      if (dr && (! MemCm (s, CC("Drum/"), 5)))  StrCp (s, & s [5]);
       if ((p = StrCh (s, '_')))  *p = '\0';
       if (StrCm (ps, s))  {StrCp (t, s);   t += (StrLn (s)+1);   StrCp (ps, s);}
    }

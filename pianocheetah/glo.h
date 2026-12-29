@@ -157,7 +157,8 @@ struct PosDef {
 
 //______________________________________________________________________________
 struct UTrkRow {
-   ubyte dvt;   bool drm;   TStr lrn, ht, name, grp, snd, dev;   BStr tip;
+   ubyte dvt;   bool drm;   TStr lrn, ht, name, grp, snd, dev, dvTip;
+   BStr  tip;
 };
 struct UpdLst {                        // dlg val passin, etc, etc
    ubyt2 txH;

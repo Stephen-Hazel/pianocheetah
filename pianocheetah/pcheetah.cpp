@@ -370,14 +370,23 @@ void PCheetah::Upd (QString upd)
    if (! StrCm (u, "tbLrn"))  _tb.Set (10, PLAY ? 1 : (PRAC ? 2 : 0));
 
    if (! StrCm (u, "trk")) {
-     char *rp [32];
+     char *rp [32], *p;
      BStr  tip;
+     TStr  sn;
+     QTableWidget *t = ui->tr;
       _tr.Open ();   rp [6] = nullptr;
       for (ubyte i = 0, tc = 0;  i < Up.trk.Ln;  i++) {
          rp [0] = Up.trk [i].lrn;      rp [1] = Up.trk [i].ht;
          rp [2] = Up.trk [i].name;     rp [3] = Up.trk [i].grp;
-         rp [4] = Up.trk [i].snd;      rp [5] = Up.trk [i].dev;
-         _tr.Put (rp,                           Up.trk [i].tip);
+         if (! MemCm (rp [3], CC("Drum/"), 5))  rp [3] += 5;  // hide Drum/
+         StrCp (sn, Up.trk [i].snd);   // show snd up to 1st _
+         if ((p = StrCh (sn, '_')))  *p = '\0';
+         rp [4] = sn;                  rp [5] = Up.trk [i].dev;
+         _tr.Put (rp);
+         t->item (i, 0)->setToolTip (Up.trk [i].tip);
+         t->item (i, 4)->setToolTip (Up.trk [i].snd);  // full snd
+         t->item (i, 4)->setData (Qt::UserRole, QString (Up.trk [i].snd));
+         t->item (i, 5)->setToolTip (Up.trk [i].dvTip);
          if ((Cfg.ntCo == 2) &&        // color by track (if lrn/show non drum)
              ((rp [0][0] == 'l') || (rp [1][0] == 'S')) &&
              (! Up.trk [i].drm))

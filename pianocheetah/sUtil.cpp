@@ -499,7 +499,9 @@ void Song::NewGrp (char *gr)           // slam to a new sound picked by gui
   bool dr;
 TRC("NewGrp `s r=`d", gr, Up.eTrk);
    ChkETrk ();
-   StrCp (t, gr);   StrAp (t, CC("_"));
+   *t = '\0';
+   if (TDrm (Up.eTrk))  StrCp (t, CC("Drum/"));
+   StrAp (t, gr);   StrAp (t, CC("_"));
    TrkSnd (Up.dvt [Up.dev [_f.trk [Up.eTrk].dev].dvt].SndID (t));
 }
 

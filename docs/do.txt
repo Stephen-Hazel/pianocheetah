@@ -14,28 +14,50 @@ dup the good rush sounds
 
 doc_____________________________________________________________________________
 
-redo doc,etc, re-screenshot, modernize
+docs re-screenshot, strip down, point to videos
+   document in the order of funnest stuff first
 
-that mastadon and show hn and press release biz
+first real play a song video - keep short!
+This video will be just fun stuff.  No details until later videos.
+   Let's look at this song.
+   FUN stuff - teach only some
+   load a song and look at it
+      tooltips in toolbar,tracks
+      timesig extra /
+      notation basics time v tone
 
-videos
-   play a song - fur elise ?
-      get more songs - midi, mod conversion
+   load and listen and play and practice and save
+   prep some syn only songs so voiceover can duck the music
+   short singing example
 
-   play with syn - show env,mod,fx
-      play drums with pianocheetah - how is guitar better
-      get more sounds - sfz, mod conversion;  syn controls like portamento(?)
 
+
+once that's done, start whining
+   show hn, that mastadon thing, press release biz, etc
+
+then videos of
+   syn modulation and effects and portamento
+   break pianocheetah outa flatpak
+   getting more songs
+   getting more sounds for syn - sfz, sf2, mod
    add lyrics
+   shorty and the turret
+   van pianocheetah and the akai
+   keyboards - find cheapest weighted keyboard to chop  (roland rd64 too spendy)
 
-keyboards - find cheapest weighted keyboard to chop  (roland rd64 too spendy)
-   show shorty - my van piano.
-   smallest keyboard - prob my akai
+music's most important component is time - rhythm.
+   it locks you and the other people together
+   you're already close and now you're sync'd in time too.
+   and you have the same story going through your heads instant by instant
+   and the story even rhymes
+   sound and pitch and percussion are the other things in music.
+   they work like a voice or lots of voices singing like we do.
+   music is right up there at the top in the list of good things in life
 
 music is a big thing and I'm not talking about all of it.
-   I'm here to play the music.  Not compose or mixdown, etc
+   I'm here to play the music.  Not compose or mixdown
    To learn the notes, play them in time, adjust the tempo as i play,
-   and hit the volumes of eeeach note at to make the music swell and ebb.
+      and hit the volumes of eeeach note at to make the music swell and ebb.
       To give it feel.
    I'm talking about playing for an audience
       so no slow parts or fumbling or places where I'm not in control.
@@ -48,12 +70,10 @@ music is a big thing and I'm not talking about all of it.
       I don't care about reading sheet music or playing scales.
       I don't wanna play the whole song by memory - hitting every key perfectly.
       I wanna play a song without grinding my teeth.
-         And maybe even sing along as I play.
+         And to sing as I play.
       You know who's good at hitting every note perfectly?  A computer.
          But they're no good at swells and ebbs and feel.
-         Computers like playing every note at exactly the same volume.
-         duuumb.
-
+         They can do it now with ai.  But it doesn't count.
       So I want to play in a less demanding way.
          But with all of the feels.
          That feel can be different from one day to the next.
@@ -62,15 +82,6 @@ music is a big thing and I'm not talking about all of it.
 being face to face with your lover or child or neice or grandchild
    right in their face smiling crazily
    telling stories - everyone locked on the teller's face
-
-music's most important component is time - rhythm.
-   it locks you and the other people together
-   you're already close and now you're sync'd in time too.
-   and you have the same story going through your heads instant by instant
-   and the story even rhymes
-   sound and pitch and percussion are the other things in music.
-   they work like a voice or lots of voices singing like we do.
-   music is right up there at the top in the list of good things in life
 
 life in the 70s had
    church with singing and instruments and
@@ -81,8 +92,6 @@ life in the 70s had
       (boston boston and jesus christ superstar)
 
 my neices played piano and my nephew composes with a daw
-
-
 
 txt2song and step entry
    instead of outline, just create/move the note (keep it when, del when)
@@ -97,8 +106,8 @@ txt2song and step entry
 code____________________________________________________________________________
 
 remember fx hide/show per song
-
-syn - fx !!  esp reverb and peavey ones and per note filter
+a way to set volume on whole song or tracks easy-ish
+gui for syn fx settings
 
 MidiCfg should have button for
    new devictype
