@@ -52,8 +52,6 @@ void Song::ReTrk ()
       if (_f.trk [r].grp)  StrCp  (s, CC("+"));
       else                 StrFmt (s, "`s.`d", DevName (r), _f.trk [r].chn+1);
       StrCp (Up.trk [r].dev, s);       // + / dev.chn
-      StrFmt (Up.trk [r].dvTip, "`s.`s.`d", DevName (r),   // dev.dvt.chn
-              Up.dvt [Up.trk [r].dvt].Name (), _f.trk [r].chn+1);
 
       StrFmt (tp, "#`d  ", r+1);
 

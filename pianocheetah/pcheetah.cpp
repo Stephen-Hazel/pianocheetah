@@ -386,7 +386,6 @@ void PCheetah::Upd (QString upd)
          t->item (i, 0)->setToolTip (Up.trk [i].tip);
          t->item (i, 4)->setToolTip (Up.trk [i].snd);  // full snd
          t->item (i, 4)->setData (Qt::UserRole, QString (Up.trk [i].snd));
-         t->item (i, 5)->setToolTip (Up.trk [i].dvTip);
          if ((Cfg.ntCo == 2) &&        // color by track (if lrn/show non drum)
              ((rp [0][0] == 'l') || (rp [1][0] == 'S')) &&
              (! Up.trk [i].drm))
