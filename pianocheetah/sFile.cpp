@@ -152,6 +152,18 @@ void Song::DscSave ()                  // put stats into _dsc
       _bEnd, pr, ks, ts, tp, _f.lyr.Ln
    );
    DscPut (buf);
+
+// control={ - name y/m of shown/mini ctls (not tmpo) n chord if shown
+   StrCp (buf, "control={\n");
+   if (_lrn.chd)  StrAp (buf, "chord y\n");
+   for (i = 1;  i < _f.ctl.Ln;  i++)  if (_f.ctl [i].sho != 'n')
+      StrFmt (& buf [StrLn (buf)], "`s `c\n", _f.ctl [i].s, _f.ctl [i].sho);
+   if (StrLn (buf) > 10)  {StrAp (buf, "}");   DscPut (buf);}
+   else {                              // none shown so kill the block
+     char *p, *e;
+      if ((p = StrSt (_f.dsc, "control={\n")) && (e = StrSt (p, "}\n")))
+         StrCp (p, e+2);
+   }
 }
 
 
@@ -390,7 +402,7 @@ void Song::Load (char *fn)
   BStr  buf;
   ubyte nt, t, dt, i, syn;
   ubyt4 ln, e, ne, pe, te, tm, mint;
-  char *m, *p, ud;
+  char *m, *p, *q, ud;
   File  f;
   TrkEv *e2;
   STable st [TB_MAX];
@@ -562,6 +574,18 @@ TRC(" init _f.ev, _f.trk[].e, build _f.ctl[].s");
       else if (*buf == '?')  TxtIns (tm, & buf [1], & _f.cue, 'c');  // ? cue
       else                   TxtIns (tm,   buf,     & _f.lyr);       // lyr
    }
+// control={ - restore ctl sho y/m n chord (old songs did *SHOW in lyr)
+   if (DscGet ("control={", buf))
+      for (p = buf;  *p;  p = m) {
+         if ((m = StrCh (p, '\n')))  *m++ = '\0';
+         else                        m = & p [StrLn (p)];
+         if (! (q = StrCh (p, ' ')))  continue;
+         *q++ = '\0';
+         if ((*q != 'y') && (*q != 'm'))  continue;
+         if (! StrCm (p, "chord"))  {_lrn.chd = true;   continue;}
+         for (t = 0;  t < _f.ctl.Ln;  t++)
+            if (! StrCm (_f.ctl [t].s, p))  {_f.ctl [t].sho = *q;   break;}
+      }
 
 TRC(" map dev/chn/snd");
    _f.trk.Ln = nt;
@@ -758,8 +782,7 @@ DBG("fns=`s", fns);
          if (_f.cue [i].tend)
             StrFmt (s2, "?/`d", _f.cue [i].tend - _f.cue [i].time);
          TxtIns (_f.cue [i].time, StrAp  (s2,        _f.cue [i].s), & _f.lyr);
-      }                                // SHOW chord flag needed?
-      if (_lrn.chd)  TxtIns (0, CC("*SHOW"), & _f.lyr);
+      }                                // chord show flag is in control={
       for (i = 0;  i < _f.chd.Ln;  i++)
          TxtIns (_f.chd [i].time, StrFmt (s2, "*`s", _f.chd [i].s), & _f.lyr);
       for (i = 0;  i < _f.bug.Ln;  i++)
