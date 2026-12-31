@@ -136,7 +136,8 @@ DBG(" sample not THERE: `s", fn);
       StrCp (fnx,                        ".flac");
    if (*fnx) {
       StrCp (xfn, fn);   StrAp (wfn, ".WAV", StrLn (fnx));
-      App.Run (StrFmt (cmd, "ffmpeg -y -i `p`s `p", xfn, af, wfn));
+      App.Run (StrFmt (cmd, "ffmpeg -y -i `p`s`s `p", xfn, af,
+                       (vo > 0) ? " -c:a pcm_f32le" : "", wfn));
    }
    else if ( (i > 4) && (  StrCm (& fn [i-4], ".wav")) ) {
 DBG(" non .wav fn=`s ???", fn);
@@ -147,8 +148,9 @@ DBG(" non .wav fn=`s ???", fn);
    StrCp (sfn, & wfn [StrLn (ts)+1]);  // just the .wav fn (no path)
    StrAp (sfn, "", 4);                 // toss .WAV too
 
-// .wav n volume=?  ffmpeg it to a temp .WAV keepin orig's bits.  ffmpeg
-// drops the smpl chunk so grab key,cnt,loop from orig n put em back below
+// .wav n volume=?  ffmpeg it to a temp .WAV keepin orig's bits (float if
+// boostin so no clippin).  ffmpeg drops the smpl chunk so grab key,cnt,loop
+// from orig n put em back below
    if (vo && (! *fnx)) {
       StrCp (ts, wv.Load (wfn));
       if (! MemCm ("ERROR", ts, 5)) {
@@ -161,6 +163,7 @@ DBG(" can't read wfn=`s", wfn);
       oBgn = wv._bgn;   oEnd = wv._end;   oLBgn = wv._lBgn;   oLEnd = wv._lEnd;
       if      (wv._real)        StrCp (cd, (wv._bits == 64) ? "pcm_f64le"
                                                             : "pcm_f32le");
+      else if (vo > 0)          StrCp (cd, "pcm_f32le");    // boost can clip
       else if (wv._bits ==  8)  StrCp (cd, "pcm_u8");
       else if (wv._bits == 24)  StrCp (cd, "pcm_s24le");
       else if (wv._bits == 32)  StrCp (cd, "pcm_s32le");
