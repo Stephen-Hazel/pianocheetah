@@ -13,14 +13,16 @@ TStr   Fn [1024];                      // SFZ fn list
 char  KGot [128];                      // keys in preset
 
 enum SfzP {KY, TR, CT,   KL, KH,   VL, VH,   SB, SE, LO, LB, LE,
-           PA, PT,   NO,   NSFZP};
+           PA, PT,   VO,   NO,   NSFZP};
 
 const char *Lbl [NSFZP] = {
    "root", "tran", "tune",
    "key", "to",
    "vel", "to",
    "bgn", "end", "loop", "lpBgn", "lpEnd",
-   "pan", "pTrk", "NOPE"
+   "pan", "pTrk",
+   "vol",                              // volume= in 100ths of a dB
+   "NOPE"
 };
 
 ubyte dfcc [128] = {              // default cc values for on_locc/on_hicc
@@ -74,11 +76,15 @@ void FnFixSl (char *s)  {  while (*s)  {if (*s == '\\') *s = '/';
 
 void DoWav (char *dp, char *sm, char got [3][NSFZP],
                                sbyt4 sfz [3][NSFZP])
-{ sbyt4 i, sp, ia [15];
+{ sbyt4 i, sp, ia [15], vo;
   ubyte j;
   TStr  fn, ts, s [15], wfn, xfn, fnx, sfn, pre, suf; // sfn is new syn fn
+  TStr  af, cd;
   BStr  cmd;
   bool  ok;
+  ubyte oKey, oCnt;                    // orig .wav's smpl stuff (ffmpeg drops)
+  ubyt4 oBgn, oEnd, oLBgn, oLEnd;
+  bool  oLoop;
   BStr  ps;
   Wav   wv;
   File  f;
@@ -114,6 +120,11 @@ DBG("DoWav dp=`s sm=`s", dp, sm);
 DBG(" sample not THERE: `s", fn);
       return;                          // sample not there so baaaail
    }
+// volume= as an ffmpeg filter  (in 100ths of a dB)
+   vo = (got [0][VO] != 'n') ? sfz [0][VO] : 0;   *af = '\0';
+   if (vo)  StrFmt (af, " -af volume=`s`d.`02ddB", (vo < 0) ? "-" : "",
+                    ((vo < 0) ? -vo : vo) / 100, ((vo < 0) ? -vo : vo) % 100);
+
    *xfn = *fnx = '\0';   StrCp (wfn, fn);
    i = StrLn (fn);
 // gotta convert some format to .wav?
@@ -125,7 +136,7 @@ DBG(" sample not THERE: `s", fn);
       StrCp (fnx,                        ".flac");
    if (*fnx) {
       StrCp (xfn, fn);   StrAp (wfn, ".WAV", StrLn (fnx));
-      App.Run (StrFmt (cmd, "ffmpeg -i `p `p", xfn, wfn));
+      App.Run (StrFmt (cmd, "ffmpeg -y -i `p`s `p", xfn, af, wfn));
    }
    else if ( (i > 4) && (  StrCm (& fn [i-4], ".wav")) ) {
 DBG(" non .wav fn=`s ???", fn);
@@ -135,6 +146,30 @@ DBG(" non .wav fn=`s ???", fn);
    StrCp (ts, wfn);   Fn2Path (ts);
    StrCp (sfn, & wfn [StrLn (ts)+1]);  // just the .wav fn (no path)
    StrAp (sfn, "", 4);                 // toss .WAV too
+
+// .wav n volume=?  ffmpeg it to a temp .WAV keepin orig's bits.  ffmpeg
+// drops the smpl chunk so grab key,cnt,loop from orig n put em back below
+   if (vo && (! *fnx)) {
+      StrCp (ts, wv.Load (wfn));
+      if (! MemCm ("ERROR", ts, 5)) {
+LF.Put (StrFmt (ps, "`s for `s\n", ts, wfn));
+         wv.Wipe ();
+DBG(" can't read wfn=`s", wfn);
+         return;
+      }
+      oKey = wv._key;   oCnt = wv._cnt;   oLoop = wv._loop;
+      oBgn = wv._bgn;   oEnd = wv._end;   oLBgn = wv._lBgn;   oLEnd = wv._lEnd;
+      if      (wv._real)        StrCp (cd, (wv._bits == 64) ? "pcm_f64le"
+                                                            : "pcm_f32le");
+      else if (wv._bits ==  8)  StrCp (cd, "pcm_u8");
+      else if (wv._bits == 24)  StrCp (cd, "pcm_s24le");
+      else if (wv._bits == 32)  StrCp (cd, "pcm_s32le");
+      else                      StrCp (cd, "pcm_s16le");
+      wv.Wipe ();
+      StrCp (xfn, wfn);   StrAp (wfn, "_vol.WAV", 4);
+      App.Run (StrFmt (cmd, "ffmpeg -y -i `p`s -c:a `s `p",
+                       xfn, af, cd, wfn));
+   }
 
    StrCp (fn, & fn [StrLn (Top)+1]);   // easier to read
 
@@ -149,9 +184,9 @@ sfz[0][VL], sfz[0][VH],   fn, ok ? "" : " <=MISSING!!"));
 
    ia [0] = KY;   ia [1] = TR;   ia [2] = CT;
    ia [3] = SB;   ia [4] = SE;   ia [5] = LB;   ia [6] = LE;   ia [7] = LO;
-   ia [8] = PA;   ia [9] = PT;
+   ia [8] = PA;   ia [9] = PT;   ia [10] = VO;
    ok = false;
-   for (i = 0;  i < 10;  i++) {
+   for (i = 0;  i < 11;  i++) {
       sp = ia [i];   s [i][0] = '\0';
       if (got [0][sp] != 'n') {
          ok = true;
@@ -163,8 +198,8 @@ sfz[0][VL], sfz[0][VH],   fn, ok ? "" : " <=MISSING!!"));
       }
    }
    if (ok)
-LF.Put (StrFmt (ps, "  `s`s`s`s`s`s`s`s`s`s\n",
-s[0],s[1],s[2],s[3],s[4], s[5],s[6],s[7],s[8],s[9]));
+LF.Put (StrFmt (ps, "  `s`s`s`s`s`s`s`s`s`s`s\n",
+s[0],s[1],s[2],s[3],s[4], s[5],s[6],s[7],s[8],s[9],s[10]));
 
 // load in the .wav file
    StrCp (ts, wv.Load (wfn));
@@ -176,6 +211,11 @@ DBG(" can't read wfn=`s", wfn);
       return;                          // can't read .WAV so baaaail
    }
 LF.Put (StrFmt (ps, "   `s\n", ts));
+   if (vo && (! *fnx)) {               // restore orig .wav's smpl stuff
+      wv._key  = oKey;    wv._cnt  = oCnt;    wv._loop = oLoop;
+      wv._bgn  = oBgn;    wv._end  = oEnd;
+      wv._lBgn = oLBgn;   wv._lEnd = oLEnd;
+   }
 
 // PROCESSIN DOZE SFZ PARAMS !!
    if (*Kit) {                         // drum - kl,kh from ky else kl else kh
@@ -251,6 +291,7 @@ void DoSfz (char *fn)                  // Kit has been set, too
   BStr   r, r2;
   char  *rp, *p, *q, *x;
   bool   inC, no1;
+  real   db;                           // volume= in 100ths of dB
   ubyt4  i, j, k, e;
   sbyt4  t, t2, t3, cc [1024], ncc, ccv [1024];
   ubyte  in, inp;                      // level we're in;  in previously
@@ -486,6 +527,9 @@ DBG("   ts=`s", ts);
             {got [in][TR] = 'y';   sfz [in][TR] = Str2Int (& ts [e]);}
          else if (! MemCm (ts, "tune=",            e = 5))
             {got [in][CT] = 'y';   sfz [in][CT] = Str2Int (& ts [e]);}
+         else if (! MemCm (ts, "volume=",          e = 7))
+            {got [in][VO] = 'y';   db = atof (& ts [e]) * 100.;
+             sfz [in][VO] = (sbyt4)(db + ((db < 0.) ? -.5 : .5));}
 
          else if (! MemCm (ts, "lokey=", e = 6))
             {got [in][KL] = 'y';   sfz [in][KL] = Key2Int (& ts [e]);}
