@@ -105,7 +105,6 @@ txt2song and step entry
 
 code____________________________________________________________________________
 
-remember fx hide/show per song
 a way to set volume on whole song or tracks easy-ish
 gui for syn fx settings
 

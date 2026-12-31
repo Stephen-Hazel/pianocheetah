@@ -1,7 +1,9 @@
 2026Dec
    mod2song wasn't passing dir right from pianocheetah file dialog
    fixin docs
-   have some really good effects in syn now
+   have some really good effects in syn now and optimized buffering
+   control settings (show/mini/hide) preserved across songs now
+   track sounds have tooltips for the full thing now so it's not so wide
    trying to doc the envelopes and modulation settings in syn
    trying to put my laser back in but it's broke - RMA time :(
 
