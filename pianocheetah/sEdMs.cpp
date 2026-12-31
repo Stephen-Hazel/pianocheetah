@@ -319,6 +319,12 @@ void Song::MsMv (Qt::MouseButtons b, sbyt2 x, sbyt2 y)
             else if     (ct != 'x')
                  StrAp (s, StrFmt (s2, "`d", (ct=='s') ? ((sbyt4)v1-64) : v1));
             else StrAp (s, CtlX2Str (s2, cs, e));
+            StrAp (s, CC("  "));
+            StrAp (s, SndName (Up.pos.tr));   StrAp (s, CC(" "));
+            StrAp (s, DevName (Up.pos.tr));
+            StrAp (s, StrFmt (s2, ".`d #`d `s",
+                      _f.trk [Up.pos.tr].chn+1, Up.pos.tr+1,
+                      _f.trk [Up.pos.tr].name));
          }
          else {                        // gotta find it
 DBG("  nope");
