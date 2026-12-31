@@ -4,6 +4,7 @@
 #include "stv/os.h"
 #include "stv/midi.h"
 #include "stv/wav.h"
+#include <math.h>
 
 TStr  Top, To, SndN, Kit;              // top dir, dest dir,
                                        // soundDir under To, drumkit,
@@ -647,6 +648,162 @@ int Cmp (void *p1, void *p2)
 
 
 //______________________________________________________________________________
+// level each sound dir so they all start equally loud (syn plays em as is).
+// loudness is the loudest 400ms window (mean square) of the top velo layer's
+// samples nearest 4c.  one gain per sound so its layers stay balanced
+const real LvTgt = -26.,               // target loudness dB
+           LvPk  = -.3;                // max int peak dB after gain
+
+TStr  LvDir [8*1024];                  // sound dirs under To
+ubyt4 NLvDir;
+TStr  LvFn  [2*1024];                  // a sound dir's .WAVs
+ubyt2 NLvFn;
+
+bool LvDoDir (void *ptr, char dfx, char *fn)
+{  if ((dfx == 'd') && (NLvDir < BITS (LvDir)))  StrCp (LvDir [NLvDir++], fn);
+   return false;
+}
+
+
+real SmpGet (Wav *w, ubyt4 i)          // interleaved sample i as -1..1
+{ ubyte *p = & SC(ubyte *,w->_mem) [i * w->_byts];
+   if (w->_real)  return (w->_byts == 4) ? *((float *)p) : *((double *)p);
+   switch (w->_byts) {
+      case 1:  return ((real)*p - 128.) / 128.;
+      case 2:  return *((sbyt2 *)p) / 32768.;
+      case 3:  return (sbyt4)( ((ubyt4)p [0] <<  8) | ((ubyt4)p [1] << 16) |
+                               ((ubyt4)p [2] << 24) ) / 2147483648.;
+   }
+   return *((sbyt4 *)p) / 2147483648.;
+}
+
+
+void SmpPut (Wav *w, ubyt4 i, real v)  // set interleaved sample i (int clips)
+{ ubyte *p = & SC(ubyte *,w->_mem) [i * w->_byts];
+  real   sc = (real)((ubyt8)1 << (w->_byts * 8 - 1));
+  sbyt8  s;
+   if (w->_real) {
+      if (w->_byts == 4)  *((float *)p) = (float)v;   else *((double *)p) = v;
+      return;
+   }
+   s = (sbyt8)floor (v * sc + .5);
+   if (s > (sbyt8)sc - 1)  s = (sbyt8)sc - 1;
+   if (s < -(sbyt8)sc)     s = -(sbyt8)sc;
+   switch (w->_byts) {
+      case 1:  *p = (ubyte)(s + 128);                         break;
+      case 2:  *((sbyt2 *)p) = (sbyt2)s;                      break;
+      case 3:  p [0] = (ubyte)s;   p [1] = (ubyte)(s >> 8);
+               p [2] = (ubyte)(s >> 16);                      break;
+      default: *((sbyt4 *)p) = (sbyt4)s;
+   }
+}
+
+
+real WavLvl (Wav *w, real *pk)
+// loudest 400ms window's mean square (100ms hops) n abs peak
+{ ubyt4 ch = w->_mono ? 1 : 2, n = w->_len * ch, wn, hp, a, e, i;
+  real  q, v, mx = 0.;
+   wn = (ubyt4)(w->_frq * .4) * ch;   hp = (ubyt4)(w->_frq * .1) * ch;
+   if (hp == 0)  hp = ch;
+   for (*pk = 0., i = 0;  i < n;  i++)
+      {v = fabs (SmpGet (w, i));   if (v > *pk)  *pk = v;}
+   for (a = 0;  a < n;  a += hp) {
+      e = (a + wn > n) ? n : a + wn;
+      for (q = 0., i = a;  i < e;  i++)  {v = SmpGet (w, i);   q += v * v;}
+      q /= (e - a);   if (q > mx)  mx = q;
+      if (e >= n)  break;
+   }
+   return mx;
+}
+
+
+char *DbStr (char *s, real db)         // dB w 1 decimal
+{ sbyt4 t = (sbyt4)floor (fabs (db) * 10. + .5);
+   return StrFmt (s, "`s`d.`d", (db < 0.) ? "-" : "+", t / 10, t % 10);
+}
+
+
+ubyte VelOf (char *fn)                 // _vNNN_ in fn (just name) else 127
+{ char *s = strrchr (fn, '/');
+   if (s == nullptr)  s = fn;
+   for (;  (s = StrSt (s, CC("_v")));  s += 2)
+      if (CHNUM (s [2]) && CHNUM (s [3]) && CHNUM (s [4]) && (s [5] == '_'))
+         return (ubyte)Str2Int (& s [2]);
+   return 127;
+}
+
+
+void LvSnd (char *dir)
+// level all the .WAVs in dir by one gain
+{ FDir  d;
+  char  df;
+  TStr  fn, tf, s1, s2, s3;
+  BStr  ps;
+  Wav   w;
+  File  f;
+  ubyte vt = 0, v, ky = MKey ("4c");
+  ubyt2 i, j, ns, sel [5], dst [5], dk;
+  ubyt4 n, x;
+  real  q = 0., pk, pkI = 0., lv, gn, cap, g;
+  bool  cp = false;
+  ubyte *buf;
+// list .WAVs n get top velo layer
+   NLvFn = 0;
+   if ((df = d.Open (fn, dir))) {
+      do  if ((df == 'f') && (StrLn (fn) > 4) &&
+              (! StrCm (& fn [StrLn (fn)-4], CC(".WAV"))) &&
+              (NLvFn < BITS (LvFn)))
+             StrCp (LvFn [NLvFn++], fn);
+      while ((df = d.Next (fn)));
+      d.Shut ();
+   }
+   if (NLvFn == 0)  return;
+   for (i = 0;  i < NLvFn;  i++)  if ((v = VelOf (LvFn [i])) > vt)  vt = v;
+
+// pick up to 5 of top layer nearest 4c;  get peak of int wavs while here
+   for (ns = i = 0;  i < NLvFn;  i++) {
+      if (MemCm (w.Load (LvFn [i]), "ERROR", 5) == 0)  continue;
+      if ((! w._real) && (w._len)) {
+         WavLvl (& w, & pk);   if (pk > pkI)  pkI = pk;
+      }
+      if (VelOf (LvFn [i]) != vt)  continue;
+      dk = (w._key > ky) ? (w._key - ky) : (ky - w._key);
+      for (j = ns;  j && (dst [j-1] > dk);  j--)  if (j < 5)
+         {sel [j] = sel [j-1];   dst [j] = dst [j-1];}
+      if (j < 5)  {sel [j] = i;   dst [j] = dk;   if (ns < 5)  ns++;}
+   }
+   for (i = 0;  i < ns;  i++) {
+      if (MemCm (w.Load (LvFn [sel [i]]), "ERROR", 5) == 0)  continue;
+      q += WavLvl (& w, & pk);
+   }
+   w.Wipe ();
+   if ((ns == 0) || (q <= 0.))
+      {LF.Put (StrFmt (ps, "level SILENT? `s\n", dir));   return;}
+   lv = 10. * log10 (q / ns);   gn = LvTgt - lv;
+   if (pkI > 0.) {
+      cap = LvPk - 20. * log10 (pkI);
+      if (gn > cap)  {cp = true;   g = gn;   gn = cap;}
+   }
+LF.Put (StrFmt (ps, "level `s lvl=`s gain=`s`s`s\n", & dir [StrLn (To)+1],
+                DbStr (s1, lv), DbStr (s2, gn), cp ? " CAPPED from " : "",
+                cp ? DbStr (s3, g) : ""));
+
+// scale em all into a writable copy n save via temp fn
+   g = pow (10., gn / 20.);
+   for (i = 0;  i < NLvFn;  i++) {
+      if (MemCm (w.Load (LvFn [i]), "ERROR", 5) == 0)  continue;
+      n = w._len * (w._mono ? 1 : 2);
+      buf = new ubyte [n * w._byts];
+      MemCp (buf, w._mem, n * w._byts);   w._mem = buf;
+      for (x = 0;  x < n;  x++)  SmpPut (& w, x, SmpGet (& w, x) * g);
+      StrFmt (tf, "`s.tmp", LvFn [i]);
+      w.Save (tf);   w.Wipe ();   delete [] buf;
+      f.ReNm (tf, LvFn [i]);
+   }
+}
+
+
+//______________________________________________________________________________
 int main (int arc, char *argv [])
 { TStr  fn, ts, pa, ls, dr;
   BStr  r;
@@ -723,6 +880,10 @@ DBG("loadin drum.txt");
 LF.Put(ls);   LF.Put ("\n");   DBG(ls);
       DoSfz (Fn [i]);
    }
+
+// level each sound dir
+   NLvDir = 0;   f.DoDir (To, NULL, (FDoDirFunc)(& LvDoDir));
+   for (i = 0;  i < NLvDir;  i++)  LvSnd (LvDir [i]);
    LF.Shut ();
    App.Run ("synsnd");
 DBG("end");
