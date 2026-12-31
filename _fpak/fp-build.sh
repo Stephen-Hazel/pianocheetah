@@ -6,7 +6,7 @@ cp -pr _fpak/share /app   || exit 1
 
 # each app gets common "stv" include code
 for d in pianocheetah midicfg mid2song txt2song mod2song ll \
-         sfz2syn synsnd midimp song2wav; do
+         sfz2syn sf22syn synsnd midimp song2wav; do
    ln -sfn ../stv $d/stv  || exit 1
 done
 

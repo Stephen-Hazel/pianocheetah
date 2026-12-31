@@ -49,6 +49,7 @@ public slots:
    void Dn   ();
    void Song2Wav ();
    void Sfz2Syn  ();
+   void Sf22Syn  ();
    void Mod2Song ();
    void MidImp   ();
    void Brow     ();

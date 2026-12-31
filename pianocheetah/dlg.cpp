@@ -715,6 +715,17 @@ void DlgFL::Sfz2Syn ()
    }
 }
 
+void DlgFL::Sf22Syn ()
+{ TStr fn;
+  BStr c;
+   App.CfgGet    ("DlgFL_sf2fn", fn);
+   if (*fn == '\0')  StrCp (fn, getenv ("HOME"));
+   if (Gui.AskR (fn, "pick a .sf2 file")) {
+      App.CfgPut ("DlgFL_sf2fn", fn);   // remember it
+      App.Spinoff (StrFmt (c, "sf22syn `p", fn));
+   }
+}
+
 void DlgFL::Mod2Song ()
 { TStr d;
   BStr c;
@@ -774,10 +785,12 @@ void DlgFL::Init ()
                  "Render .song to a .wav file");
    _tb.Btn (5, "Sfz2Syn\n"
                  "Pick a dir with .sfz files to add to a Syn sound bank");
-   _tb.Btn (6, "Mod2Song\n"
+   _tb.Btn (6, "Sf22Syn\n"
+                 "Pick a .sf2 file to make a Syn sound bank from");
+   _tb.Btn (7, "Mod2Song\n"
                  "Pick a dir with .mod files to convert to\n"
                  "songs and Syn sound banks");
-   _tb.Btn (7, "Browse\n"
+   _tb.Btn (8, "Browse\n"
                  "Open file browser in PianoCheetah/device directory\n"
                  "   to delete/rename/etc");
    connect (_tb.Act (0), & QAction::triggered,  this, & DlgFL::Up);
@@ -786,8 +799,9 @@ void DlgFL::Init ()
    connect (_tb.Act (3), & QAction::triggered,  this, & DlgFL::MidImp);
    connect (_tb.Act (4), & QAction::triggered,  this, & DlgFL::Song2Wav);
    connect (_tb.Act (5), & QAction::triggered,  this, & DlgFL::Sfz2Syn);
-   connect (_tb.Act (6), & QAction::triggered,  this, & DlgFL::Mod2Song);
-   connect (_tb.Act (7), & QAction::triggered,  this, & DlgFL::Brow);
+   connect (_tb.Act (6), & QAction::triggered,  this, & DlgFL::Sf22Syn);
+   connect (_tb.Act (7), & QAction::triggered,  this, & DlgFL::Mod2Song);
+   connect (_tb.Act (8), & QAction::triggered,  this, & DlgFL::Brow);
 
    FLDlg = this;
    _t.Init (ui->fLst, "Song\0", "", FLMov);
