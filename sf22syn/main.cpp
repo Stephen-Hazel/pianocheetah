@@ -214,7 +214,8 @@ void PutWav (char *fn, ODef *o)
    while (c > 99)  {k--;   c -= 100;}
    if (k < 0)  k = 0;   if (k > 127)  k = 127;
    w._key = (ubyte)k;   w._cnt = (ubyte)c;
-// loop:  sf2 loop end is 1 past
+// loop:  sf2 loop end is 1 past.  start ofs past loop start?  clamp it
+   if (o->lp && (o->lb < o->sb) && (o->le > o->sb))  o->lb = o->sb;
    if (o->lp && (o->lb >= o->sb) && (o->le <= o->se) && (o->lb + 1 < o->le)) {
       lb = o->lb - o->sb;   le = o->le - o->sb - 1;
       w._loop = true;   w._lBgn = lb;   w._lEnd = le;
