@@ -541,104 +541,104 @@ Converting preset 6 of 74 fn='Programs/008 Clav.sfz' Kit=''
 Programs/008 Clav.sfz
 default_path=SamplesWAV/
  0c -0c    1-127 SamplesWAV/012 (008) Clavinet_001.wav
-   root=0c tune=0 bgn=1098 lpBgn=73785 lpEnd=76476 loop=1
-    loop=1
+   root=0c tune=0 bgn=1098 lpBgn=73785 lpEnd=76476 loop=1 vol=-600
+    vol=-600
  0c#-0d#   1-127 SamplesWAV/015 (008) Clavinet_002.wav
-   root=0d# tune=0 bgn=792 lpBgn=74931 lpEnd=77194 loop=1
-    loop=1
+   root=0d# tune=0 bgn=792 lpBgn=74931 lpEnd=77194 loop=1 vol=-600
+    vol=-600
  0e -0f#   1-127 SamplesWAV/018 (008) Clavinet_003.wav
-   root=0f# tune=0 bgn=792 lpBgn=75148 lpEnd=77052 loop=1
-    loop=1
+   root=0f# tune=0 bgn=792 lpBgn=75148 lpEnd=77052 loop=1 vol=-600
+    vol=-600
  0g -0a    1-127 SamplesWAV/021 (008) Clavinet_004.wav
-   root=0a tune=0 bgn=960 lpBgn=75420 lpEnd=77021 loop=1
-    loop=1
+   root=0a tune=0 bgn=960 lpBgn=75420 lpEnd=77021 loop=1 vol=-600
+    vol=-600
  0a#-1c    1-127 SamplesWAV/024 (008) Clavinet_005.wav
-   root=1c tune=0 bgn=944 lpBgn=75609 lpEnd=76957 loop=1
-    loop=1
+   root=1c tune=0 bgn=944 lpBgn=75609 lpEnd=76957 loop=1 vol=-600
+    vol=-600
  1c#-1d#   1-127 SamplesWAV/027 (008) Clavinet_006.wav
-   root=1d# tune=0 bgn=872 lpBgn=75997 lpEnd=77129 loop=1
-    loop=1
+   root=1d# tune=0 bgn=872 lpBgn=75997 lpEnd=77129 loop=1 vol=-600
+    vol=-600
  1e -1f#   1-127 SamplesWAV/030 (008) Clavinet_007.wav
-   root=1f# tune=0 bgn=760 lpBgn=75730 lpEnd=76683 loop=1
-    loop=1
+   root=1f# tune=0 bgn=760 lpBgn=75730 lpEnd=76683 loop=1 vol=-600
+    vol=-600
  1g -1a    1-127 SamplesWAV/033 (008) Clavinet_008.wav
-   root=1a tune=0 bgn=741 lpBgn=72469 lpEnd=73269 loop=1
-    loop=1
+   root=1a tune=0 bgn=741 lpBgn=72469 lpEnd=73269 loop=1 vol=-600
+    vol=-600
  1a#-2c    1-127 SamplesWAV/036 (008) Clavinet_009.wav
-   root=2c tune=0 bgn=644 lpBgn=77826 lpEnd=78499 loop=1
-    loop=1
+   root=2c tune=0 bgn=644 lpBgn=77826 lpEnd=78499 loop=1 vol=-600
+    vol=-600
  2c#-2d#   1-127 SamplesWAV/039 (008) Clavinet_010.wav
-   root=2d# tune=0 bgn=588 lpBgn=76183 lpEnd=77316 loop=1
-    loop=1
+   root=2d# tune=0 bgn=588 lpBgn=76183 lpEnd=77316 loop=1 vol=-600
+    vol=-600
  2e -2f#   1-127 SamplesWAV/042 (008) Clavinet_011.wav
-   root=2f# tune=0 bgn=528 lpBgn=76800 lpEnd=77753 loop=1
-    loop=1
+   root=2f# tune=0 bgn=528 lpBgn=76800 lpEnd=77753 loop=1 vol=-600
+    vol=-600
  2g -2a    1-127 SamplesWAV/045 (008) Clavinet_012.wav
-   root=2a tune=0 bgn=439 lpBgn=75783 lpEnd=76584 loop=1
-    loop=1
+   root=2a tune=0 bgn=439 lpBgn=75783 lpEnd=76584 loop=1 vol=-600
+    vol=-600
  2a#-3c    1-127 SamplesWAV/048 (008) Clavinet_013.wav
-   root=3c tune=0 bgn=399 lpBgn=68587 lpEnd=69598 loop=1
-    loop=1
+   root=3c tune=0 bgn=399 lpBgn=68587 lpEnd=69598 loop=1 vol=-600
+    vol=-600
  3c#-3d#   1-127 SamplesWAV/051 (008) Clavinet_014.wav
-   root=3d# tune=0 bgn=372 lpBgn=72856 lpEnd=74273 loop=1
-    loop=1
+   root=3d# tune=0 bgn=372 lpBgn=72856 lpEnd=74273 loop=1 vol=-600
+    vol=-600
  3e -3f#   1-127 SamplesWAV/054 (008) Clavinet_015.wav
-   root=3f# tune=0 bgn=331 lpBgn=70615 lpEnd=71806 loop=1
-    loop=1
+   root=3f# tune=0 bgn=331 lpBgn=70615 lpEnd=71806 loop=1 vol=-600
+    vol=-600
  3g -3a    1-127 SamplesWAV/057 (008) Clavinet_016.wav
-   root=3a tune=0 bgn=291 lpBgn=70950 lpEnd=72352 loop=1
-    loop=1
+   root=3a tune=0 bgn=291 lpBgn=70950 lpEnd=72352 loop=1 vol=-600
+    vol=-600
  3a#-4c    1-127 SamplesWAV/060 (008) Clavinet_017.wav
-   root=4c tune=0 bgn=258 lpBgn=75733 lpEnd=76744 loop=1
-    loop=1
+   root=4c tune=0 bgn=258 lpBgn=75733 lpEnd=76744 loop=1 vol=-600
+    vol=-600
  4c#-4d#   1-127 SamplesWAV/063 (008) Clavinet_018.wav
-   root=4d# tune=0 bgn=254 lpBgn=77137 lpEnd=78128 loop=1
-    loop=1
+   root=4d# tune=0 bgn=254 lpBgn=77137 lpEnd=78128 loop=1 vol=-600
+    vol=-600
  4e -4f#   1-127 SamplesWAV/066 (008) Clavinet_019.wav
-   root=4f# tune=0 bgn=216 lpBgn=73099 lpEnd=73933 loop=1
-    loop=1
+   root=4f# tune=0 bgn=216 lpBgn=73099 lpEnd=73933 loop=1 vol=-600
+    vol=-600
  4g -4a    1-127 SamplesWAV/069 (008) Clavinet_020.wav
-   root=4a tune=0 bgn=175 lpBgn=76791 lpEnd=77191 loop=1
-    loop=1
+   root=4a tune=0 bgn=175 lpBgn=76791 lpEnd=77191 loop=1 vol=-600
+    vol=-600
  4a#-5c    1-127 SamplesWAV/072 (008) Clavinet_021.wav
-   root=5c tune=0 bgn=180 lpBgn=65182 lpEnd=65434 loop=1
-    loop=1
+   root=5c tune=0 bgn=180 lpBgn=65182 lpEnd=65434 loop=1 vol=-600
+    vol=-600
  5c#-5d#   1-127 SamplesWAV/075 (008) Clavinet_022.wav
-   root=5d# tune=0 bgn=149 lpBgn=68821 lpEnd=69316 loop=1
-    loop=1
+   root=5d# tune=0 bgn=149 lpBgn=68821 lpEnd=69316 loop=1 vol=-600
+    vol=-600
  5e -5f#   1-127 SamplesWAV/078 (008) Clavinet_023.wav
-   root=5f# tune=0 bgn=104 lpBgn=51467 lpEnd=51943 loop=1
-    loop=1
+   root=5f# tune=0 bgn=104 lpBgn=51467 lpEnd=51943 loop=1 vol=-600
+    vol=-600
  5g -5a    1-127 SamplesWAV/081 (008) Clavinet_024.wav
-   root=5a tune=0 bgn=110 lpBgn=73509 lpEnd=74260 loop=1
-    loop=1
+   root=5a tune=0 bgn=110 lpBgn=73509 lpEnd=74260 loop=1 vol=-600
+    vol=-600
  5a#-6c    1-127 SamplesWAV/084 (008) Clavinet_025.wav
-   root=6c tune=0 bgn=106 lpBgn=76143 lpEnd=76395 loop=1
-    loop=1
+   root=6c tune=0 bgn=106 lpBgn=76143 lpEnd=76395 loop=1 vol=-600
+    vol=-600
  6c#-6d#   1-127 SamplesWAV/087 (008) Clavinet_026.wav
-   root=6d# tune=0 bgn=67 lpBgn=73598 lpEnd=73916 loop=1
-    loop=1
+   root=6d# tune=0 bgn=67 lpBgn=73598 lpEnd=73916 loop=1 vol=-600
+    vol=-600
  6e -6f#   1-127 SamplesWAV/090 (008) Clavinet_027.wav
-   root=6f# tune=0 bgn=104 lpBgn=16751 lpEnd=77978 loop=1
-    loop=1
+   root=6f# tune=0 bgn=104 lpBgn=16751 lpEnd=77978 loop=1 vol=-600
+    vol=-600
  6g -6a    1-127 SamplesWAV/093 (008) Clavinet_028.wav
-   root=6a tune=0 bgn=66 lpBgn=18781 lpEnd=72438 loop=1
-    loop=1
+   root=6a tune=0 bgn=66 lpBgn=18781 lpEnd=72438 loop=1 vol=-600
+    vol=-600
  6a#-7c    1-127 SamplesWAV/096 (008) Clavinet_029.wav
-   root=7c tune=0 bgn=68 lpBgn=28525 lpEnd=75488 loop=1
-    loop=1
+   root=7c tune=0 bgn=68 lpBgn=28525 lpEnd=75488 loop=1 vol=-600
+    vol=-600
  7c#-7d#   1-127 SamplesWAV/099 (008) Clavinet_030.wav
-   root=7d# tune=0 bgn=66 lpBgn=38105 lpEnd=77855 loop=1
-    loop=1
+   root=7d# tune=0 bgn=66 lpBgn=38105 lpEnd=77855 loop=1 vol=-600
+    vol=-600
  7e -7f#   1-127 SamplesWAV/102 (008) Clavinet_031.wav
-   root=7f# tune=0 bgn=66 lpBgn=6272 lpEnd=74013 loop=1
-    loop=1
+   root=7f# tune=0 bgn=66 lpBgn=6272 lpEnd=74013 loop=1 vol=-600
+    vol=-600
  7g -7a    1-127 SamplesWAV/105 (008) Clavinet_032.wav
-   root=7a tune=0 bgn=29 lpBgn=16032 lpEnd=73109 loop=1
-    loop=1
+   root=7a tune=0 bgn=29 lpBgn=16032 lpEnd=73109 loop=1 vol=-600
+    vol=-600
  7a#-9g    1-127 SamplesWAV/108 (008) Clavinet_033.wav
-   root=8c tune=0 bgn=66 lpBgn=965 lpEnd=50510 loop=1
-    loop=1
+   root=8c tune=0 bgn=66 lpBgn=965 lpEnd=50510 loop=1 vol=-600
+    vol=-600
 MELO ??  ****************************************************************************************
 Converting preset 7 of 74 fn='Programs/009 Celesta.sfz' Kit=''
 Programs/009 Celesta.sfz
@@ -2482,87 +2482,87 @@ Converting preset 42 of 74 fn='Programs/051 Syn_Strings1.sfz' Kit=''
 Programs/051 Syn_Strings1.sfz
 default_path=SamplesWAV/
  0c -1d#   1-127 SamplesWAV/024 (051) Synth Strings 1_001.wav
-   root=1c tune=0 bgn=24732 lpBgn=38977 lpEnd=274419 loop=1
-    loop=1
+   root=1c tune=0 bgn=24732 lpBgn=38977 lpEnd=274419 loop=1 vol=-900
+    vol=-900
  1e -1a    1-127 SamplesWAV/030 (051) Synth Strings 1_003.wav
-   root=1f# tune=0 bgn=26520 lpBgn=144942 lpEnd=311435 loop=1
-    loop=1
+   root=1f# tune=0 bgn=26520 lpBgn=144942 lpEnd=311435 loop=1 vol=-900
+    vol=-900
  1a#-2d#   1-127 SamplesWAV/036 (051) Synth Strings 1_005.wav
-   root=2c tune=0 bgn=24843 lpBgn=186466 lpEnd=304186 loop=1
-    loop=1
+   root=2c tune=0 bgn=24843 lpBgn=186466 lpEnd=304186 loop=1 vol=-900
+    vol=-900
  2e -2a    1-127 SamplesWAV/042 (051) Synth Strings 1_007.wav
-   root=2f# tune=0 bgn=25532 lpBgn=213062 lpEnd=294392 loop=1
-    loop=1
+   root=2f# tune=0 bgn=25532 lpBgn=213062 lpEnd=294392 loop=1 vol=-900
+    vol=-900
  2a#-3d#   1-127 SamplesWAV/048 (051) Synth Strings 1_009.wav
-   root=3c tune=0 bgn=26156 lpBgn=183944 lpEnd=301333 loop=1
-    loop=1
+   root=3c tune=0 bgn=26156 lpBgn=183944 lpEnd=301333 loop=1 vol=-900
+    vol=-900
  3e -3a    1-127 SamplesWAV/054 (051) Synth Strings 1_011.wav
-   root=3f# tune=0 bgn=23641 lpBgn=219244 lpEnd=301771 loop=1
-    loop=1
+   root=3f# tune=0 bgn=23641 lpBgn=219244 lpEnd=301771 loop=1 vol=-900
+    vol=-900
  3a#-4d#   1-127 SamplesWAV/060 (051) Synth Strings 1_013.wav
-   root=4c tune=0 bgn=23460 lpBgn=217196 lpEnd=275719 loop=1
-    loop=1
+   root=4c tune=0 bgn=23460 lpBgn=217196 lpEnd=275719 loop=1 vol=-900
+    vol=-900
  4e -4a    1-127 SamplesWAV/066 (051) Synth Strings 1_015.wav
-   root=4f# tune=0 bgn=23382 lpBgn=217898 lpEnd=259281 loop=1
-    loop=1
+   root=4f# tune=0 bgn=23382 lpBgn=217898 lpEnd=259281 loop=1 vol=-900
+    vol=-900
  4a#-5d#   1-127 SamplesWAV/072 (051) Synth Strings 1_017.wav
-   root=5c tune=0 bgn=26418 lpBgn=193588 lpEnd=310552 loop=1
-    loop=1
+   root=5c tune=0 bgn=26418 lpBgn=193588 lpEnd=310552 loop=1 vol=-900
+    vol=-900
  5e -5a    1-127 SamplesWAV/078 (051) Synth Strings 1_019.wav
-   root=5f# tune=0 bgn=15748 lpBgn=139425 lpEnd=304658 loop=1
-    loop=1
+   root=5f# tune=0 bgn=15748 lpBgn=139425 lpEnd=304658 loop=1 vol=-900
+    vol=-900
  5a#-6d#   1-127 SamplesWAV/084 (051) Synth Strings 1_021.wav
-   root=6c tune=0 bgn=7070 lpBgn=185821 lpEnd=302869 loop=1
-    loop=1
+   root=6c tune=0 bgn=7070 lpBgn=185821 lpEnd=302869 loop=1 vol=-900
+    vol=-900
  6e -6a    1-127 SamplesWAV/090 (051) Synth Strings 1_023.wav
-   root=6f# tune=0 lpBgn=208226 lpEnd=285669 loop=1
-    loop=1
+   root=6f# tune=0 lpBgn=208226 lpEnd=285669 loop=1 vol=-900
+    vol=-900
  6a#-9g    1-127 SamplesWAV/096 (051) Synth Strings 1_025.wav
-   root=7c tune=0 bgn=6288 lpBgn=255532 lpEnd=313929 loop=1
-    loop=1
+   root=7c tune=0 bgn=6288 lpBgn=255532 lpEnd=313929 loop=1 vol=-900
+    vol=-900
 MELO ??  ****************************************************************************************
 Converting preset 43 of 74 fn='Programs/052 Syn_Strings2.sfz' Kit=''
 Programs/052 Syn_Strings2.sfz
 default_path=SamplesWAV/
  0c -1d#   1-127 SamplesWAV/024 (052) Synth Strings 2_001.wav
-   root=1c tune=0 bgn=11178 lpBgn=135983 lpEnd=291148 loop=1
-    loop=1
+   root=1c tune=0 bgn=11178 lpBgn=135983 lpEnd=291148 loop=1 vol=-1200
+    vol=-1200
  1e -1a    1-127 SamplesWAV/030 (052) Synth Strings 2_003.wav
-   root=1f# tune=0 bgn=10140 lpBgn=186417 lpEnd=303768 loop=1
-    loop=1
+   root=1f# tune=0 bgn=10140 lpBgn=186417 lpEnd=303768 loop=1 vol=-1200
+    vol=-1200
  1a#-2d#   1-127 SamplesWAV/036 (052) Synth Strings 2_005.wav
-   root=2c tune=0 bgn=10846 lpBgn=164589 lpEnd=295467 loop=1
-    loop=1
+   root=2c tune=0 bgn=10846 lpBgn=164589 lpEnd=295467 loop=1 vol=-1200
+    vol=-1200
  2e -2a    1-127 SamplesWAV/042 (052) Synth Strings 2_007.wav
-   root=2f# tune=0 bgn=10320 lpBgn=99109 lpEnd=309005 loop=1
-    loop=1
+   root=2f# tune=0 bgn=10320 lpBgn=99109 lpEnd=309005 loop=1 vol=-1200
+    vol=-1200
  2a#-3d#   1-127 SamplesWAV/048 (052) Synth Strings 2_009.wav
-   root=3c tune=0 bgn=10948 lpBgn=139669 lpEnd=285052 loop=1
-    loop=1
+   root=3c tune=0 bgn=10948 lpBgn=139669 lpEnd=285052 loop=1 vol=-1200
+    vol=-1200
  3e -3a    1-127 SamplesWAV/054 (052) Synth Strings 2_011.wav
-   root=3f# tune=0 bgn=9144 lpBgn=193356 lpEnd=304505 loop=1
-    loop=1
+   root=3f# tune=0 bgn=9144 lpBgn=193356 lpEnd=304505 loop=1 vol=-1200
+    vol=-1200
  3a#-4d#   1-127 SamplesWAV/060 (052) Synth Strings 2_013.wav
-   root=4c tune=0 bgn=8551 lpBgn=91813 lpEnd=301792 loop=1
-    loop=1
+   root=4c tune=0 bgn=8551 lpBgn=91813 lpEnd=301792 loop=1 vol=-1200
+    vol=-1200
  4e -4a    1-127 SamplesWAV/066 (052) Synth Strings 2_015.wav
-   root=4f# tune=0 bgn=11845 lpBgn=137319 lpEnd=308575 loop=1
-    loop=1
+   root=4f# tune=0 bgn=11845 lpBgn=137319 lpEnd=308575 loop=1 vol=-1200
+    vol=-1200
  4a#-5d#   1-127 SamplesWAV/072 (052) Synth Strings 2_017.wav
-   root=5c tune=0 bgn=9054 lpBgn=162568 lpEnd=301289 loop=1
-    loop=1
+   root=5c tune=0 bgn=9054 lpBgn=162568 lpEnd=301289 loop=1 vol=-1200
+    vol=-1200
  5e -5a    1-127 SamplesWAV/078 (052) Synth Strings 2_019.wav
-   root=5f# tune=0 bgn=10100 lpBgn=203695 lpEnd=302620 loop=1
-    loop=1
+   root=5f# tune=0 bgn=10100 lpBgn=203695 lpEnd=302620 loop=1 vol=-1200
+    vol=-1200
  5a#-6d#   1-127 SamplesWAV/084 (052) Synth Strings 2_021.wav
-   root=6c tune=0 bgn=9198 lpBgn=262209 lpEnd=306228 loop=1
-    loop=1
+   root=6c tune=0 bgn=9198 lpBgn=262209 lpEnd=306228 loop=1 vol=-1200
+    vol=-1200
  6e -6a    1-127 SamplesWAV/090 (052) Synth Strings 2_023.wav
-   root=6f# tune=0 bgn=9880 lpBgn=150780 lpEnd=296306 loop=1
-    loop=1
+   root=6f# tune=0 bgn=9880 lpBgn=150780 lpEnd=296306 loop=1 vol=-1200
+    vol=-1200
  6a#-9g    1-127 SamplesWAV/096 (052) Synth Strings 2_025.wav
-   root=7c tune=0 bgn=8797 lpBgn=119943 lpEnd=277364 loop=1
-    loop=1
+   root=7c tune=0 bgn=8797 lpBgn=119943 lpEnd=277364 loop=1 vol=-1200
+    vol=-1200
 MELO ??  ****************************************************************************************
 Converting preset 44 of 74 fn='Programs/054 Voice Oohs.sfz' Kit=''
 Programs/054 Voice Oohs.sfz
@@ -5974,3 +5974,389 @@ default_path=SamplesWAV/
    root=5a# tune=0 bgn=3936 loop=0 pan=-27
     pan=-27
 DRUM ??  ______*********_************************************************_*______________________
+level Piano_HonkyTonk lvl=-12.4 gain=-13.6
+level ChromPerc_Celesta lvl=-8.1 gain=-17.9
+level Ensemble_SynStrs2 lvl=-19.9 gain=-6.1
+level Guitar_Overdriven lvl=-8.2 gain=-17.8
+level ChromPerc_Marimba lvl=-7.7 gain=-18.3
+level Brass_Tuba lvl=-8.0 gain=-18.0
+level Organ_Perc lvl=-12.3 gain=-13.7
+level ChromPerc_Glockenspiel lvl=-17.2 gain=-8.8
+level Ensemble_Str1 lvl=-10.7 gain=-15.3
+level Bass_Slap2 lvl=-9.6 gain=-16.4
+level SoloStr_Viola lvl=-11.4 gain=-14.6
+level Piano_ElecGrand lvl=-12.4 gain=-13.6
+level SoloStr_Orchestral lvl=-11.0 gain=-15.0
+level Bass_ElecPick lvl=-13.6 gain=-12.4
+level x_Jazz-Fretted-Bass lvl=-12.5 gain=-13.5
+level SynPad_PolySyn lvl=-14.0 gain=-12.0
+level SynLead_Sawtooth lvl=-16.0 gain=-10.0
+level Brass_FrenchHorn lvl=-9.0 gain=-17.0
+level Bass_Syn1 lvl=-14.1 gain=-11.9
+level Organ_Accordian lvl=-8.9 gain=-17.1
+level SoloStr_Tremolo lvl=-15.0 gain=-11.0
+level Guitar_ElecClean lvl=-11.8 gain=-14.2
+level Guitar_ElecJazz lvl=-11.4 gain=-14.6
+level Brass_Trumpet lvl=-14.8 gain=-11.2
+level Brass_BrassSection lvl=-7.9 gain=-18.1
+level Reed_Clarinet lvl=-8.1 gain=-17.9
+level Reed_SaxTenor lvl=-11.5 gain=-14.5
+level Drum/Snar_Stik_Elec lvl=-19.6 gain=-6.4
+level Drum/Snar_Snar_*Rock lvl=-21.9 gain=-4.1
+level Drum/Misc_Cast_Brush lvl=-15.5 gain=-10.5
+level Drum/Latn_GuiS_Brush lvl=-19.4 gain=-6.6
+level Drum/Latn_BlkH_Std lvl=-22.3 gain=-3.7
+level Drum/Cymb_Ride_Jazz lvl=-26.1 gain=+0.1
+level Drum/Snar_Stik_Brush lvl=-19.6 gain=-6.4
+level Drum/Latn_TimL_Std lvl=-16.9 gain=-9.1
+level Drum/Latn_ConL_Brush lvl=-15.0 gain=-11.0
+level Drum/Kick_Kick_Elec lvl=-15.8 gain=-10.2
+level Drum/Cymb_Spla_Jazz lvl=-27.5 gain=+1.5
+level Drum/Cymb_Rid2_Std lvl=-28.4 gain=+0.0 CAPPED from +2.4
+level Drum/Latn_AgoH_Elec lvl=-21.0 gain=-5.0
+level Drum/Latn_GuiL_Jazz lvl=-23.0 gain=-3.0
+level Drum/Toms_TFlL_Brush lvl=-21.4 gain=-4.6
+level Drum/Misc_CowB_*Rock lvl=-23.5 gain=-2.5
+level Drum/Cymb_BrSl_Brush lvl=-18.8 gain=-7.2
+level Drum/Latn_BonH_Std lvl=-21.9 gain=-4.1
+level Drum/Toms_TMdL_Std lvl=-16.3 gain=-9.7
+level Drum/Latn_BonL_Std lvl=-18.0 gain=-8.0
+level Drum/Snar_SnrS_Std lvl=-20.8 gain=-5.2
+level Drum/Snar_SStk_Elec lvl=-20.8 gain=-5.2
+level Drum/Misc_Shak_Brush lvl=-33.7 gain=+7.7
+level Drum/Latn_GuiS_*Rock lvl=-19.4 gain=-6.6
+level Drum/Snar_Clap_Std lvl=-28.9 gain=+0.1 CAPPED from +2.9
+level Drum/Latn_ConL_*Rock lvl=-15.0 gain=-11.0
+level Drum/Cymb_RdBl_Orch lvl=-19.1 gain=-6.9
+level Drum/Misc_BelT_Jazz lvl=-29.7 gain=+3.7
+level Drum/Snar_RimO_*Rock lvl=-20.9 gain=-5.1
+level Drum/Kick_KikS_Jazz lvl=-25.5 gain=-0.5
+level Drum/Toms_TFlH_Jazz lvl=-22.4 gain=-3.6
+level Drum/Snar_SStk_*Rock lvl=-26.4 gain=-0.3 CAPPED from +0.4
+level Drum/Cymb_Rid2_*Rock lvl=-28.4 gain=+2.4
+level Drum/Toms_TMdL_Orch lvl=-15.6 gain=-10.4
+level Drum/x_093_Orch lvl=-21.0 gain=-5.0
+level Drum/Misc_BelT_Elec lvl=-29.7 gain=+3.7
+level Drum/Cymb_BrSl_Jazz lvl=-18.8 gain=-7.2
+level Drum/Snar_RimO_Elec lvl=-20.9 gain=-5.1
+level Drum/Latn_GuiL_*Rock lvl=-23.0 gain=-3.0
+level Drum/Toms_TFlH_Std lvl=-24.5 gain=-1.5
+level Drum/x_089_Orch lvl=-23.3 gain=-2.7
+level Drum/Latn_GuiL_Brush lvl=-23.0 gain=-3.0
+level Drum/Latn_CuiL_Jazz lvl=-14.6 gain=-11.4
+level Drum/Latn_ConM_Std lvl=-19.5 gain=-6.5
+level Drum/Toms_TFlH_Brush lvl=-21.4 gain=-4.6
+level Drum/Latn_AgoH_Std lvl=-21.0 gain=-5.0
+level Drum/Latn_GuiL_Elec lvl=-23.0 gain=-3.0
+level Drum/Misc_TriM_Jazz lvl=-21.0 gain=-5.0
+level Drum/Latn_CuiH_Brush lvl=-11.2 gain=-14.8
+level Drum/Latn_AgoL_Elec lvl=-24.1 gain=-1.9
+level Drum/Snar_Snar_Jazz lvl=-25.1 gain=-0.9
+level Drum/Latn_BonH_Elec lvl=-21.9 gain=-4.1
+level Drum/Latn_BonL_Jazz lvl=-18.0 gain=-8.0
+level Drum/Toms_TMdL_Elec lvl=-15.0 gain=-11.0
+level Drum/Snar_Stik_Jazz lvl=-19.6 gain=-6.4
+level Drum/Latn_BonH_Brush lvl=-21.9 gain=-4.1
+level Drum/HHat_HHCl_Jazz lvl=-43.0 gain=+17.0
+level Drum/HHat_HHCl_Elec lvl=-22.3 gain=-3.7
+level Drum/Latn_BonL_*Rock lvl=-18.0 gain=-8.0
+level Drum/Cymb_BrTS_Elec lvl=-22.4 gain=-3.6
+level Drum/Kick_KikS_Brush lvl=-25.5 gain=-0.5
+level Drum/Cymb_Cra2_Std lvl=-19.7 gain=-6.3
+level Drum/Misc_Vbra_Elec lvl=-18.3 gain=-7.7
+level Drum/Latn_TimH_*Rock lvl=-18.1 gain=-7.9
+level Drum/Toms_TMdL_*Rock lvl=-23.1 gain=-2.9
+level Drum/Cymb_BrSl_*Rock lvl=-18.8 gain=-7.2
+level Drum/Snar_Clap_Jazz lvl=-28.9 gain=+0.1 CAPPED from +2.9
+level Drum/Misc_TriO_Jazz lvl=-21.7 gain=-4.3
+level Drum/Latn_BlkH_Jazz lvl=-22.3 gain=-3.7
+level Drum/HHat_HHOp_Elec lvl=-15.9 gain=-10.1
+level Drum/Snar_Snr2_Elec lvl=-19.9 gain=-6.1
+level Drum/Cymb_Cras_*Rock lvl=-15.8 gain=-10.2
+level Drum/Cymb_Cra2_Jazz lvl=-21.5 gain=-4.5
+level Drum/HHat_HHOp_Jazz lvl=-27.2 gain=+1.2
+level Drum/Misc_TriO_Orch lvl=-14.0 gain=-12.0
+level Drum/Snar_SStk_Jazz lvl=-26.4 gain=-0.3 CAPPED from +0.4
+level Drum/x_087_Elec lvl=-19.9 gain=-6.1
+level Drum/Toms_TomH_Elec lvl=-14.4 gain=-11.6
+level Drum/Latn_TimH_Brush lvl=-18.1 gain=-7.9
+level Drum/Snar_Clap_Brush lvl=-28.9 gain=+0.1 CAPPED from +2.9
+level Drum/Cymb_Ride_Elec lvl=-16.6 gain=-9.4
+level Drum/Latn_ConO_Std lvl=-16.8 gain=-9.2
+level Drum/Cymb_Cras_Brush lvl=-16.7 gain=-9.3
+level Drum/Latn_CuiL_*Rock lvl=-14.6 gain=-11.4
+level Drum/Latn_Clav_Brush lvl=-20.3 gain=-5.7
+level Drum/Misc_Cast_Jazz lvl=-15.5 gain=-10.5
+level Drum/HHat_HHOp_Brush lvl=-18.8 gain=-7.2
+level Drum/Cymb_Rid2_Orch lvl=-23.7 gain=-2.3
+level Drum/x_085_Orch lvl=-15.4 gain=-10.6
+level Drum/Latn_Clav_Std lvl=-20.3 gain=-5.7
+level Drum/Toms_TomL_Elec lvl=-15.8 gain=-10.2
+level Drum/Latn_WhiL_Brush lvl=-6.5 gain=-19.5
+level Drum/Latn_Mara_Elec lvl=-17.7 gain=-8.3
+level Drum/x_086_Brush lvl=-21.7 gain=-4.3
+level Drum/Misc_TriM_Std lvl=-21.0 gain=-5.0
+level Drum/Snar_Stik_Std lvl=-19.6 gain=-6.4
+level Drum/Latn_BlkL_*Rock lvl=-21.2 gain=-4.8
+level Drum/Cymb_Spla_*Rock lvl=-27.5 gain=+1.5
+level Drum/Kick_Kik2_Orch lvl=-10.6 gain=-15.4
+level Drum/x_086_Elec lvl=-21.7 gain=-4.3
+level Drum/Cymb_Cra2_Brush lvl=-21.5 gain=-4.5
+level Drum/HHat_HHPd_*Rock lvl=-22.6 gain=-3.4
+level Drum/Misc_TriO_Elec lvl=-21.7 gain=-4.3
+level Drum/Misc_TriM_Brush lvl=-21.0 gain=-5.0
+level Drum/Snar_SStk_Brush lvl=-26.4 gain=-0.3 CAPPED from +0.4
+level Drum/x_095_Orch lvl=-14.1 gain=-11.9
+level Drum/Cymb_Cra2_Orch lvl=-22.5 gain=-3.5
+level Drum/Misc_Shak_Jazz lvl=-33.7 gain=+7.7
+level Drum/Toms_TFlL_Orch lvl=-13.4 gain=-12.6
+level Drum/Misc_TriO_Brush lvl=-21.7 gain=-4.3
+level Drum/Latn_TimH_Std lvl=-18.1 gain=-7.9
+level Drum/Snar_SnRl_Brush lvl=-13.9 gain=-12.1
+level Drum/Cymb_BrTS_Jazz lvl=-22.4 gain=-3.6
+level Drum/Latn_AgoL_Brush lvl=-24.1 gain=-1.9
+level Drum/Latn_ConL_Std lvl=-15.0 gain=-11.0
+level Drum/Latn_CuiH_*Rock lvl=-11.2 gain=-14.8
+level Drum/Misc_Tamb_*Rock lvl=-21.8 gain=-4.2
+level Drum/Latn_GuiS_Elec lvl=-19.4 gain=-6.6
+level Drum/Cymb_Cra2_Elec lvl=-21.5 gain=-4.5
+level Drum/HHat_HHOp_*Rock lvl=-19.6 gain=-6.4
+level Drum/Toms_TomL_Brush lvl=-22.5 gain=-3.5
+level Drum/HHat_HHCl_Brush lvl=-24.4 gain=-1.6
+level Drum/Snar_SnrS_Elec lvl=-20.8 gain=-5.2
+level Drum/Cymb_Ride_Orch lvl=-17.3 gain=-8.7
+level Drum/Latn_BlkL_Std lvl=-21.2 gain=-4.8
+level Drum/Latn_AgoH_Jazz lvl=-21.0 gain=-5.0
+level Drum/Cymb_RdBl_*Rock lvl=-35.0 gain=+9.0
+level Drum/Misc_Vbra_Brush lvl=-18.3 gain=-7.7
+level Drum/Latn_BlkL_Jazz lvl=-21.2 gain=-4.8
+level Drum/Latn_Caba_Std lvl=-21.4 gain=-4.6
+level Drum/Kick_Kik2_Elec lvl=-12.8 gain=-13.2
+level Drum/Latn_Caba_Elec lvl=-21.4 gain=-4.6
+level Drum/HHat_HHPd_Std lvl=-22.7 gain=-3.3
+level Drum/Snar_Clap_*Rock lvl=-28.9 gain=+0.1 CAPPED from +2.9
+level Drum/Latn_CuiH_Elec lvl=-11.2 gain=-14.8
+level Drum/Latn_Mara_*Rock lvl=-17.7 gain=-8.3
+level Drum/Cymb_Cras_Elec lvl=-11.9 gain=-14.1
+level Drum/Latn_BonL_Elec lvl=-18.0 gain=-8.0
+level Drum/Latn_WhiS_Brush lvl=-8.6 gain=-17.4
+level Drum/Latn_AgoH_Brush lvl=-21.0 gain=-5.0
+level Drum/Latn_CuiH_Std lvl=-11.2 gain=-14.8
+level Drum/Cymb_Chin_Std lvl=-25.1 gain=-0.9
+level Drum/Toms_TFlL_*Rock lvl=-22.5 gain=-3.5
+level Drum/Latn_Mara_Brush lvl=-17.7 gain=-8.3
+level Drum/Misc_Tamb_Elec lvl=-21.8 gain=-4.2
+level Drum/Snar_SnrS_Jazz lvl=-20.8 gain=-5.2
+level Drum/Latn_Clav_Elec lvl=-20.3 gain=-5.7
+level Drum/Misc_TriO_*Rock lvl=-21.7 gain=-4.3
+level Drum/HHat_HHCl_*Rock lvl=-25.6 gain=-0.4
+level Drum/x_092_Orch lvl=-14.5 gain=-11.5
+level Drum/Cymb_BrTS_*Rock lvl=-22.4 gain=-3.6
+level Drum/Latn_Caba_Brush lvl=-21.4 gain=-4.6
+level Drum/Kick_Kick_Jazz lvl=-18.9 gain=-7.1
+level Drum/x_096_Orch lvl=-12.2 gain=-13.8
+level Drum/Snar_RimO_Brush lvl=-20.9 gain=-5.1
+level Drum/Cymb_RdBl_Jazz lvl=-35.0 gain=+9.0
+level Drum/Latn_ConL_Jazz lvl=-15.0 gain=-11.0
+level Drum/Cymb_Spla_Std lvl=-27.5 gain=+1.5
+level Drum/Snar_SStk_Std lvl=-26.4 gain=-0.3 CAPPED from +0.4
+level Drum/Cymb_BrTS_Brush lvl=-22.4 gain=-3.6
+level Drum/Latn_BlkL_Brush lvl=-21.2 gain=-4.8
+level Drum/Latn_AgoH_*Rock lvl=-21.0 gain=-5.0
+level Drum/Cymb_BrSl_Std lvl=-18.8 gain=-7.2
+level Drum/Latn_BlkH_*Rock lvl=-22.3 gain=-3.7
+level Drum/Kick_KikS_Std lvl=-25.5 gain=-0.5
+level Drum/Kick_KikS_*Rock lvl=-25.5 gain=-0.5
+level Drum/Latn_TimL_Elec lvl=-16.9 gain=-9.1
+level Drum/Toms_TomL_Jazz lvl=-16.3 gain=-9.7
+level Drum/Latn_BlkH_Brush lvl=-22.3 gain=-3.7
+level Drum/Snar_SStk_Orch lvl=-14.1 gain=-11.9
+level Drum/Latn_Caba_*Rock lvl=-21.4 gain=-4.6
+level Drum/Toms_TFlL_Jazz lvl=-22.4 gain=-3.6
+level Drum/Latn_ConO_*Rock lvl=-16.8 gain=-9.2
+level Drum/Latn_GuiS_Jazz lvl=-19.4 gain=-6.6
+level Drum/Misc_Tamb_Std lvl=-21.8 gain=-4.2
+level Drum/Snar_Clap_Orch lvl=-14.8 gain=-11.2
+level Drum/Snar_SnRl_Jazz lvl=-13.9 gain=-12.1
+level Drum/Toms_TMdH_Elec lvl=-14.0 gain=-12.0
+level Drum/Kick_Kick_Brush lvl=-17.9 gain=-8.1
+level Drum/Toms_TFlH_*Rock lvl=-18.2 gain=-7.8
+level Drum/Toms_TMdH_*Rock lvl=-23.1 gain=-2.9
+level Drum/Toms_TomL_*Rock lvl=-18.2 gain=-7.8
+level Drum/Cymb_Cras_Orch lvl=-15.3 gain=-10.7
+level Drum/Snar_SnRl_Std lvl=-13.9 gain=-12.1
+level Drum/Kick_Kick_Std lvl=-18.9 gain=-7.1
+level Drum/Latn_BonH_Jazz lvl=-21.9 gain=-4.1
+level Drum/Misc_Vbra_*Rock lvl=-18.3 gain=-7.7
+level Drum/Misc_CowB_Orch lvl=-20.0 gain=-6.0
+level Drum/Toms_TomL_Std lvl=-16.3 gain=-9.7
+level Drum/Kick_Kick_*Rock lvl=-20.8 gain=-5.2
+level Drum/Snar_Snr2_*Rock lvl=-21.9 gain=-4.1
+level Drum/Misc_BelJ_Elec lvl=-21.8 gain=-4.2
+level Drum/Cymb_Ride_Brush lvl=-19.2 gain=-6.8
+level Drum/Latn_ConM_Elec lvl=-19.5 gain=-6.5
+level Drum/Snar_Stik_*Rock lvl=-19.6 gain=-6.4
+level Drum/Misc_BelT_Orch lvl=-20.1 gain=-5.9
+level Drum/Latn_TimH_Elec lvl=-18.1 gain=-7.9
+level Drum/x_091_Orch lvl=-21.8 gain=-4.2
+level Drum/Cymb_RdBl_Elec lvl=-16.6 gain=-9.4
+level Drum/x_087_Jazz lvl=-19.9 gain=-6.1
+level Drum/Latn_CuiL_Std lvl=-14.6 gain=-11.4
+level Drum/Snar_Clap_Elec lvl=-21.7 gain=-4.3
+level Drum/Cymb_Chin_*Rock lvl=-25.1 gain=-0.9
+level Drum/HHat_HHCl_Std lvl=-24.2 gain=-1.8
+level Drum/Cymb_Ride_*Rock lvl=-26.1 gain=+0.1
+level Drum/x_086_Orch lvl=-20.4 gain=-5.6
+level Drum/Snar_SnrS_*Rock lvl=-20.8 gain=-5.2
+level Drum/HHat_HHOp_Std lvl=-23.1 gain=-2.9
+level Drum/Cymb_BrTS_Std lvl=-22.4 gain=-3.6
+level Drum/Latn_WhiL_Std lvl=-6.5 gain=-19.5
+level Drum/Misc_CowB_Elec lvl=-23.5 gain=-2.5
+level Drum/Snar_Snr2_Jazz lvl=-31.1 gain=+5.1
+level Drum/Toms_TMdH_Brush lvl=-16.4 gain=-9.6
+level Drum/Latn_Clav_*Rock lvl=-20.3 gain=-5.7
+level Drum/Misc_Vbra_Std lvl=-18.3 gain=-7.7
+level Drum/Misc_Shak_Std lvl=-33.7 gain=+7.7
+level Drum/Cymb_Cras_Jazz lvl=-15.8 gain=-10.2
+level Drum/Latn_Mara_Std lvl=-17.7 gain=-8.3
+level Drum/Toms_TFlL_Elec lvl=-12.5 gain=-13.5
+level Drum/x_087_Brush lvl=-19.9 gain=-6.1
+level Drum/Misc_CowB_Jazz lvl=-23.5 gain=-2.5
+level Drum/x_087_*Rock lvl=-19.9 gain=-6.1
+level Drum/Latn_CuiL_Elec lvl=-14.6 gain=-11.4
+level Drum/Latn_Mara_Jazz lvl=-17.7 gain=-8.3
+level Drum/Snar_Snar_Elec lvl=-19.0 gain=-7.0
+level Drum/Misc_TriM_Orch lvl=-11.9 gain=-14.1
+level Drum/Latn_CuiH_Jazz lvl=-11.2 gain=-14.8
+level Drum/Misc_Cast_Std lvl=-15.5 gain=-10.5
+level Drum/Latn_WhiL_Elec lvl=-6.5 gain=-19.5
+level Drum/Misc_Vbra_Orch lvl=-16.4 gain=-9.6
+level Drum/Toms_TomL_Orch lvl=-15.7 gain=-10.3
+level Drum/Latn_Caba_Jazz lvl=-21.4 gain=-4.6
+level Drum/x_086_Jazz lvl=-21.7 gain=-4.3
+level Drum/Misc_TriO_Std lvl=-21.7 gain=-4.3
+level Drum/Cymb_RdBl_Std lvl=-26.6 gain=+0.6
+level Drum/Toms_TomH_Jazz lvl=-35.4 gain=+9.4
+level Drum/Latn_AgoL_*Rock lvl=-24.1 gain=-1.9
+level Drum/Latn_BonL_Brush lvl=-18.0 gain=-8.0
+level Drum/x_086_Std lvl=-21.7 gain=-4.3
+level Drum/Latn_WhiS_*Rock lvl=-8.6 gain=-17.4
+level Drum/Latn_BonH_Orch lvl=-22.1 gain=-3.9
+level Drum/Latn_WhiL_Jazz lvl=-6.5 gain=-19.5
+level Drum/Latn_TimL_*Rock lvl=-16.9 gain=-9.1
+level Drum/Toms_TomH_*Rock lvl=-23.1 gain=-2.9
+level Drum/Latn_CuiL_Brush lvl=-14.6 gain=-11.4
+level Drum/Snar_RimO_Jazz lvl=-20.9 gain=-5.1
+level Drum/Cymb_Chin_Jazz lvl=-25.1 gain=-0.9
+level Drum/Misc_BelT_Brush lvl=-29.7 gain=+3.7
+level Drum/Kick_Kick_Orch lvl=-10.6 gain=-15.4
+level Drum/Latn_GuiL_Std lvl=-23.0 gain=-3.0
+level Drum/Misc_CowB_Std lvl=-20.9 gain=-5.1
+level Drum/Latn_ConM_*Rock lvl=-19.5 gain=-6.5
+level Drum/Cymb_Cra2_*Rock lvl=-21.5 gain=-4.5
+level Drum/Toms_TFlH_Orch lvl=-12.9 gain=-13.1
+level Drum/Latn_WhiS_Jazz lvl=-8.6 gain=-17.4
+level Drum/Snar_Snr2_Std lvl=-20.1 gain=-5.9
+level Drum/Cymb_Spla_Orch lvl=-18.0 gain=-8.0
+level Drum/Snar_SnRl_Elec lvl=-13.9 gain=-12.1
+level Drum/Cymb_BrSl_Elec lvl=-18.8 gain=-7.2
+level Drum/HHat_HHPd_Elec lvl=-16.8 gain=-9.2
+level Drum/Latn_TimH_Jazz lvl=-18.1 gain=-7.9
+level Drum/Latn_AgoL_Std lvl=-24.1 gain=-1.9
+level Drum/Misc_Vbra_Jazz lvl=-18.3 gain=-7.7
+level Drum/Latn_BlkL_Elec lvl=-21.2 gain=-4.8
+level Drum/Latn_ConL_Elec lvl=-15.0 gain=-11.0
+level Drum/Latn_TimL_Jazz lvl=-16.9 gain=-9.1
+level Drum/Latn_AgoL_Jazz lvl=-24.1 gain=-1.9
+level Drum/Toms_TMdL_Brush lvl=-22.5 gain=-3.5
+level Drum/x_090_Orch lvl=-21.1 gain=-4.9
+level Drum/Cymb_Ride_Std lvl=-26.1 gain=+0.1
+level Drum/Toms_TFlL_Std lvl=-24.5 gain=-1.5
+level Drum/Latn_BlkH_Elec lvl=-22.3 gain=-3.7
+level Drum/Kick_Kik2_Std lvl=-18.9 gain=-7.1
+level Drum/Toms_TomH_Brush lvl=-16.4 gain=-9.6
+level Drum/Snar_Snar_Std lvl=-18.8 gain=-7.2
+level Drum/Snar_Snar_Brush lvl=-14.6 gain=-11.4
+level Drum/Latn_ConM_Jazz lvl=-19.5 gain=-6.5
+level Drum/Snar_SnrS_Brush lvl=-20.8 gain=-5.2
+level Drum/Cymb_Rid2_Brush lvl=-28.4 gain=+2.4
+level Drum/Toms_TMdH_Jazz lvl=-24.2 gain=-1.8
+level Drum/Cymb_Rid2_Jazz lvl=-28.4 gain=+2.4
+level Drum/Latn_ConO_Jazz lvl=-16.8 gain=-9.2
+level Drum/Latn_ConO_Elec lvl=-16.8 gain=-9.2
+level Drum/Toms_TomH_Std lvl=-22.9 gain=-3.1
+level Drum/Misc_BelT_Std lvl=-29.7 gain=+3.7
+level Drum/Toms_TMdL_Jazz lvl=-16.3 gain=-9.7
+level Drum/Latn_BonL_Orch lvl=-15.6 gain=-10.4
+level Drum/Misc_Shak_*Rock lvl=-33.7 gain=+7.7
+level Drum/Latn_Clav_Jazz lvl=-20.3 gain=-5.7
+level Drum/Latn_WhiS_Std lvl=-8.6 gain=-17.4
+level Drum/Latn_ConM_Brush lvl=-19.5 gain=-6.5
+level Drum/Snar_RimO_Std lvl=-20.9 gain=-5.1
+level Drum/Cymb_Chin_Elec lvl=-14.8 gain=-11.2
+level Drum/Misc_BelJ_*Rock lvl=-21.8 gain=-4.2
+level Drum/Misc_BelT_*Rock lvl=-29.7 gain=+3.7
+level Drum/Toms_TMdH_Std lvl=-22.9 gain=-3.1
+level Drum/Latn_GuiS_Std lvl=-19.4 gain=-6.6
+level Drum/Kick_KikS_Elec lvl=-25.5 gain=-0.5
+level Drum/Latn_WhiL_*Rock lvl=-6.5 gain=-19.5
+level Drum/Latn_WhiS_Elec lvl=-8.6 gain=-17.4
+level Drum/Misc_TriM_Elec lvl=-21.0 gain=-5.0
+level Drum/Snar_SnRl_*Rock lvl=-13.9 gain=-12.1
+level Drum/Misc_Shak_Elec lvl=-33.7 gain=+7.7
+level Drum/x_086_*Rock lvl=-21.7 gain=-4.3
+level Drum/Latn_TimL_Brush lvl=-16.9 gain=-9.1
+level Drum/x_094_Orch lvl=-13.9 gain=-12.1
+level Drum/Cymb_Rid2_Elec lvl=-28.4 gain=+2.4
+level Drum/Misc_Tamb_Jazz lvl=-21.8 gain=-4.2
+level Drum/Misc_TriM_*Rock lvl=-21.0 gain=-5.0
+level Drum/Misc_BelJ_Brush lvl=-21.8 gain=-4.2
+level Drum/Misc_BelJ_Std lvl=-21.8 gain=-4.2
+level Drum/Latn_ConO_Brush lvl=-16.8 gain=-9.2
+level Drum/Misc_Cast_*Rock lvl=-15.5 gain=-10.5
+level Drum/Misc_CowB_Brush lvl=-23.5 gain=-2.5
+level Drum/Cymb_Cras_Std lvl=-14.8 gain=-11.2
+level Drum/HHat_HHPd_Brush lvl=-22.7 gain=-3.3
+level Drum/Cymb_Spla_Elec lvl=-27.5 gain=+1.5
+level Drum/Toms_TFlH_Elec lvl=-11.8 gain=-14.2
+level Drum/Misc_Cast_Elec lvl=-15.5 gain=-10.5
+level Drum/Misc_BelJ_Jazz lvl=-21.8 gain=-4.2
+level Drum/Latn_BonH_*Rock lvl=-21.9 gain=-4.1
+level Piano_Clavinet lvl=-8.7 gain=-17.3
+level Bass_ElecFinger lvl=-10.1 gain=-15.9
+level SynLead_Square lvl=-5.1 gain=-20.9
+level Guitar_Distortion lvl=-12.5 gain=-13.5
+level SynPad_Halo lvl=-17.2 gain=-8.8
+level Ensemble_SynStrs1 lvl=-16.8 gain=-9.2
+level Ensemble_Str2 lvl=-10.7 gain=-15.3
+level SynPad_Sweep lvl=-12.5 gain=-13.5
+level Reed_SaxAlto lvl=-14.8 gain=-11.2
+level SoloStr_Cello lvl=-8.2 gain=-17.8
+level Bass_Fretless lvl=-8.1 gain=-17.9
+level SynPad_Warm lvl=-7.5 gain=-18.5
+level SynFX_Atmosphere lvl=-11.0 gain=-15.0
+level SynLead_Bass+Lead lvl=-9.9 gain=-16.1
+level SoloStr_Pizzicato lvl=-13.3 gain=-12.7
+level SoloStr_Contrabass lvl=-10.9 gain=-15.1
+level Piano_Harpsichord lvl=-11.5 gain=-14.5
+level Ethnic_Banjo lvl=-21.3 gain=-4.7
+level Brass_Trombone lvl=-14.1 gain=-11.9
+level Piano_Elec1 lvl=-9.2 gain=-16.8
+level Ensemble_VoiceOohs lvl=-7.7 gain=-18.3
+level Guitar_NylonStr lvl=-13.0 gain=-13.0
+level SynLead_Calliope lvl=-7.2 gain=-18.8
+level Bass_Acoustic lvl=-13.6 gain=-12.4
+level Bass_Slap1 lvl=-14.2 gain=-11.8
+level Bass_Syn2 lvl=-12.9 gain=-13.1
+level ChromPerc_Vibraphone lvl=-7.6 gain=-18.4
+level Organ_Drawbar lvl=-7.0 gain=-19.0
+level Ethnic_Fiddle lvl=-11.1 gain=-14.9
+level Organ_Rock lvl=-9.1 gain=-16.9
+level Organ_Church lvl=-10.4 gain=-15.6
+level Guitar_SteelStr lvl=-18.7 gain=-7.3
+level x_Trill-Strings lvl=-15.2 gain=-10.8
+level ChromPerc_MusicBox lvl=-7.3 gain=-18.7
+level Guitar_ElecMuted lvl=-15.2 gain=-10.8
+level Organ_Reed lvl=-8.9 gain=-17.1
+level SoloStr_Violin lvl=-11.1 gain=-14.9
+level Piano_AcousticGrand lvl=-12.4 gain=-13.6
